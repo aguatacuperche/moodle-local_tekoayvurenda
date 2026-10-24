@@ -65,6 +65,10 @@ if ($group === null) {
             'url' => (new moodle_url('/local/tekoayvurenda/tutors.php', ['library' => $library->slug]))->out(false),
             'label' => $str('tutorsnav'),
         ] : null,
+        'rules' => has_capability('local/tekoayvurenda:manage', $context) ? [
+            'url' => (new moodle_url('/local/tekoayvurenda/rules.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('rulesnav'),
+        ] : null,
         'year' => has_capability('local/tekoayvurenda:manage', $context) ? [
             'url' => (new moodle_url('/local/tekoayvurenda/year.php', ['library' => $library->slug]))->out(false),
             'label' => $str('yearnav'),
