@@ -1,0 +1,103 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Adding books by their ISBN, one after another.
+ *
+ * @package    local_tekoayvurenda
+ * @copyright  2026 Eraorahan
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+use local_tekoayvurenda\local\catalogue;
+use local_tekoayvurenda\local\cataloguer;
+use local_tekoayvurenda\local\lookup;
+use local_tekoayvurenda\local\shell;
+
+require(__DIR__ . '/../../config.php');
+
+$ref = required_param('library', PARAM_ALPHANUMEXT);
+require_login(null, false);
+$context = context_system::instance();
+require_capability('local/tekoayvurenda:catalogue', $context);
+$PAGE->set_context($context);
+$PAGE->set_url(new moodle_url('/local/tekoayvurenda/add.php', ['library' => $ref]));
+
+$library = catalogue::library($ref);
+if (!$library) {
+    throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
+}
+$entityid = (int) $library->entityid;
+$settings = json_decode((string) $DB->get_field('local_tekoayvurenda_entity', 'settings', ['id' => $entityid]), true) ?: [];
+$str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
+$sm = get_string_manager();
+$libraries = [];
+foreach (catalogue::libraries() as $other) {
+    if ((int) $other->entityid === $entityid) {
+        $libraries[] = ['value' => $other->slug, 'label' => format_string($other->name), 'selected' => $other->id == $library->id];
+    }
+}
+$locations = [['value' => 0, 'label' => $str('addnolocation')]];
+foreach (cataloguer::locations($entityid) as $id => $label) {
+    $locations[] = ['value' => $id, 'label' => $label];
+}
+$types = [];
+foreach (cataloguer::itemtypes($entityid) as $type) {
+    $types[] = ['value' => $type, 'label' => $sm->string_exists('itemtype' . $type, 'local_tekoayvurenda')
+        ? $str('itemtype' . $type) : $type];
+}
+$names = array_map(fn($s) => lookup::PRESETS[$s]['name'], lookup::sources($entityid));
+$data = [
+    'heading' => $str('addtitle'),
+    'prompt' => $str('addprompt'),
+    'libraries' => $libraries,
+    'multiple' => count($libraries) > 1,
+    'locations' => $locations,
+    'types' => $types,
+    'sources' => $str('addsources', count($names) > 1
+        ? implode(', ', array_slice($names, 0, -1)) . $str('addand') . end($names) : reset($names)),
+];
+foreach (
+    ['addlibrary', 'addspine', 'addlocation', 'addtype', 'addcount', 'addcodes', 'addcodesnew', 'addcodesscan',
+        'addcodesscanhint', 'addsave', 'addfieldtitle', 'addfieldsubtitle', 'addfieldauthor', 'addfieldpublisher',
+        'addfieldyear', 'addfieldpages', 'addcancel'] as $key
+) {
+    $data[$key] = $str($key);
+}
+$strings = [];
+foreach (
+    ['addnotisbn', 'additemcode', 'addlooking', 'addfound', 'addnotfound', 'addexisting', 'addexistingcopies',
+        'addaddcopy', 'addotheredition', 'addspineproposed', 'addspinebefore', 'addsaved', 'addundo', 'addundone',
+        'addcantundo', 'adderror', 'addnocover', 'addbadletter'] as $key
+) {
+    $strings[$key] = $str($key);
+}
+shell::output($str('addtitle'), $OUTPUT->render_from_template('local_tekoayvurenda/add', $data), $library, '', [
+    'search' => false,
+    'scripts' => ['add'],
+    'nav' => [
+        ['url' => (new moodle_url('/local/tekoayvurenda/desk.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('desktitle')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/index.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('deskcatalogue')],
+    ],
+    'config' => [
+        'ajaxurl' => (new moodle_url('/local/tekoayvurenda/add_ajax.php'))->out(false),
+        'sesskey' => sesskey(),
+        'controlletter' => !empty($settings['controlletter']),
+        'strings' => $strings,
+    ],
+]);
