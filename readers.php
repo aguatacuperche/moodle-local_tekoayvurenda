@@ -61,6 +61,10 @@ if ($group === null) {
             'label' => $str('readerssources'),
         ] : null,
         'match' => null,
+        'twins' => has_capability('local/tekoayvurenda:manage', $context) ? [
+            'url' => (new moodle_url('/local/tekoayvurenda/twins.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('twinsnav'),
+        ] : null,
         'tutors' => has_capability('local/tekoayvurenda:manage', $context) ? [
             'url' => (new moodle_url('/local/tekoayvurenda/tutors.php', ['library' => $library->slug]))->out(false),
             'label' => $str('tutorsnav'),
