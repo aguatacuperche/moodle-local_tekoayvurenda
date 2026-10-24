@@ -42,5 +42,11 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102400, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026102500) {
+        // The librarian role, for sites that had the plugin before it existed.
+        \local_tekoayvurenda\local\roles::ensure_librarian();
+        upgrade_plugin_savepoint(true, 2026102500, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
