@@ -148,5 +148,15 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102717, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026102722) {
+        // The digital collection: files and links of a record, and where each reader is in them.
+        foreach (['local_tekoayvurenda_digital', 'local_tekoayvurenda_digitalread'] as $name) {
+            if (!$dbman->table_exists($name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026102722, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
