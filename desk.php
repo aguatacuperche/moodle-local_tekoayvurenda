@@ -110,6 +110,8 @@ shell::output($str('desktitle'), $main, $library, '', [
             'label' => $str('deskcatalogue')],
         ['url' => (new moodle_url('/local/tekoayvurenda/holds.php', ['library' => $library->slug]))->out(false),
             'label' => $str('holdsnav')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/lots.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('lotsnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/copies.php', ['library' => $library->slug]))->out(false),
             'label' => $str('copiesnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/reports.php', ['library' => $library->slug]))->out(false),
