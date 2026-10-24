@@ -61,6 +61,10 @@ if ($group === null) {
             'label' => $str('readerssources'),
         ] : null,
         'match' => null,
+        'tutors' => has_capability('local/tekoayvurenda:manage', $context) ? [
+            'url' => (new moodle_url('/local/tekoayvurenda/tutors.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('tutorsnav'),
+        ] : null,
     ];
     $unlinked = $DB->count_records_select(
         'local_tekoayvurenda_reader',
