@@ -60,7 +60,17 @@ if ($group === null) {
             'url' => (new moodle_url('/local/tekoayvurenda/sources.php', ['library' => $library->slug]))->out(false),
             'label' => $str('readerssources'),
         ] : null,
+        'match' => null,
     ];
+    $unlinked = $DB->count_records_select(
+        'local_tekoayvurenda_reader',
+        "entityid = :entityid AND userid IS NULL AND status = 'active'",
+        ['entityid' => $library->entityid]
+    );
+    if ($unlinked && has_capability('local/tekoayvurenda:manage', $context)) {
+        $data['match'] = ['url' => (new moodle_url('/local/tekoayvurenda/match.php', ['library' => $library->slug]))
+            ->out(false), 'label' => $str('matchlink', $unlinked)];
+    }
     $html = $OUTPUT->render_from_template('local_tekoayvurenda/readers', $data);
 } else {
     $list = readers::in_group($library, $group);
