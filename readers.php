@@ -1,0 +1,80 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * The readers of a library: the groups of this school year and who is in each.
+ *
+ * @package    local_tekoayvurenda
+ * @copyright  2026 Eraorahan
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+use local_tekoayvurenda\local\catalogue;
+use local_tekoayvurenda\local\readers;
+use local_tekoayvurenda\local\shell;
+
+require(__DIR__ . '/../../config.php');
+
+$ref = required_param('library', PARAM_ALPHANUMEXT);
+$group = optional_param('group', null, PARAM_TEXT);
+require_login(null, false);
+$context = context_system::instance();
+require_capability('local/tekoayvurenda:desk', $context);
+$PAGE->set_context($context);
+$params = ['library' => $ref] + ($group !== null ? ['group' => $group] : []);
+$PAGE->set_url(new moodle_url('/local/tekoayvurenda/readers.php', $params));
+
+$library = catalogue::library($ref);
+if (!$library) {
+    throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
+}
+$str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
+$url = fn(array $params) => (new moodle_url('/local/tekoayvurenda/readers.php', ['library' => $library->slug] + $params))
+    ->out(false);
+if ($group === null) {
+    $groups = [];
+    foreach (readers::groups($library) as $row) {
+        $groups[] = $row + ['url' => $url(['group' => $row['name']]),
+            'countlabel' => $str($row['count'] === 1 ? 'onereader' : 'readerscount', $row['count'])];
+    }
+    $data = [
+        'heading' => $str('readers'),
+        'groups' => $groups,
+        'hasgroups' => (bool) $groups,
+        'nogroup' => ['url' => $url(['group' => '']), 'label' => $str('readersnogroup')],
+        'empty' => $groups ? '' : $str('readersempty'),
+        'manage' => has_capability('local/tekoayvurenda:manage', $context) ? [
+            'url' => (new moodle_url('/local/tekoayvurenda/sources.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('readerssources'),
+        ] : null,
+    ];
+    $html = $OUTPUT->render_from_template('local_tekoayvurenda/readers', $data);
+} else {
+    $list = readers::in_group($library, $group);
+    $data = [
+        'heading' => $group !== '' ? $group : $str('readersnogroup'),
+        'readers' => $list,
+        'hasreaders' => (bool) $list,
+        'cardlabel' => $str('cardcode'),
+        'loanslabel' => $str('deskloans'),
+        'back' => ['url' => $url([]), 'label' => $str('readersback')],
+        'empty' => $list ? '' : $str('readersnone'),
+    ];
+    $html = $OUTPUT->render_from_template('local_tekoayvurenda/group', $data);
+}
+$deskurl = (new moodle_url('/local/tekoayvurenda/desk.php', ['library' => $library->slug]))->out(false);
+shell::output($data['heading'], $html, $library, '', ['search' => false,
+    'nav' => [['url' => $deskurl, 'label' => $str('desktitle')]]]);

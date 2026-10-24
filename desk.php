@@ -70,8 +70,12 @@ $main = '<section class="ayv-desk" aria-labelledby="ayv-desk-title">
 shell::output($str('desktitle'), $main, $library, '', [
     'search' => false,
     'scripts' => ['desk'],
-    'nav' => ['url' => (new moodle_url('/local/tekoayvurenda/index.php', ['library' => $library->slug]))->out(false),
-        'label' => $str('deskcatalogue')],
+    'nav' => [
+        ['url' => (new moodle_url('/local/tekoayvurenda/readers.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('readers')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/index.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('deskcatalogue')],
+    ],
     'config' => [
         'ajaxurl' => (new moodle_url('/local/tekoayvurenda/desk_ajax.php'))->out(false),
         'sesskey' => sesskey(),
