@@ -43,6 +43,7 @@ class make_copies extends \core\task\scheduled_task {
     public function execute(): void {
         global $DB;
         \local_tekoayvurenda\local\covers::forget_drafts();
+        \local_tekoayvurenda\local\relay::forget();
         foreach ($DB->get_fieldset_select('local_tekoayvurenda_entity', 'id', '1 = 1') as $entityid) {
             $file = \local_tekoayvurenda\local\copies::make((int) $entityid);
             mtrace('Ayvurenda: copy of entity ' . $entityid . ': ' . $file->get_filename() . ' (' .
