@@ -40,30 +40,42 @@ function local_tekoayvurenda_pluginfile($course, $cm, $context, $filearea, $args
     if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, ['copies', 'cover', 'coverdraft', 'digital'], true)) {
         return false;
     }
-    require_login(null, false);
     $itemid = (int) array_shift($args);
+    // Someone without an account gets only what an open public window shows, and its covers.
+    $anyone = !isloggedin() || isguestuser();
     if ($filearea === 'digital') {
         // A digital book or recording: only for whom it is, and downloaded only where its licence allows.
         global $DB;
         $item = $DB->get_record('local_tekoayvurenda_digital', ['id' => $itemid]);
-        if (
-            !$item || !\local_tekoayvurenda\local\digital::visible(
-                $item,
-                \local_tekoayvurenda\local\digital::viewer((int) $item->entityid, (int) $USER->id)
-            )
-        ) {
+        if (!$item) {
             return false;
+        }
+        if (!$anyone || !\local_tekoayvurenda\local\window::shows($item)) {
+            require_login(null, false);
+            if (
+                !\local_tekoayvurenda\local\digital::visible(
+                    $item,
+                    \local_tekoayvurenda\local\digital::viewer((int) $item->entityid, (int) $USER->id)
+                )
+            ) {
+                return false;
+            }
         }
         $forcedownload = $forcedownload && \local_tekoayvurenda\core\digital_rules::can_download(
             $item->licence,
             (bool) $item->download
         );
     } else if ($filearea === 'copies') {
+        require_login(null, false);
         require_capability('local/tekoayvurenda:desk', $context);
     } else if ($filearea === 'cover') {
-        require_capability('local/tekoayvurenda:view', $context);
+        if (!$anyone || !\local_tekoayvurenda\local\window::shows_record($itemid)) {
+            require_login(null, false);
+            require_capability('local/tekoayvurenda:view', $context);
+        }
         $forcedownload = false;
     } else {
+        require_login(null, false);
         require_capability('local/tekoayvurenda:catalogue', $context);
         if ($itemid !== (int) $USER->id) {
             return false;
