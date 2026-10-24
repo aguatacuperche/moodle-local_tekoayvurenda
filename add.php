@@ -100,6 +100,8 @@ shell::output($str('addtitle'), $OUTPUT->render_from_template('local_tekoayvuren
             'label' => $str('deskcatalogue')],
         ['url' => (new moodle_url('/local/tekoayvurenda/material.php', ['library' => $library->slug]))->out(false),
             'label' => $str('materialnav')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/labels.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('labelsnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'add']))
             ->out(false), 'label' => $str('helpnav')],
     ],
