@@ -232,5 +232,13 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102811, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026102816) {
+        // The courses of a platform whose students a teacher brought.
+        if (!$dbman->table_exists('local_tekoayvurenda_lticontext')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_tekoayvurenda_lticontext');
+        }
+        upgrade_plugin_savepoint(true, 2026102816, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
