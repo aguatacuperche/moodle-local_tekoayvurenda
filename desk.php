@@ -119,6 +119,8 @@ shell::output($str('desktitle'), $main, $library, '', [
     ], has_capability('local/tekoayvurenda:catalogue', context_system::instance()) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/add.php', ['library' => $library->slug]))->out(false),
             'label' => $str('addnav')],
+    ] : [], has_capability('local/tekoayvurenda:manage', context_system::instance()) ? [
+        ['url' => (new moodle_url('/local/tekoayvurenda/libraries.php'))->out(false), 'label' => $str('librariesnav')],
     ] : []),
     'config' => [
         'ajaxurl' => (new moodle_url('/local/tekoayvurenda/desk_ajax.php'))->out(false),
