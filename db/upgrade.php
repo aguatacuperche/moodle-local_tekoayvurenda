@@ -158,5 +158,25 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102722, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026102723) {
+        // Voices: who recorded each one, and the families' permissions to share a minor's voice.
+        $table = new xmldb_table('local_tekoayvurenda_digital');
+        $field = new xmldb_field('readerid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'status');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+            $dbman->add_key($table, new xmldb_key(
+                'readerid',
+                XMLDB_KEY_FOREIGN,
+                ['readerid'],
+                'local_tekoayvurenda_reader',
+                ['id']
+            ));
+        }
+        if (!$dbman->table_exists('local_tekoayvurenda_voiceconsent')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_tekoayvurenda_voiceconsent');
+        }
+        upgrade_plugin_savepoint(true, 2026102723, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
