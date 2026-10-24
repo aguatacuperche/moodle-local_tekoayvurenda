@@ -84,6 +84,8 @@ if (!$id) {
     }
     $main = $OUTPUT->render_from_template('local_tekoayvurenda/stocktakes', $data);
     shell::output($str('stocktaketitle'), $main, $library, '', ['search' => false, 'nav' => [
+        ['url' => (new moodle_url('/local/tekoayvurenda/weed.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('weednav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/add.php', ['library' => $library->slug]))->out(false),
             'label' => $str('addnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/index.php', ['library' => $library->slug]))->out(false),

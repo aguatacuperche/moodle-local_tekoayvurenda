@@ -56,6 +56,9 @@ final class copies {
         'loan' => 'libraryid IN (SELECT id FROM {local_tekoayvurenda_library} WHERE entityid = :entityid)',
         'hold' => 'libraryid IN (SELECT id FROM {local_tekoayvurenda_library} WHERE entityid = :entityid)',
         'stocktake' => 'libraryid IN (SELECT id FROM {local_tekoayvurenda_library} WHERE entityid = :entityid)',
+        'withdrawal' => 'libraryid IN (SELECT id FROM {local_tekoayvurenda_library} WHERE entityid = :entityid)',
+        'withdrawn' => 'withdrawalid IN (SELECT w.id FROM {local_tekoayvurenda_withdrawal} w
+            JOIN {local_tekoayvurenda_library} l ON l.id = w.libraryid WHERE l.entityid = :entityid)',
         'stockread' => 'stocktakeid IN (SELECT s.id FROM {local_tekoayvurenda_stocktake} s
             JOIN {local_tekoayvurenda_library} l ON l.id = s.libraryid WHERE l.entityid = :entityid)',
         'rule' => 'libraryid IN (SELECT id FROM {local_tekoayvurenda_library} WHERE entityid = :entityid)',

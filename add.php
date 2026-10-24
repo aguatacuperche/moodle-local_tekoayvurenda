@@ -104,6 +104,8 @@ shell::output($str('addtitle'), $OUTPUT->render_from_template('local_tekoayvuren
             'label' => $str('labelsnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/stocktake.php', ['library' => $library->slug]))->out(false),
             'label' => $str('stocktakenav')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/weed.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('weednav')],
     ], has_capability('local/tekoayvurenda:manage', $context) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/import.php', ['library' => $library->slug]))->out(false),
             'label' => $str('importnav')],
