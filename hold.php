@@ -25,13 +25,14 @@
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\desk;
 use local_tekoayvurenda\local\holds;
+use local_tekoayvurenda\local\shell;
 
 require(__DIR__ . '/../../config.php');
 
 require_login(null, false);
 require_sesskey();
 $context = context_system::instance();
-require_capability('local/tekoayvurenda:view', $context);
+shell::require('local/tekoayvurenda:view');
 $library = catalogue::library(required_param('library', PARAM_ALPHANUMEXT));
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
@@ -53,7 +54,7 @@ if ($action === 'ask') {
         $notice = $result['ok'] ? 'holdadded' : 'hold' . $result['reason'];
     }
 } else if ($action === 'for') {
-    require_capability('local/tekoayvurenda:desk', $context);
+    shell::require('local/tekoayvurenda:desk');
     $text = trim(required_param('reader', PARAM_TEXT));
     $desk = new desk($library, (int) $USER->id, $now);
     $readerid = (int) $DB->get_field_select('local_tekoayvurenda_reader', 'id', 'entityid = :entityid AND ' .

@@ -31,7 +31,7 @@ require(__DIR__ . '/../../config.php');
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 require_login(null, false);
 $context = context_system::instance();
-require_capability('local/tekoayvurenda:desk', $context);
+shell::require('local/tekoayvurenda:desk');
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/copies.php', ['library' => $ref]));
 

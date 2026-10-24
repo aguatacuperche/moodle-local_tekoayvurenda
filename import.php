@@ -36,7 +36,7 @@ require(__DIR__ . '/../../config.php');
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 require_login(null, false);
 $context = context_system::instance();
-require_capability('local/tekoayvurenda:manage', $context);
+shell::require('local/tekoayvurenda:manage');
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/import.php', ['library' => $ref]));
 

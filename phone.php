@@ -31,7 +31,7 @@ $ref = required_param('library', PARAM_ALPHANUMEXT);
 require_login(null, false);
 $context = context_system::instance();
 if (!has_capability('local/tekoayvurenda:desk', $context)) {
-    require_capability('local/tekoayvurenda:catalogue', $context);
+    shell::require('local/tekoayvurenda:catalogue');
 }
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/phone.php', ['library' => $ref]));

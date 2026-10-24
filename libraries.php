@@ -29,7 +29,7 @@ require(__DIR__ . '/../../config.php');
 
 require_login(null, false);
 $context = context_system::instance();
-require_capability('local/tekoayvurenda:manage', $context);
+shell::require('local/tekoayvurenda:manage');
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/libraries.php'));
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);

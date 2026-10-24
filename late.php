@@ -32,7 +32,7 @@ $ref = required_param('library', PARAM_ALPHANUMEXT);
 $all = optional_param('all', false, PARAM_BOOL);
 require_login(null, false);
 $context = context_system::instance();
-require_capability('local/tekoayvurenda:desk', $context);
+shell::require('local/tekoayvurenda:desk');
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/late.php', ['library' => $ref, 'all' => (int) $all]));
 
