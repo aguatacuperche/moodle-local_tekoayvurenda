@@ -101,5 +101,7 @@ foreach (
 $url = fn(string $page) => (new moodle_url('/local/tekoayvurenda/' . $page, ['library' => $library->slug]))->out(false);
 shell::output($data['heading'], $OUTPUT->render_from_template('local_tekoayvurenda/labels', $data), $library, '', [
     'search' => false,
-    'nav' => [['url' => $url('add.php'), 'label' => $str('addnav')], ['url' => $url('desk.php'), 'label' => $str('desktitle')]],
+    'nav' => [['url' => $url('add.php'), 'label' => $str('addnav')], ['url' => $url('desk.php'), 'label' => $str('desktitle')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'labels']))
+            ->out(false), 'label' => $str('helpnav')]],
 ]);
