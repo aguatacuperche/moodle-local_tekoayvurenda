@@ -33,7 +33,8 @@ require_login(null, false);
 $context = context_system::instance();
 shell::require('local/tekoayvurenda:desk');
 $PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/tekoayvurenda/reviews.php', ['library' => $ref]));
+$PAGE->set_url(new moodle_url('/local/tekoayvurenda/reviews.php', ['library' => $ref] +
+    (optional_param('help', 0, PARAM_BOOL) ? ['help' => 1] : [])));
 
 $library = catalogue::library($ref);
 if (!$library) {
@@ -72,4 +73,10 @@ shell::output($str('reviewstitle'), $OUTPUT->render_from_template('local_tekoayv
     'sesskey' => sesskey(),
     'publish' => $str('reviewspublish'),
     'decline' => $str('reviewsdecline'),
-]), $library, '', ['search' => false]);
+]), $library, '', [
+    'search' => false,
+    'nav' => optional_param('help', 0, PARAM_BOOL) ? [] : [['url' => (new moodle_url(
+        '/local/tekoayvurenda/help.php',
+        ['library' => $library->slug, 'piece' => 'reviews']
+    ))->out(false), 'label' => $str('helpnav')]],
+]);
