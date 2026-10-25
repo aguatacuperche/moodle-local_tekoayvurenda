@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\labels;
 use local_tekoayvurenda\local\shell;
@@ -36,12 +37,12 @@ $codestext = optional_param('codes', '', PARAM_TEXT);
 $sheet = optional_param('sheet', $kind === 'spines' ? '5x13' : '3x8', PARAM_ALPHANUMEXT);
 $start = optional_param('start', 1, PARAM_INT);
 require_login(null, false);
-$context = context_system::instance();
-shell::require('local/tekoayvurenda:catalogue');
-$PAGE->set_context($context);
+$library = catalogue::library($ref);
+$context = access::context($library);
+shell::require('local/tekoayvurenda:catalogue', $library);
+$PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/labels.php', ['library' => $ref, 'kind' => $kind]));
 
-$library = catalogue::library($ref);
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }

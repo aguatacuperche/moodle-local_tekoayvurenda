@@ -63,7 +63,7 @@ final class shelf {
         if ($library->kind !== 'classroom') {
             return false;
         }
-        if (has_capability('local/tekoayvurenda:desk', \context_system::instance(), $userid)) {
+        if (access::can('local/tekoayvurenda:desk', $library, $userid)) {
             return true;
         }
         $groups = self::groups($library);

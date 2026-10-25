@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\shell;
 use local_tekoayvurenda\local\twins;
@@ -33,12 +34,12 @@ $codea = optional_param('a', '', PARAM_ALPHANUMEXT);
 $codeb = optional_param('b', '', PARAM_ALPHANUMEXT);
 $query = optional_param('q', '', PARAM_TEXT);
 require_login(null, false);
-$context = context_system::instance();
-shell::require('local/tekoayvurenda:manage');
-$PAGE->set_context($context);
+$library = catalogue::library($ref);
+$context = access::context($library);
+shell::require('local/tekoayvurenda:manage', $library);
+$PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/twins.php', ['library' => $ref]));
 
-$library = catalogue::library($ref);
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }

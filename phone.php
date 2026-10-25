@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\shell;
 
@@ -29,14 +30,13 @@ require(__DIR__ . '/../../config.php');
 
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 require_login(null, false);
-$context = context_system::instance();
-if (!has_capability('local/tekoayvurenda:desk', $context)) {
-    shell::require('local/tekoayvurenda:catalogue');
+$library = catalogue::library($ref);
+if (!access::can('local/tekoayvurenda:desk', $library)) {
+    shell::require('local/tekoayvurenda:catalogue', $library);
 }
-$PAGE->set_context($context);
+$PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/phone.php', ['library' => $ref]));
 
-$library = catalogue::library($ref);
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }

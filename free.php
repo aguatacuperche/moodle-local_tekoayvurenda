@@ -24,6 +24,7 @@
  */
 
 use local_tekoayvurenda\core\digital_rules;
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\freeworks;
 use local_tekoayvurenda\local\shell;
@@ -38,11 +39,11 @@ $from = optional_param('from', 'gutenberg', PARAM_ALPHA) === 'wikisource' ? 'wik
 $worktitle = trim(optional_param('work', '', PARAM_TEXT));
 $wslang = freeworks::wikisource_lang();
 require_login(null, false);
-$context = context_system::instance();
-shell::require('local/tekoayvurenda:catalogue');
-$PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/tekoayvurenda/free.php', ['library' => $ref]));
 $library = catalogue::library($ref);
+$context = access::context($library);
+shell::require('local/tekoayvurenda:catalogue', $library);
+$PAGE->set_context(context_system::instance());
+$PAGE->set_url(new moodle_url('/local/tekoayvurenda/free.php', ['library' => $ref]));
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }

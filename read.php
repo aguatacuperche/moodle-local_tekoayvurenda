@@ -23,6 +23,7 @@
  */
 
 use local_tekoayvurenda\core\digital_rules;
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\digital;
 use local_tekoayvurenda\local\shell;
@@ -46,9 +47,9 @@ $item = digital::get($id, $library);
 $anyone = (!isloggedin() || isguestuser()) && window::shows($item);
 if (!$anyone) {
     require_login(null, false);
-    shell::require('local/tekoayvurenda:view');
+    shell::require('local/tekoayvurenda:view', $library);
     if (!digital::visible($item, digital::viewer((int) $library->entityid, (int) $USER->id))) {
-        throw new required_capability_exception($context, 'local/tekoayvurenda:desk', 'nopermissions', '');
+        throw new required_capability_exception(access::context($library), 'local/tekoayvurenda:desk', 'nopermissions', '');
     }
 }
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);

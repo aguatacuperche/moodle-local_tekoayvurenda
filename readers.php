@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\readers;
 use local_tekoayvurenda\local\shell;
@@ -31,13 +32,13 @@ require(__DIR__ . '/../../config.php');
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 $group = optional_param('group', null, PARAM_TEXT);
 require_login(null, false);
-$context = context_system::instance();
-shell::require('local/tekoayvurenda:desk');
-$PAGE->set_context($context);
+$library = catalogue::library($ref);
+$context = access::context($library);
+shell::require('local/tekoayvurenda:desk', $library);
+$PAGE->set_context(context_system::instance());
 $params = ['library' => $ref] + ($group !== null ? ['group' => $group] : []);
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/readers.php', $params));
 
-$library = catalogue::library($ref);
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }

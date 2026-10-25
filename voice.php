@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\digital;
 use local_tekoayvurenda\local\plans;
@@ -33,12 +34,12 @@ require(__DIR__ . '/../../config.php');
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 $recordid = required_param('record', PARAM_INT);
 require_login(null, false);
-$context = context_system::instance();
-shell::require('local/tekoayvurenda:view');
-$PAGE->set_context($context);
+$library = catalogue::library($ref);
+$context = access::context($library);
+shell::require('local/tekoayvurenda:view', $library);
+$PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/voice.php', ['library' => $ref, 'record' => $recordid]));
 
-$library = catalogue::library($ref);
 $found = $library ? catalogue::record($recordid, $library) : null;
 if (!$found) {
     throw new moodle_exception('recordnotfound', 'local_tekoayvurenda');

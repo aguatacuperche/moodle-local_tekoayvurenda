@@ -37,7 +37,7 @@ final class hook_callbacks {
      */
     public static function primary_extend(primary_extend $hook): void {
         global $DB;
-        if (!isloggedin() || isguestuser() || !has_capability('local/tekoayvurenda:view', \context_system::instance())) {
+        if (!isloggedin() || isguestuser() || !\local_tekoayvurenda\local\access::can('local/tekoayvurenda:view', null)) {
             return;
         }
         if (!$DB->record_exists('local_tekoayvurenda_library', [])) {

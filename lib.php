@@ -67,17 +67,22 @@ function local_tekoayvurenda_pluginfile($course, $cm, $context, $filearea, $args
             (bool) $item->download
         );
     } else if ($filearea === 'copies') {
+        // The daily copies of a centre (the item is the centre): for its staff.
         require_login(null, false);
-        require_capability('local/tekoayvurenda:desk', $context);
+        \local_tekoayvurenda\local\access::require('local/tekoayvurenda:desk', $itemid);
     } else if ($filearea === 'libraryimage' || $filearea === 'portrait') {
-        // A library's own picture, or its characters' portraits: for whoever sees the library, and for anyone where its
-        // public window is open.
+        // A library's own picture, or its characters' portraits (the item is the centre): for whoever sees the library,
+        // and for anyone where its public window is open.
         global $DB;
         $library = $filearea === 'libraryimage' ? $DB->get_record('local_tekoayvurenda_library', ['id' => $itemid])
             : null;
+        $entityid = $library ? (int) $library->entityid : ($filearea === 'portrait' ? $itemid : 0);
+        if (!$entityid) {
+            return false;
+        }
         if (!$anyone || !$library || empty(\local_tekoayvurenda\local\window::settings($library)['open'])) {
             require_login(null, false);
-            require_capability('local/tekoayvurenda:view', $context);
+            \local_tekoayvurenda\local\access::require('local/tekoayvurenda:view', $entityid);
         }
         $forcedownload = false;
     } else if ($filearea === 'reviewdrawing') {
@@ -89,9 +94,9 @@ function local_tekoayvurenda_pluginfile($course, $cm, $context, $filearea, $args
             return false;
         }
         if ($review->status === 'published') {
-            require_capability('local/tekoayvurenda:view', $context);
+            \local_tekoayvurenda\local\access::require('local/tekoayvurenda:view', (int) $review->entityid);
         } else if (
-            !has_capability('local/tekoayvurenda:desk', $context) &&
+            !\local_tekoayvurenda\local\access::can('local/tekoayvurenda:desk', (int) $review->entityid) &&
             (int) $DB->get_field('local_tekoayvurenda_reader', 'userid', ['id' => $review->readerid]) !== (int) $USER->id
         ) {
             return false;
@@ -107,14 +112,21 @@ function local_tekoayvurenda_pluginfile($course, $cm, $context, $filearea, $args
         }
         $forcedownload = false;
     } else if ($filearea === 'cover') {
+        // A record's cover: for whoever sees its centre's library, and for anyone where an open window shows it.
         if (!$anyone || !\local_tekoayvurenda\local\window::shows_record($itemid)) {
+            global $DB;
             require_login(null, false);
-            require_capability('local/tekoayvurenda:view', $context);
+            $entityid = (int) $DB->get_field('local_tekoayvurenda_record', 'entityid', ['id' => $itemid]);
+            if (!$entityid) {
+                return false;
+            }
+            \local_tekoayvurenda\local\access::require('local/tekoayvurenda:view', $entityid);
         }
         $forcedownload = false;
     } else {
+        // A cover being chosen, kept for its user only.
         require_login(null, false);
-        require_capability('local/tekoayvurenda:catalogue', $context);
+        \local_tekoayvurenda\local\access::require('local/tekoayvurenda:catalogue', null);
         if ($itemid !== (int) $USER->id) {
             return false;
         }

@@ -26,13 +26,14 @@ define('AJAX_SCRIPT', true);
 
 require(__DIR__ . '/../../config.php');
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\lots;
 
 require_login(null, false);
 require_sesskey();
-require_capability('local/tekoayvurenda:desk', context_system::instance());
 $library = catalogue::library(required_param('library', PARAM_ALPHANUMEXT));
+access::require('local/tekoayvurenda:desk', $library);
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }

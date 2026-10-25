@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\desk;
 use local_tekoayvurenda\local\shell;
@@ -30,12 +31,12 @@ require(__DIR__ . '/../../config.php');
 
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 require_login(null, false);
-$context = context_system::instance();
-shell::require('local/tekoayvurenda:desk');
-$PAGE->set_context($context);
+$library = catalogue::library($ref);
+$context = access::context($library);
+shell::require('local/tekoayvurenda:desk', $library);
+$PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/desk.php', ['library' => $ref]));
 
-$library = catalogue::library($ref);
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }
@@ -76,7 +77,7 @@ foreach (
 // Inside the guided help, the page shows only the field and what it does.
 $help = optional_param('help', 0, PARAM_BOOL);
 $yearlink = '';
-if (!$help && has_capability('local/tekoayvurenda:manage', context_system::instance())) {
+if (!$help && access::can('local/tekoayvurenda:manage', $library)) {
     $status = \local_tekoayvurenda\local\year_change::status((int) $library->entityid);
     $label = '';
     if ($status['moment'] === 'start' && ($status['notutor'] || $status['left'])) {
@@ -125,10 +126,10 @@ shell::output($str('desktitle'), $main, $library, '', [
             'label' => $str('reportsnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'desk']))
             ->out(false), 'label' => $str('helpnav')],
-    ], has_capability('local/tekoayvurenda:catalogue', context_system::instance()) ? [
+    ], access::can('local/tekoayvurenda:catalogue', $library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/add.php', ['library' => $library->slug]))->out(false),
             'label' => $str('addnav')],
-    ] : [], has_capability('local/tekoayvurenda:manage', context_system::instance()) ? [
+    ] : [], access::can('local/tekoayvurenda:manage', $library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/libraries.php'))->out(false), 'label' => $str('librariesnav')],
     ] : []),
     'config' => [

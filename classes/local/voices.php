@@ -239,7 +239,7 @@ final class voices {
      * @return bool
      */
     public static function can_approve(\stdClass $item, int $userid): bool {
-        return has_capability('local/tekoayvurenda:desk', \context_system::instance(), $userid)
+        return access::can('local/tekoayvurenda:desk', (int) $item->entityid, $userid)
             || self::tutors($item, $userid) || self::inviter($item, $userid);
     }
 
