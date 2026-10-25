@@ -165,6 +165,7 @@ class provider implements
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
         $collection->add_subsystem_link('core_files', [], 'privacy:metadata:core_files');
         $collection->add_user_preference('local_tekoayvurenda_cardlook', 'privacy:metadata:preference:cardlook');
+        $collection->add_user_preference('local_tekoayvurenda_stafftold', 'privacy:metadata:preference:stafftold');
         return $collection;
     }
 
@@ -181,6 +182,15 @@ class provider implements
                 'local_tekoayvurenda_cardlook',
                 $look,
                 get_string('privacy:metadata:preference:cardlook', 'local_tekoayvurenda')
+            );
+        }
+        $told = get_user_preferences('local_tekoayvurenda_stafftold', null, $userid);
+        if ($told !== null) {
+            writer::export_user_preference(
+                'local_tekoayvurenda',
+                'local_tekoayvurenda_stafftold',
+                transform::datetime((int) $told),
+                get_string('privacy:metadata:preference:stafftold', 'local_tekoayvurenda')
             );
         }
     }
