@@ -23,6 +23,7 @@
  */
 
 use local_tekoayvurenda\local\catalogue;
+use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\shell;
 use local_tekoayvurenda\local\sources\cohorts;
 
@@ -65,7 +66,7 @@ if (data_submitted() && confirm_sesskey()) {
     $notice = $str('sourcessaved');
     if (optional_param('syncnow', false, PARAM_BOOL)) {
         $stats = cohorts::sync((int) $library->entityid);
-        $notice = $str('sourcessynced', (object) $stats);
+        $notice = $str('sourcessynced', (object) $stats) . plans::left_out($stats);
     }
 }
 $types = [];

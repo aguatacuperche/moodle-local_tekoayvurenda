@@ -24,6 +24,7 @@
 
 use local_tekoayvurenda\core\readers\cifra_people;
 use local_tekoayvurenda\local\catalogue;
+use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\shell;
 use local_tekoayvurenda\local\sources\cifra;
 
@@ -41,6 +42,9 @@ if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }
 $entityid = (int) $library->entityid;
+if (!plans::allows($entityid, 'connectors')) {
+    shell::refuse(plans::without($entityid, 'connectors'), $library, get_string('planofftitle', 'local_tekoayvurenda'));
+}
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 core_php_time_limit::raise(300);
 $notice = '';
@@ -65,7 +69,8 @@ if (data_submitted() && confirm_sesskey()) {
             $notice = $str('cifratested', (object) ['people' => count($found['readers']), 'gone' => count($found['gone']),
                 'groups' => count($groups), 'some' => implode(', ', array_slice(array_keys($groups), 0, 6))]);
         } else if ($action === 'sync') {
-            $notice = $str('cifrasynced', (object) cifra::sync($entityid, null, true));
+            $stats = cifra::sync($entityid, null, true);
+            $notice = $str('cifrasynced', (object) $stats) . plans::left_out($stats);
         }
     } catch (moodle_exception $e) {
         $error = $str('cifrafailed', $e->getMessage());

@@ -24,6 +24,7 @@
  */
 
 use local_tekoayvurenda\local\ltitool;
+use local_tekoayvurenda\local\plans;
 
 define('NO_MOODLE_COOKIES', true);
 
@@ -36,6 +37,9 @@ $configurl = optional_param('openid_configuration', '', PARAM_URL);
 $regtoken = optional_param('registration_token', '', PARAM_RAW_TRIMMED);
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 $entityid = ltitool::registration_entity($token);
+if ($entityid) {
+    plans::require($entityid, 'lti');
+}
 $done = false;
 if (!$entityid) {
     $message = $str('ltiregisterexpired');

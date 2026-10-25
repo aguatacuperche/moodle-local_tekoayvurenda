@@ -24,6 +24,7 @@
 
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\ltitool;
+use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\shell;
 
 require(__DIR__ . '/../../config.php');
@@ -41,6 +42,9 @@ if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
 }
 $entityid = (int) $library->entityid;
+if (!plans::allows($entityid, 'lti')) {
+    shell::refuse(plans::without($entityid, 'lti'), $library, get_string('planofftitle', 'local_tekoayvurenda'));
+}
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 $fields = ['name', 'issuer', 'clientid', 'authloginurl', 'authtokenurl', 'keyseturl', 'deployments'];
 $notice = '';
