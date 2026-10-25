@@ -240,5 +240,13 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102816, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026102820) {
+        // The challenges of the classes.
+        if (!$dbman->table_exists('local_tekoayvurenda_challenge')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_tekoayvurenda_challenge');
+        }
+        upgrade_plugin_savepoint(true, 2026102820, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
