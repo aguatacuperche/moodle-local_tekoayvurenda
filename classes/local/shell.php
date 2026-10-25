@@ -122,6 +122,9 @@ final class shell {
             // The words of the file button, in the library's language and not the browser's.
             'filechoose' => get_string('filechoose', 'local_tekoayvurenda'),
             'filenone' => get_string('filenone', 'local_tekoayvurenda'),
+            'dateday' => get_string('dateday', 'local_tekoayvurenda'),
+            'datemonth' => get_string('datemonth', 'local_tekoayvurenda'),
+            'dateyear' => get_string('dateyear', 'local_tekoayvurenda'),
         ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
         $scripts = '';
         foreach ($options['scripts'] ?? [] as $script) {
