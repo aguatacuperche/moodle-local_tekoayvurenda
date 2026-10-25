@@ -248,5 +248,13 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102820, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026102833) {
+        // What readers tell about books.
+        if (!$dbman->table_exists('local_tekoayvurenda_review')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_tekoayvurenda_review');
+        }
+        upgrade_plugin_savepoint(true, 2026102833, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
