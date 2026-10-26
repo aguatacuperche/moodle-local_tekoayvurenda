@@ -74,6 +74,10 @@ if ($group === null) {
             'url' => (new moodle_url('/local/tekoayvurenda/readerslist.php', ['library' => $library->slug]))->out(false),
             'label' => $str('readerslistnav'),
         ] : null,
+        'oneroster' => has_capability('local/tekoayvurenda:manage', $context) ? [
+            'url' => (new moodle_url('/local/tekoayvurenda/oneroster.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('onerosternav'),
+        ] : null,
         'characters' => has_capability('local/tekoayvurenda:manage', $context) ? [
             'url' => (new moodle_url('/local/tekoayvurenda/characters.php', ['library' => $library->slug]))->out(false),
             'label' => $str('charactersnav'),
