@@ -27,6 +27,7 @@ namespace local_tekoayvurenda\local\import;
 use local_tekoayvurenda\core\control_letter;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\cataloguer;
+use local_tekoayvurenda\local\stacks;
 
 /**
  * Records with their copies, from any library program's MARC file or from a spreadsheet, written into a library in
@@ -124,6 +125,7 @@ final class catalogue_import {
         }
         $transaction->allow_commit();
         catalogue::purge($entityid);
+        stacks::refresh_keys($entityid);
         return $this->stats;
     }
 
