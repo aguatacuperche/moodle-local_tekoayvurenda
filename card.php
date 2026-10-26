@@ -157,6 +157,8 @@ foreach ($readers as $reader) {
         'nobooksfigure' => ($heraldchar = \local_tekoayvurenda\local\characters::of((int) $reader->entityid)['herald'] ?? null)
             && $heraldchar['enabled'] && empty($heraldchar['own'])
             ? \local_tekoayvurenda\local\characters::figure('herald', 'lee') : null,
+        'nobookspuppet' => !empty($heraldchar['enabled']) && empty($heraldchar['own'])
+            ? \local_tekoayvurenda\local\characters::puppet('herald', 'lee') : '',
         'listengarden' => $young ? \local_tekoayvurenda\local\screens::listen(
             ['ui/{lang}/challengegarden', 'ui/{lang}/challengegardenhint']
         ) : null,
