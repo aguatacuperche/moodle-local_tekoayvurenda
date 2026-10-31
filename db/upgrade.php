@@ -347,5 +347,13 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026103129, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026103131) {
+        // Digital items only for the students of a course.
+        if (!$dbman->table_exists('local_tekoayvurenda_fragment')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_tekoayvurenda_fragment');
+        }
+        upgrade_plugin_savepoint(true, 2026103131, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
