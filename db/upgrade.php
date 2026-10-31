@@ -311,5 +311,13 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026102855, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026103104) {
+        // Who keeps one library only, at its desk.
+        if (!$dbman->table_exists('local_tekoayvurenda_keeper')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_tekoayvurenda_keeper');
+        }
+        upgrade_plugin_savepoint(true, 2026103104, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
