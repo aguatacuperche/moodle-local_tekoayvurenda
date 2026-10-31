@@ -319,5 +319,15 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026103104, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026103109) {
+        // The sets of a textbook bank and their titles.
+        foreach (['local_tekoayvurenda_bankset', 'local_tekoayvurenda_banktitle'] as $table) {
+            if (!$dbman->table_exists($table)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', $table);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026103109, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }

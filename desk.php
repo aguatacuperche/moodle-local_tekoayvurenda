@@ -52,6 +52,7 @@ foreach (
     ['deskundo', 'deskrenew', 'desklendanyway', 'deskdismiss', 'deskclose', 'noteloved', 'noteunfinished', 'notemore',
         'deskbadletter', 'desknoloans', 'deskloans', 'deskerror', 'desklate', 'deskreaderopen', 'deskchoosehint',
         'deskconditionout', 'deskconditionin', 'deskholds', 'deskholdready', 'deskholdwaiting', 'deskkeepheld',
+        'deskbankset', 'deskbankmissing', 'deskbankdone', 'deskbankcontract',
         'desklendheld', 'deskroom'] as $key
 ) {
     $strings[$key] = $str($key);
@@ -142,6 +143,9 @@ shell::output($str('desktitle'), $main, $library, '', [
     ], access::can('local/tekoayvurenda:catalogue', $library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/add.php', ['library' => $library->slug]))->out(false),
             'label' => $str('addnav')],
+    ] : [], access::can('local/tekoayvurenda:catalogue', $library) && \local_tekoayvurenda\local\bank::is($library) ? [
+        ['url' => (new moodle_url('/local/tekoayvurenda/bank.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('banknav')],
     ] : [], access::can('local/tekoayvurenda:manage', $library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/libraries.php'))->out(false), 'label' => $str('librariesnav')],
     ] : [])),
