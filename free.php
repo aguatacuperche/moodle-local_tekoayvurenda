@@ -161,5 +161,8 @@ shell::output(
     $OUTPUT->render_from_template('local_tekoayvurenda/free', $data),
     $library,
     '',
-    ['search' => false]
+    ['search' => false, 'nav' => optional_param('help', 0, PARAM_BOOL) ? [] : [['url' => (new moodle_url(
+        '/local/tekoayvurenda/help.php',
+        ['library' => $library->slug, 'piece' => 'free']
+    ))->out(false), 'label' => $str('helpnav')]]]
 );
