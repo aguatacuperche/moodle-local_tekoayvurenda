@@ -180,11 +180,14 @@ class provider implements
         $collection->add_subsystem_link('core_files', [], 'privacy:metadata:core_files');
         $collection->add_user_preference('local_tekoayvurenda_cardlook', 'privacy:metadata:preference:cardlook');
         $collection->add_user_preference('local_tekoayvurenda_stafftold', 'privacy:metadata:preference:stafftold');
+        $collection->add_user_preference('local_tekoayvurenda_newbooks', 'privacy:metadata:preference:newbooks');
+        $collection->add_user_preference('local_tekoayvurenda_newbookslast', 'privacy:metadata:preference:newbookslast');
+        $collection->add_user_preference('local_tekoayvurenda_goal', 'privacy:metadata:preference:goal');
         return $collection;
     }
 
     /**
-     * Exports how the user chose to see their card.
+     * Exports how the user chose to see their card, whether they get the library's news, and their reading goals.
      *
      * @param int $userid
      */
@@ -206,6 +209,17 @@ class provider implements
                 transform::datetime((int) $told),
                 get_string('privacy:metadata:preference:stafftold', 'local_tekoayvurenda')
             );
+        }
+        foreach (['newbooks' => 'newbooks', 'newbookslast' => 'newbookslast', 'goal' => 'goal'] as $name => $key) {
+            $value = get_user_preferences('local_tekoayvurenda_' . $name, null, $userid);
+            if ($value !== null) {
+                writer::export_user_preference(
+                    'local_tekoayvurenda',
+                    'local_tekoayvurenda_' . $name,
+                    $name === 'newbookslast' ? transform::datetime((int) $value) : $value,
+                    get_string('privacy:metadata:preference:' . $key, 'local_tekoayvurenda')
+                );
+            }
         }
     }
 
