@@ -143,6 +143,9 @@ shell::output($str('desktitle'), $main, $library, '', [
     ], access::can('local/tekoayvurenda:catalogue', $library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/add.php', ['library' => $library->slug]))->out(false),
             'label' => $str('addnav')],
+    ] : [], \local_tekoayvurenda\local\bank::is($library) ? [
+        ['url' => (new moodle_url('/local/tekoayvurenda/roll.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('bankrollnav')],
     ] : [], access::can('local/tekoayvurenda:catalogue', $library) && \local_tekoayvurenda\local\bank::is($library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/bank.php', ['library' => $library->slug]))->out(false),
             'label' => $str('banknav')],
