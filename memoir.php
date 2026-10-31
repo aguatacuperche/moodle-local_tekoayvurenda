@@ -37,6 +37,9 @@ $library = catalogue::library($ref);
 shell::require('local/tekoayvurenda:desk', $library);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/memoir.php', ['library' => $ref]));
+if (!$library) {
+    shell::missing(get_string('librarynotfound', 'local_tekoayvurenda'));
+}
 
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 $entityid = (int) $library->entityid;

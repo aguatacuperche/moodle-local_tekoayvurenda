@@ -36,6 +36,9 @@ $library = catalogue::library($ref);
 shell::require('local/tekoayvurenda:catalogue', $library);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/posters.php', ['library' => $ref]));
+if (!$library) {
+    shell::missing(get_string('librarynotfound', 'local_tekoayvurenda'));
+}
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 
 // The places of the room; a library that has none is laid out by its corners.
