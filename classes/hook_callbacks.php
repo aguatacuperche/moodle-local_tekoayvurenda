@@ -37,10 +37,11 @@ final class hook_callbacks {
      */
     public static function primary_extend(primary_extend $hook): void {
         global $DB;
-        if (!isloggedin() || isguestuser() || !\local_tekoayvurenda\local\access::can('local/tekoayvurenda:view', null)) {
+        // The cheap question first: a site without libraries asks nothing more.
+        if (!isloggedin() || isguestuser() || !$DB->record_exists('local_tekoayvurenda_library', [])) {
             return;
         }
-        if (!$DB->record_exists('local_tekoayvurenda_library', [])) {
+        if (!\local_tekoayvurenda\local\access::can('local/tekoayvurenda:view', null)) {
             return;
         }
         $hook->get_primaryview()->add(

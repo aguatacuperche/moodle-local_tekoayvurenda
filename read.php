@@ -94,6 +94,7 @@ shell::output($title, $OUTPUT->render_from_template('local_tekoayvurenda/read', 
         'position' => $place['position'],
         'bookmarks' => $place['bookmarks'],
         'pagecss' => (new moodle_url('/local/tekoayvurenda/app/reader-page.css'))->out(false),
-        'strings' => ['readmarklabel' => $str('readmarklabel'), 'readpage' => $str('readpage')],
+        'strings' => ['readmarklabel' => $str('readmarklabel'), 'readpage' => $str('readpage'),
+            'readmarkdrop' => $str('readmarkdrop')],
     ],
 ]);
