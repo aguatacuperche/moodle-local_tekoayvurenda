@@ -54,7 +54,8 @@ $settings = json_decode((string) $DB->get_field('local_tekoayvurenda_entity', 's
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 $strings = [];
 foreach (
-    ['deskundo', 'deskrenew', 'desklendanyway', 'deskdismiss', 'deskclose', 'profileview', 'noteloved', 'noteunfinished',
+    ['deskundo', 'deskrenew', 'desklendanyway', 'deskdismiss', 'deskclose', 'profileview', 'deskoffline', 'deskofflineone',
+        'deskofflinemany', 'deskbackonline', 'noteloved', 'noteunfinished',
         'notemore',
         'deskbadletter', 'desknoloans', 'deskloans', 'deskerror', 'desklate', 'deskreaderopen', 'deskchoosehint',
         'deskconditionout', 'deskconditionin', 'deskholds', 'deskholdready', 'deskholdwaiting', 'deskkeepheld',

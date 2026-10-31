@@ -1,12 +1,12 @@
-# School library for Moodle (Ayvurenda)
+# Library for Moodle (Ayvurenda)
 
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3+-blue.svg)](LICENSE)
 ![Moodle](https://img.shields.io/badge/Moodle-4.5%E2%80%935.3-orange)
 ![Status](https://img.shields.io/badge/status-pre--alpha-red)
 [![Sponsor](https://img.shields.io/badge/sponsor-Eraorahan-00d4ff)](https://ayvurenda.com)
 
-**Ayvurenda** is a school library for Moodle™, run by the school's librarians, where the readers are the users of the
-site.
+**Ayvurenda** is a library for Moodle™, for schools, secondary schools, universities, academies and public or private
+libraries, run by their librarians, where the readers are the users of the site.
 
 Developed by [Eraorahan](https://ayvurenda.com).
 
