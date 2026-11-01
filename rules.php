@@ -36,7 +36,8 @@ $library = catalogue::library($ref);
 $context = access::context($library);
 shell::require('local/tekoayvurenda:manage', $library);
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/tekoayvurenda/rules.php', ['library' => $ref]));
+$PAGE->set_url(new moodle_url('/local/tekoayvurenda/rules.php', ['library' => $ref] +
+    (optional_param('help', 0, PARAM_BOOL) ? ['help' => 1] : [])));
 
 if (!$library) {
     throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
@@ -156,8 +157,10 @@ foreach (
 $url = fn(string $page) => (new moodle_url('/local/tekoayvurenda/' . $page, ['library' => $library->slug]))->out(false);
 shell::output($str('rulestitle'), $OUTPUT->render_from_template('local_tekoayvurenda/rules', $data), $library, '', [
     'search' => false,
-    'nav' => [
+    'nav' => optional_param('help', 0, PARAM_BOOL) ? [] : [
         ['url' => $url('readers.php'), 'label' => $str('readers')],
         ['url' => $url('desk.php'), 'label' => $str('desktitle')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'rules']))
+            ->out(false), 'label' => $str('helpnav')],
     ],
 ]);
