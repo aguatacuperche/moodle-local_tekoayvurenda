@@ -163,7 +163,7 @@ function local_tekoayvurenda_pluginfile($course, $cm, $context, $filearea, $args
  * site: the name of their centre, its colour, its picture and its line. Null for whoever is not a reader.
  *
  * @param int $userid
- * @return array|null name, library, colour (#rrggbb), logo (address or null), tagline, url.
+ * @return array|null name, library, colour (#rrggbb), picture (address or null), tagline, url.
  */
 function local_tekoayvurenda_tekoaty_user_brand(int $userid): ?array {
     return \local_tekoayvurenda\local\brand::of_user($userid);
