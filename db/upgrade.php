@@ -476,5 +476,16 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110212, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026110215) {
+        // Lending between libraries.
+        $xml = new xmldb_file(__DIR__ . '/install.xml');
+        $xml->loadXMLStructure();
+        $table = $xml->getStructure()->getTable('local_tekoayvurenda_ill');
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026110215, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
