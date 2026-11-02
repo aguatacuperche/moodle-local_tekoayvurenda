@@ -26,6 +26,7 @@ use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\lots;
 use local_tekoayvurenda\local\shell;
+use local_tekoayvurenda\local\zones;
 
 require(__DIR__ . '/../../config.php');
 
@@ -45,7 +46,7 @@ $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a)
 $url = fn(array $params = []) => (new moodle_url('/local/tekoayvurenda/lots.php', ['library' => $library->slug] + $params))
     ->out(false);
 $now = time();
-$date = fn(?int $time) => $time ? userdate($time, get_string('strftimedateshort', 'langconfig')) : '';
+$date = fn(?int $time) => $time ? zones::date($time, 'strftimedateshort', $library) : '';
 $others = $DB->get_records_select_menu(
     'local_tekoayvurenda_library',
     'entityid = :entityid AND id <> :id',

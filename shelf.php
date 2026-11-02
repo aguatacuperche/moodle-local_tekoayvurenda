@@ -27,6 +27,7 @@ use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\desk;
 use local_tekoayvurenda\local\shelf;
 use local_tekoayvurenda\local\shell;
+use local_tekoayvurenda\local\zones;
 
 require(__DIR__ . '/../../config.php');
 
@@ -125,7 +126,7 @@ if (in_array($done, ['lent', 'back'], true)) {
 } else if ($done === 'notlent') {
     $notice = $str('shelfnotlent');
 }
-$date = fn(?int $time) => $time ? userdate($time, get_string('strftimedateshort', 'langconfig')) : '—';
+$date = fn(?int $time) => $time ? zones::date($time, 'strftimedateshort', $library) : '—';
 $boxes = [];
 foreach (\local_tekoayvurenda\local\lots::of_library($library)['received'] as $box) {
     if ($box['lot']->status === 'out') {

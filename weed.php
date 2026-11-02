@@ -27,6 +27,7 @@ use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\shell;
 use local_tekoayvurenda\local\stocktake;
 use local_tekoayvurenda\local\weeding;
+use local_tekoayvurenda\local\zones;
 
 require(__DIR__ . '/../../config.php');
 
@@ -47,7 +48,7 @@ $str = \local_tekoayvurenda\local\skins::speaker($library ?? null);
 $url = fn(array $params = []) => (new moodle_url('/local/tekoayvurenda/weed.php', ['library' => $library->slug] + $params
     + (optional_param('help', 0, PARAM_BOOL) ? ['help' => 1] : [])))->out(false);
 $now = time();
-$date = fn(int $time) => userdate($time, get_string('strftimedate', 'langconfig'));
+$date = fn(int $time) => zones::date($time, 'strftimedate', $library);
 
 if (data_submitted() && confirm_sesskey()) {
     $restore = optional_param('restore', 0, PARAM_INT);
