@@ -29,5 +29,6 @@
  */
 function xmldb_local_tekoayvurenda_install() {
     \local_tekoayvurenda\local\roles::ensure_librarian();
+    \local_tekoayvurenda\local\roles::ensure_manager();
     return true;
 }

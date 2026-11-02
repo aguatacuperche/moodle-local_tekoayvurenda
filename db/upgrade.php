@@ -538,5 +538,11 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110302, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026110304) {
+        // Whoever runs the library of a centre has a role of the plugin's, given in the centre's category.
+        \local_tekoayvurenda\local\roles::ensure_manager();
+        upgrade_plugin_savepoint(true, 2026110304, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
