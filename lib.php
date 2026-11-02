@@ -187,6 +187,16 @@ function local_tekoayvurenda_tekoaty_home_cards(int $userid): array {
 }
 
 /**
+ * Whether someone may enter Aty, by the plans of their centres.
+ *
+ * @param int $userid
+ * @return bool
+ */
+function local_tekoayvurenda_tekoaty_user_allowed(int $userid): bool {
+    return \local_tekoayvurenda\local\plans::app_allowed($userid);
+}
+
+/**
  * What a family sees in Aty of a child's library. Aty has checked that this adult is of this child's family.
  *
  * @param int $adultuserid
