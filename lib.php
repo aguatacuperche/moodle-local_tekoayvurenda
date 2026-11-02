@@ -187,6 +187,17 @@ function local_tekoayvurenda_tekoaty_home_cards(int $userid): array {
 }
 
 /**
+ * What a family sees in Aty of a child's library. Aty has checked that this adult is of this child's family.
+ *
+ * @param int $adultuserid
+ * @param int $childuserid
+ * @return array A list of cards, as Aty's homecards class describes them.
+ */
+function local_tekoayvurenda_tekoaty_child_cards(int $adultuserid, int $childuserid): array {
+    return \local_tekoayvurenda\local\mine::child_cards($childuserid);
+}
+
+/**
  * «Readings» in a course's menu: for whoever can change the course, always (to make its list); for the rest, when the
  * course has some.
  *
