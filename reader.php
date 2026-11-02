@@ -180,7 +180,7 @@ $data = [
     'hasphoto' => $record['photo'] !== '',
     'initial' => $record['initial'],
     'type' => get_string_manager()->string_exists('profiletype' . $record['type'], 'local_tekoayvurenda')
-        ? $str('profiletype' . $record['type']) : '',
+        ? \local_tekoayvurenda\local\skins::say((int) $library->entityid, 'profiletype' . $record['type']) : '',
     'facts' => array_map(fn($f) => ['fact' => $f], $facts),
     'cardcode' => $record['cardcode'],
     'barcode' => $record['barcode'],
