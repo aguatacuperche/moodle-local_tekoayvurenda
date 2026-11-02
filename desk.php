@@ -153,6 +153,8 @@ shell::output($str('desktitle'), $main, $library, '', [
     ] : [], \local_tekoayvurenda\local\bank::is($library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/roll.php', ['library' => $library->slug]))->out(false),
             'label' => $str('bankrollnav')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/bankround.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('bankroundnav')],
     ] : [], access::can('local/tekoayvurenda:catalogue', $library) && \local_tekoayvurenda\local\bank::is($library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/bank.php', ['library' => $library->slug]))->out(false),
             'label' => $str('banknav')],
