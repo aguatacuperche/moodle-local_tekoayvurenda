@@ -408,5 +408,16 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110116, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026110204) {
+        // The passwords and keys of the centres, encrypted from now on.
+        foreach (get_config('local_tekoayvurenda') as $name => $value) {
+            $secret = preg_match('/^(offsite\d+_|cifrakey\d|cifrasecret\d)/', $name);
+            if ($secret && !preg_match('/^(sodium|openssl):/', (string) $value)) {
+                \local_tekoayvurenda\local\secrets::put($name, (string) $value);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026110204, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }

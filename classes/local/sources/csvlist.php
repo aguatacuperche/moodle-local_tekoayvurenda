@@ -28,6 +28,7 @@ use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\core\readers\card_codes;
 use local_tekoayvurenda\core\text;
 use local_tekoayvurenda\local\plans;
+use local_tekoayvurenda\local\practice;
 use local_tekoayvurenda\local\years;
 
 /**
@@ -220,6 +221,9 @@ final class csvlist {
      */
     private static function account(array $person, int $entityid): int {
         global $DB;
+        if (practice::is($entityid)) {
+            return 0;
+        }
         foreach (['idnumber', 'username', 'email'] as $field) {
             $value = trim($person[$field] ?? '');
             if ($value === '') {

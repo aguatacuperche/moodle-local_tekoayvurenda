@@ -84,7 +84,7 @@ final class cifra {
         $DB->set_field(self::T . 'entity', 'settings', json_encode($entity), ['id' => $entityid]);
         foreach (['key', 'secret'] as $name) {
             if (trim((string) ($settings[$name] ?? '')) !== '') {
-                set_config('cifra' . $name . $entityid, trim($settings[$name]), 'local_tekoayvurenda');
+                \local_tekoayvurenda\local\secrets::put('cifra' . $name . $entityid, trim($settings[$name]));
             }
         }
         \local_tekoayvurenda\event\connector_changed::fire($entityid, null, ['kind' => 'cifra']);
@@ -211,8 +211,8 @@ final class cifra {
         global $DB;
         $entity = json_decode((string) $DB->get_field(self::T . 'entity', 'settings', ['id' => $entityid]), true) ?: [];
         return ($entity['cifra'] ?? []) + [
-            'key' => (string) get_config('local_tekoayvurenda', 'cifrakey' . $entityid),
-            'secret' => (string) get_config('local_tekoayvurenda', 'cifrasecret' . $entityid),
+            'key' => \local_tekoayvurenda\local\secrets::get('cifrakey' . $entityid),
+            'secret' => \local_tekoayvurenda\local\secrets::get('cifrasecret' . $entityid),
         ];
     }
 

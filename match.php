@@ -34,6 +34,7 @@ require_login(null, false);
 $library = catalogue::library($ref);
 $context = access::context($library);
 shell::require('local/tekoayvurenda:manage', $library);
+shell::no_practice($library);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/match.php', ['library' => $ref]));
 
