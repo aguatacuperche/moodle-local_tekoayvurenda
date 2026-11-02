@@ -85,6 +85,8 @@ final class rules {
             $DB->insert_records(self::TABLE, array_values($clean));
         }
         $transaction->allow_commit();
+        $entityid = (int) $DB->get_field('local_tekoayvurenda_library', 'entityid', ['id' => $libraryid]);
+        \local_tekoayvurenda\event\rules_changed::fire($entityid, $libraryid, ['count' => count($clean)]);
         return count($clean);
     }
 
