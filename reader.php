@@ -44,7 +44,7 @@ if (!$own) {
 }
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/reader.php', ['library' => $ref, 'id' => $id]));
-$str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
+$str = \local_tekoayvurenda\local\skins::speaker($library ?? null);
 if (!$library) {
     shell::missing($str('readernothere'));
 }

@@ -44,6 +44,7 @@ class make_copies extends \core\task\scheduled_task {
         global $DB;
         \local_tekoayvurenda\local\covers::forget_drafts();
         \local_tekoayvurenda\local\relay::forget();
+        \local_tekoayvurenda\local\practice::sweep();
         foreach ($DB->get_fieldset_select('local_tekoayvurenda_entity', 'id', '1 = 1') as $entityid) {
             if (\local_tekoayvurenda\local\practice::is((int) $entityid)) {
                 continue;
