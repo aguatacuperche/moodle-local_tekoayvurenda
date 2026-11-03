@@ -220,6 +220,10 @@ function local_tekoayvurenda_extend_navigation_course(navigation_node $navigatio
     if ((int) $course->id === (int) SITEID) {
         return;
     }
+    // Nobody's course shows it while every library they could reach is still getting ready for its readers.
+    if (!\local_tekoayvurenda\local\access::sees_any()) {
+        return;
+    }
     $list = \local_tekoayvurenda\local\readings::of_course((int) $course->id);
     if (has_capability('moodle/course:update', $context)) {
         if (!$list && !$DB->record_exists_select('local_tekoayvurenda_library', 'kind <> :bank', ['bank' => 'bank'])) {

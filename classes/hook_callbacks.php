@@ -54,7 +54,8 @@ final class hook_callbacks {
         if (!isloggedin() || isguestuser() || !$DB->record_exists('local_tekoayvurenda_library', [])) {
             return;
         }
-        if (!\local_tekoayvurenda\local\access::can('local/tekoayvurenda:view', null)) {
+        // Not while every centre the person could see is still getting ready for its readers.
+        if (!\local_tekoayvurenda\local\access::sees_any()) {
             return;
         }
         $hook->get_primaryview()->add(
