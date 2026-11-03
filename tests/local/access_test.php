@@ -260,4 +260,22 @@ final class access_test extends \advanced_testcase {
         $this->assertTrue(access::can('local/tekoayvurenda:desk', $practice, (int) $w->la->id));
         $this->assertFalse(access::can('local/tekoayvurenda:desk', $practice, (int) $w->outsider->id));
     }
+
+    /**
+     * With centres apart, a centre whose category was deleted does not open to the whole site.
+     */
+    public function test_category_gone(): void {
+        global $DB;
+        $this->resetAfterTest();
+        set_config('entitycategories', 1, 'local_tekoayvurenda');
+        $dg = $this->getDataGenerator();
+        $library = $dg->get_plugin_generator('local_tekoayvurenda')->create_library();
+        $category = $dg->create_category();
+        $DB->set_field('local_tekoayvurenda_entity', 'categoryid', $category->id, ['id' => $library->entityid]);
+        $anyone = $dg->create_user();
+        $category->delete_full(false);
+        access::forget();
+        \cache::make('local_tekoayvurenda', 'access')->purge();
+        $this->assertFalse(access::can('local/tekoayvurenda:view', (int) $library->entityid, (int) $anyone->id));
+    }
 }
