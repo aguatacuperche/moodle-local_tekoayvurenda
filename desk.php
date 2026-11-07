@@ -185,7 +185,8 @@ shell::output($str('desktitle'), $main, $library, '', [
         ['url' => (new moodle_url('/local/tekoayvurenda/bank.php', ['library' => $library->slug]))->out(false),
             'label' => $str('banknav')],
     ] : [], [
-        ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'desk']))
+        ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug,
+            'piece' => \local_tekoayvurenda\local\bank::is($library) ? 'bank' : 'desk']))
             ->out(false), 'label' => $str('helpnav')],
     ]) : array_merge([
         ['url' => (new moodle_url('/local/tekoayvurenda/readers.php', ['library' => $library->slug]))->out(false),
@@ -200,7 +201,8 @@ shell::output($str('desktitle'), $main, $library, '', [
             'label' => $str('copiesnav')],
         ['url' => (new moodle_url('/local/tekoayvurenda/reports.php', ['library' => $library->slug]))->out(false),
             'label' => $str('reportsnav')],
-        ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'desk']))
+        ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug,
+            'piece' => \local_tekoayvurenda\local\bank::is($library) ? 'bank' : 'desk']))
             ->out(false), 'label' => $str('helpnav')],
     ], access::can('local/tekoayvurenda:catalogue', $library) ? [
         ['url' => (new moodle_url('/local/tekoayvurenda/add.php', ['library' => $library->slug]))->out(false),
