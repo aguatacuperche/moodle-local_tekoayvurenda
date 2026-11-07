@@ -118,6 +118,7 @@ final class visit {
         return ['url' => (new \moodle_url('/local/tekoayvurenda/visit.php', ['library' => $library->slug]))->out(false),
             'label' => get_string('visitenter', 'local_tekoayvurenda'),
             'hint' => get_string('visitenterhint', 'local_tekoayvurenda'),
+            'enter' => get_string('visitgo', 'local_tekoayvurenda'),
             'day' => $hall['layers'][0]['day'], 'night' => $hall['layers'][0]['night'],
             'position' => round($hall['focus'] / self::SIZE[0] * 100)];
     }
