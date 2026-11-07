@@ -42,6 +42,15 @@ if (!$library) {
     shell::output(get_string('pluginname', 'local_tekoayvurenda'), $html);
     die();
 }
+// A bank of textbooks is not a library to visit: its pupil sees the books lent for the year, and until when.
+if (
+    \local_tekoayvurenda\local\bank::is($library) && !access::can('local/tekoayvurenda:desk', $library)
+        && !access::keeps($library)
+) {
+    $html = $OUTPUT->render_from_template('local_tekoayvurenda/bank_mine', screens::bank_mine($library));
+    shell::output(get_string('bankminetitle', 'local_tekoayvurenda'), $html, $library, '', ['search' => false]);
+    die();
+}
 $html = $OUTPUT->render_from_template('local_tekoayvurenda/home', screens::home($library));
 // The home has its own search, at the top.
 shell::output(get_string('homeheading', 'local_tekoayvurenda'), $html, $library, '', ['search' => false]);

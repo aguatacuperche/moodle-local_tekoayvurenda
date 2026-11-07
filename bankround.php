@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\bank;
 use local_tekoayvurenda\local\bankround;
 use local_tekoayvurenda\local\catalogue;
@@ -34,7 +35,10 @@ require(__DIR__ . '/../../config.php');
 $ref = required_param('library', PARAM_ALPHANUMEXT);
 require_login(null, false);
 $library = catalogue::library($ref);
-shell::require('local/tekoayvurenda:desk', $library);
+// Whoever keeps a bank (a teacher who coordinates it) runs it all: its desk, its classes, its round and its sets.
+if (!($library && bank::is($library) && access::keeps($library))) {
+    shell::require('local/tekoayvurenda:desk', $library);
+}
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/bankround.php', ['library' => $ref]));
 

@@ -166,12 +166,21 @@ $main = '<section class="ayv-desk" aria-labelledby="ayv-desk-title">
 shell::output($str('desktitle'), $main, $library, '', [
     'search' => false,
     'scripts' => ['camera', 'desk'],
-    'nav' => $help ? [] : ($own ? [
+    'nav' => $help ? [] : ($own ? array_merge([
         ['url' => (new moodle_url('/local/tekoayvurenda/index.php', ['library' => $library->slug]))->out(false),
             'label' => $str('deskcatalogue')],
+    ], \local_tekoayvurenda\local\bank::is($library) ? [
+        // Whoever keeps a bank runs its classes, its round and its sets too.
+        ['url' => (new moodle_url('/local/tekoayvurenda/roll.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('bankrollnav')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/bankround.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('bankroundnav')],
+        ['url' => (new moodle_url('/local/tekoayvurenda/bank.php', ['library' => $library->slug]))->out(false),
+            'label' => $str('banknav')],
+    ] : [], [
         ['url' => (new moodle_url('/local/tekoayvurenda/help.php', ['library' => $library->slug, 'piece' => 'desk']))
             ->out(false), 'label' => $str('helpnav')],
-    ] : array_merge([
+    ]) : array_merge([
         ['url' => (new moodle_url('/local/tekoayvurenda/readers.php', ['library' => $library->slug]))->out(false),
             'label' => $str('readers')],
         ['url' => (new moodle_url('/local/tekoayvurenda/index.php', ['library' => $library->slug]))->out(false),
