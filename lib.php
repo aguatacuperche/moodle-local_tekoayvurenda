@@ -89,7 +89,15 @@ function local_tekoayvurenda_pluginfile($course, $cm, $context, $filearea, $args
         if (!$entityid) {
             return false;
         }
-        if (!$anyone || !$library || empty(\local_tekoayvurenda\local\window::settings($library)['open'])) {
+        // A portrait is the centre's: open to anyone where one of its libraries has its window open (the public visit).
+        $open = false;
+        if ($anyone) {
+            $windows = $library ? [$library] : $DB->get_records('local_tekoayvurenda_library', ['entityid' => $entityid]);
+            foreach ($windows as $window) {
+                $open = $open || !empty(\local_tekoayvurenda\local\window::settings($window)['open']);
+            }
+        }
+        if (!$open) {
             require_login(null, false);
             \local_tekoayvurenda\local\access::require('local/tekoayvurenda:view', $entityid);
         }
