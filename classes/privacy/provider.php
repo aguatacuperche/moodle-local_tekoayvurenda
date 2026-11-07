@@ -260,14 +260,16 @@ class provider implements
                 get_string('privacy:metadata:preference:cardlook', 'local_tekoayvurenda')
             );
         }
-        $told = get_user_preferences('local_tekoayvurenda_stafftold', null, $userid);
-        if ($told !== null) {
-            writer::export_user_preference(
-                'local_tekoayvurenda',
-                'local_tekoayvurenda_stafftold',
-                transform::datetime((int) $told),
-                get_string('privacy:metadata:preference:stafftold', 'local_tekoayvurenda')
-            );
+        // When they were last told what waited, once and then for each centre (since 0.175: «…_stafftold_<centre>»).
+        foreach ((array) get_user_preferences(null, null, $userid) as $name => $told) {
+            if ($name === 'local_tekoayvurenda_stafftold' || str_starts_with($name, 'local_tekoayvurenda_stafftold_')) {
+                writer::export_user_preference(
+                    'local_tekoayvurenda',
+                    $name,
+                    transform::datetime((int) $told),
+                    get_string('privacy:metadata:preference:stafftold', 'local_tekoayvurenda')
+                );
+            }
         }
         $names = ['newbooks' => 'newbooks', 'newbookslast' => 'newbookslast', 'goal' => 'goal', 'lastsearch' => 'lastsearch'];
         foreach ($names as $name => $key) {
