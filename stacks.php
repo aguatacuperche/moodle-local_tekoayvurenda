@@ -32,7 +32,7 @@ use local_tekoayvurenda\local\stacks;
 
 require(__DIR__ . '/../../config.php');
 
-$ref = required_param('library', PARAM_ALPHANUMEXT);
+$ref = \local_tekoayvurenda\local\shell::library_ref();
 $place = optional_param('place', -1, PARAM_INT);
 $corner = optional_param('corner', '', PARAM_ALPHANUM);
 $all = optional_param('all', 0, PARAM_BOOL);

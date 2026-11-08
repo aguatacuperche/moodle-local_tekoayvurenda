@@ -29,7 +29,7 @@ use local_tekoayvurenda\local\shell;
 
 require(__DIR__ . '/../../config.php');
 
-$ref = required_param('library', PARAM_ALPHANUMEXT);
+$ref = \local_tekoayvurenda\local\shell::library_ref();
 $query = trim(optional_param('q', '', PARAM_TEXT));
 require_login(null, false);
 $library = catalogue::library($ref);

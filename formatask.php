@@ -29,7 +29,7 @@ use local_tekoayvurenda\local\shell;
 require(__DIR__ . '/../../config.php');
 
 require_login(null, false);
-$library = catalogue::library(required_param('library', PARAM_ALPHANUMEXT));
+$library = catalogue::library(\local_tekoayvurenda\local\shell::library_ref());
 shell::require('local/tekoayvurenda:view', $library);
 if (!$library) {
     shell::missing(get_string('nolibrary', 'local_tekoayvurenda'));
