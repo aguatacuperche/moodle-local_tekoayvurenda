@@ -23,7 +23,6 @@
  */
 
 use local_tekoayvurenda\core\digital_rules;
-use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\digital;
 use local_tekoayvurenda\local\shell;
@@ -40,16 +39,20 @@ $PAGE->set_url(new moodle_url('/local/tekoayvurenda/read.php', ['library' => $re
 
 $library = catalogue::library($ref);
 if (!$library) {
-    throw new moodle_exception('nolibrary', 'local_tekoayvurenda');
+    shell::missing(get_string('nolibrary', 'local_tekoayvurenda'));
 }
-$item = digital::get($id, $library);
+// What is not of this centre is not here, the same as what never was: the library's page that says so, never Moodle's.
+$item = $DB->get_record('local_tekoayvurenda_digital', ['id' => $id, 'entityid' => $library->entityid]);
+if (!$item) {
+    shell::missing(get_string('recordnotfound', 'local_tekoayvurenda'), $library);
+}
 // Someone without an account reads what is in an open window; the place they reach stays in their browser.
 $anyone = (!isloggedin() || isguestuser()) && window::shows($item);
 if (!$anyone) {
     require_login(null, false);
     shell::require('local/tekoayvurenda:view', $library);
     if (!digital::visible($item, digital::viewer((int) $library->entityid, (int) $USER->id))) {
-        throw new required_capability_exception(access::context($library), 'local/tekoayvurenda:desk', 'nopermissions', '');
+        shell::refuse(get_string('readnotforyou', 'local_tekoayvurenda'), $library);
     }
 }
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
