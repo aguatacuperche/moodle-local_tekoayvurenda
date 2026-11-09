@@ -90,6 +90,7 @@ $herald = !$lists['ready'] && !$lists['waiting']
     ? \local_tekoayvurenda\local\characters::say($entityid, 'herald', 'holdsquiet', [], 'lee') : null;
 $data = [
     'heading' => $str('holdstitle'),
+    'life' => \local_tekoayvurenda\local\life::holds($library, time()),
     'intro' => $str('holdsintroshort'),
     'notice' => $notice,
     'action' => (new moodle_url('/local/tekoayvurenda/hold.php'))->out(false),
