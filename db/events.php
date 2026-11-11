@@ -30,4 +30,13 @@ $observers = [
         'eventname' => '\core\event\course_deleted',
         'callback' => '\local_tekoayvurenda\local\readings::course_deleted',
     ],
+    // Whoever is given a place in a library hears it, with the way to its desk.
+    [
+        'eventname' => '\core\event\role_assigned',
+        'callback' => '\local_tekoayvurenda\local\welcome::role_assigned',
+    ],
+    [
+        'eventname' => '\local_tekoayvurenda\event\keeper_added',
+        'callback' => '\local_tekoayvurenda\local\welcome::keeper_added',
+    ],
 ];
