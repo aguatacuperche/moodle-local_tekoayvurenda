@@ -706,6 +706,8 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110819, 'local', 'tekoayvurenda');
     }
 
+    // A setting a version brings gets its value now, so that Moodle does not stop on it on «New settings».
+    \local_tekoayvurenda\local\sitesettings::settle();
     return true;
 }
 

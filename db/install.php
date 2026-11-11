@@ -23,12 +23,14 @@
  */
 
 /**
- * Creates the librarian role.
+ * Creates the librarian's and the manager's roles, and gives the site's settings their values, so that Moodle does not
+ * stop on them on «New settings»: none is needed to start.
  *
  * @return bool
  */
 function xmldb_local_tekoayvurenda_install() {
     \local_tekoayvurenda\local\roles::ensure_librarian();
     \local_tekoayvurenda\local\roles::ensure_manager();
+    \local_tekoayvurenda\local\sitesettings::settle();
     return true;
 }
