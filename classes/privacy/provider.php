@@ -256,6 +256,7 @@ class provider implements
         $collection->add_user_preference('local_tekoayvurenda_goal', 'privacy:metadata:preference:goal');
         $collection->add_user_preference('local_tekoayvurenda_lastsearch', 'privacy:metadata:preference:lastsearch');
         $collection->add_user_preference('local_tekoayvurenda_openfolded', 'privacy:metadata:preference:openfolded');
+        $collection->add_user_preference('local_tekoayvurenda_firstdayfolded', 'privacy:metadata:preference:firstdayfolded');
         return $collection;
     }
 
@@ -295,7 +296,7 @@ class provider implements
             }
         }
         $names = ['newbooks' => 'newbooks', 'newbookslast' => 'newbookslast', 'goal' => 'goal', 'lastsearch' => 'lastsearch',
-            'openfolded' => 'openfolded'];
+            'openfolded' => 'openfolded', 'firstdayfolded' => 'firstdayfolded'];
         foreach ($names as $name => $key) {
             $value = get_user_preferences('local_tekoayvurenda_' . $name, null, $userid);
             if ($value !== null) {
