@@ -23,6 +23,7 @@
  */
 
 use local_tekoayvurenda\local\access;
+use local_tekoayvurenda\local\busy;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\cataloguer;
 use local_tekoayvurenda\local\plan_full;
@@ -76,7 +77,7 @@ if (data_submitted() && confirm_sesskey()) {
             $recordid = 0;
         } catch (invalid_parameter_exception $e) {
             $error = $str('addtaken', preg_replace('/^.*taken:/', '', $e->debuginfo ?? ''));
-        } catch (plan_full $e) {
+        } catch (plan_full | busy $e) {
             $error = $e->getMessage();
         }
     }
