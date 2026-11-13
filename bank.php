@@ -42,7 +42,21 @@ $PAGE->set_url(new moodle_url('/local/tekoayvurenda/bank.php', ['library' => $re
 
 $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
 if (!$library || !bank::is($library)) {
-    shell::missing($str('banknotbank'), $library);
+    // Not a bank: the centre's bank if it has one; if not, where one is opened (a library of the kind «textbook bank»).
+    $other = $library ? $DB->get_records(
+        'local_tekoayvurenda_library',
+        ['entityid' => $library->entityid, 'kind' => bank::KIND],
+        'id',
+        'id, slug',
+        0,
+        1
+    ) : [];
+    if ($other) {
+        redirect(new moodle_url('/local/tekoayvurenda/bank.php', ['library' => reset($other)->slug]));
+    }
+    shell::missing($str('banknotbank'), $library, $library && access::can('local/tekoayvurenda:manage', $library)
+        ? [(new moodle_url('/local/tekoayvurenda/libraries.php', ['library' => $library->slug]))->out(false),
+            $str('banknotbankopen')] : null);
 }
 $notice = '';
 if (data_submitted() && confirm_sesskey()) {
