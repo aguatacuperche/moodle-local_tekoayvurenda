@@ -218,13 +218,17 @@ function local_tekoayvurenda_tekoaty_user_allowed(int $userid): bool {
 }
 
 /**
- * What a family sees in Aty of a child's library. Aty has checked that this adult is of this child's family.
+ * What a family sees in Aty of a child's library. Aty has checked that this adult is of this child's family;
+ * checked here too, whatever the caller did, as the family record (Family) says.
  *
  * @param int $adultuserid
  * @param int $childuserid
  * @return array A list of cards, as Aty's homecards class describes them.
  */
 function local_tekoayvurenda_tekoaty_child_cards(int $adultuserid, int $childuserid): array {
+    if (!\local_tekoayvurenda\output\mobile::is_family($adultuserid, $childuserid)) {
+        return [];
+    }
     return \local_tekoayvurenda\local\mine::child_cards($childuserid);
 }
 
