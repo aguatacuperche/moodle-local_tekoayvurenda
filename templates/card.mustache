@@ -86,7 +86,7 @@
     {{! Who has never chosen sees the choice first: an adult need not go through the whole game to put it aside. }}
     {{#choosefirst}}<div class="ayv-mine-first">{{> local_tekoayvurenda/card_lookchoice}}</div>{{/choosefirst}}
     {{#herald}}{{> local_tekoayvurenda/bubble}}{{/herald}}
-    {{#classship}}<div class="ayv-bc-carne" data-estado="{{state}}">{{> local_tekoayvurenda/garland}}<p>{{{line}}}</p></div>{{/classship}}
+    {{#classship}}<div class="ayv-bc-carne" data-estado="{{state}}">{{> local_tekoayvurenda/garland}}<p>{{{line}}}</p>{{#listen}}{{> local_tekoayvurenda/listen}}{{/listen}}</div>{{/classship}}
     {{#bookletcard}}
     <div class="ayv-lb-carne">{{{medal}}}
         <p>{{{ready}}}</p>
