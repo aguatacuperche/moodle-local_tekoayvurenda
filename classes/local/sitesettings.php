@@ -50,6 +50,13 @@ final class sitesettings {
                 (new \moodle_url('/local/tekoayvurenda/index.php'))->out(false)
             )
         ));
+        // A key of Google Books of the site's own: without it, it shares Google's common allowance, often spent.
+        $settings->add(new \admin_setting_configpasswordunmask(
+            'local_tekoayvurenda/googlebookskey',
+            $str('googlebookskey'),
+            $str('googlebookskey_desc'),
+            ''
+        ));
         // The Z39.50 bridge: catalogues that only speak Z39.50 (REBECA), asked as SRU through a service of Eraorahan.
         $settings->add(new \admin_setting_configtext(
             'local_tekoayvurenda/z3950bridge',
