@@ -25,6 +25,7 @@
 use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\digital;
+use local_tekoayvurenda\local\listens;
 use local_tekoayvurenda\local\shell;
 use local_tekoayvurenda\local\voices;
 
@@ -59,14 +60,18 @@ foreach ($found['records'] as $record) {
         'voices' => array_map(fn($group) => $group['item']->part !== null ? [
             'label' => voices::reading_label($group['parts']),
             'audio' => '',
+            'heardid' => 0,
             'listen' => $url('read.php', ['id' => $group['item']->id]),
             'listenlabel' => $str('digitalactionaudio'),
+            'listens' => listens::reading($group['parts'], 'public') ?? false,
         ] : [
             'label' => trim(((string) $group['item']->title !== '' ? $group['item']->title : $str('ayvurandevoice')) .
                 ((string) $group['item']->signature !== '' ? ' · ' . $group['item']->signature : '')),
             'audio' => digital::file_url($group['item']),
+            'heardid' => (int) $group['item']->id,
             'listen' => '',
             'listenlabel' => '',
+            'listens' => listens::of($group['item'], 'public') ?? false,
         ], voices::readings($record['voices'])),
     ];
 }

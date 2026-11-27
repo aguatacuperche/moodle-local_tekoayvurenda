@@ -82,6 +82,14 @@ $functions = [
         'ajax' => true,
         'loginrequired' => true,
     ],
+    'local_tekoayvurenda_voice_heard' => [
+        'classname' => \local_tekoayvurenda\external\voice_heard::class,
+        'description' => 'Counts one more listen of a voice heard for a while, never who heard it.',
+        'type' => 'write',
+        'capabilities' => 'local/tekoayvurenda:view',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
     'local_tekoayvurenda_howto_ask' => [
         'classname' => \local_tekoayvurenda\external\howto_ask::class,
         'description' => 'The tasks and settings that answer what the staff ask.',
