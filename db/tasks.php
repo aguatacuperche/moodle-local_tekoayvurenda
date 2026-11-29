@@ -73,4 +73,14 @@ $tasks = [
         'month' => '*',
         'dayofweek' => '*',
     ],
+    [
+        // The suggestions: what waits to go to Eraorahan, what Eraorahan has, and the summary of the ideas from 8:00.
+        'classname' => 'local_tekoayvurenda\task\proposal_round',
+        'blocking' => 0,
+        'minute' => '20',
+        'hour' => '*',
+        'day' => '*',
+        'month' => '*',
+        'dayofweek' => '*',
+    ],
 ];
