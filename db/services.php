@@ -138,4 +138,21 @@ $functions = [
         'ajax' => true,
         'loginrequired' => true,
     ],
+    'local_tekoayvurenda_desk_action' => [
+        'classname' => \local_tekoayvurenda\external\desk_action::class,
+        'description' => 'What the desk asks: lend, give back, renew, a reader\'s panel, the day\'s list.',
+        'type' => 'write',
+        'capabilities' => 'local/tekoayvurenda:desk',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
+    'local_tekoayvurenda_add_action' => [
+        'classname' => \local_tekoayvurenda\external\add_action::class,
+        'description' => 'What the screen that adds books asks: a book by its ISBN or some words, save, undo; and the '
+            . 'classes and subjects offered while they are typed.',
+        'type' => 'write',
+        'capabilities' => 'local/tekoayvurenda:catalogue',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
 ];
