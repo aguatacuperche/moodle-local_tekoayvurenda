@@ -294,7 +294,6 @@ foreach (digital::of_record($recordid, $library, ['who' => 'desk', 'stage' => nu
 $covers = \local_tekoayvurenda\local\covers::urls([$recordid]);
 $data = [
     'heading' => $found['record']->title,
-    'eyebrow' => $str('digitaleyebrow'),
     'authors' => $found['card']['authors'] ?? '',
     'hascover' => isset($covers[$recordid]),
     'coverurl' => $covers[$recordid] ?? '',

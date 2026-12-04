@@ -92,7 +92,7 @@ if ($group === null) {
         'heading' => $str('readers'),
         'life' => \local_tekoayvurenda\local\life::readers($library, time()),
         'notice' => $erased ? $str($erased === 2 ? 'readererasedaccount' : 'readererased') : '',
-        'summary' => $howmany($total) . ($groups ? ' · ' . $howgroups : ''),
+        'summary' => $howmany($total) . ($groups ? ', ' . $howgroups : ''),
         'bring' => $manage ? ['url' => (new moodle_url(
             '/local/tekoayvurenda/sources.php',
             ['library' => $library->slug] + $keep
@@ -210,7 +210,7 @@ if ($group === null) {
         $challenge = \local_tekoayvurenda\local\challenges::of((int) $library->entityid, $group);
         $choices = \local_tekoayvurenda\local\challenges::choices($challenge);
         $garden = array_map(
-            fn($p) => ['label' => $str('challengeplanted', $p['term']) . ' · ' . $str('challengekind' . $p['kind'])],
+            fn($p) => ['label' => $str('challengeplanted', $p['term']) . ', ' . $str('challengekind' . $p['kind'])],
             \local_tekoayvurenda\local\challenges::garden((int) $library->entityid, $group)
         );
         $off = \local_tekoayvurenda\local\challenges::stage_off(

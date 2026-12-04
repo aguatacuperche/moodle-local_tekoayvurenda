@@ -64,7 +64,7 @@ $data = [
     'haskeepers' => (bool) keepers::of((int) $library->id),
     'none' => $str('keepersnone'),
     'query' => $query,
-    'found' => array_map(fn($c) => $c + ['typelabel' => implode(' · ', array_filter([get_string_manager()->string_exists(
+    'found' => array_map(fn($c) => $c + ['typelabel' => implode(', ', array_filter([get_string_manager()->string_exists(
         'keepertype' . $c['type'],
         'local_tekoayvurenda'
     ) ? $str(\local_tekoayvurenda\local\skins::words((int) $library->entityid, 'keepertype' . $c['type'])) : '',
