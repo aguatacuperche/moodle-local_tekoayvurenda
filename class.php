@@ -314,9 +314,16 @@ shell::output($str('classtitle'), $OUTPUT->render_from_template('local_tekoayvur
     'search' => false,
     // The island in 3D, only where there is one to draw.
     'scripts' => $scripts,
-    // The guided help is the tutor's: a pupil has nothing to choose here.
-    'nav' => optional_param('help', 0, PARAM_BOOL) || $pupil !== null ? [] : [['url' => (new moodle_url(
-        '/local/tekoayvurenda/help.php',
-        ['library' => $library->slug, 'piece' => 'myclass']
-    ))->out(false), 'label' => $str('helpnav')]],
+    // The guided help is the tutor's: a pupil has nothing to choose here. Nor the hour of the library, when the tutor
+    // brings the class and lends to it.
+    'nav' => optional_param('help', 0, PARAM_BOOL) || $pupil !== null ? [] : array_merge(
+        \local_tekoayvurenda\local\classvisit::tutor_groups($library, (int) $USER->id, $now) ? [['url' => (new moodle_url(
+            '/local/tekoayvurenda/classvisit.php',
+            ['library' => $library->slug]
+        ))->out(false), 'label' => $str('deskclassbutton')]] : [],
+        [['url' => (new moodle_url(
+            '/local/tekoayvurenda/help.php',
+            ['library' => $library->slug, 'piece' => 'myclass']
+        ))->out(false), 'label' => $str('helpnav')]]
+    ),
 ]);

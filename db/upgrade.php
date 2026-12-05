@@ -1081,6 +1081,16 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120500, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026120502) {
+        // The bichito of each reader without a photo, kept once given so that nobody in a class shares it.
+        $table = new xmldb_table('local_tekoayvurenda_reader');
+        $field = new xmldb_field('creature', XMLDB_TYPE_INTEGER, '3', null, null, null, null, 'band');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026120502, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
 
