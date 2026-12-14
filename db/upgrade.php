@@ -1091,6 +1091,12 @@ function xmldb_local_tekoayvurenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120502, 'local', 'tekoayvurenda');
     }
 
+    if ($oldversion < 2026121401) {
+        // The signature is always there: the site's switch for it goes.
+        unset_config('planmadewith', 'local_tekoayvurenda');
+        upgrade_plugin_savepoint(true, 2026121401, 'local', 'tekoayvurenda');
+    }
+
     return true;
 }
 
