@@ -742,10 +742,14 @@ document.addEventListener(\'error\', function(e) {
         }
         $art = \core_component::get_component_directory('local_tekoayvurendaarte')
             ? '<p>' . $str('creditsart') . '</p>' : '';
+        // Who makes it, as text: like the signature, it leads only where the site's settings say, if they say it.
+        $site = plans::made_with()['madewithurl'];
+        $made = $site === '' ? $str('creditsmade')
+            : '<a href="' . s($site) . '" target="_blank" rel="noopener">' . $str('creditsmade') . '</a>';
         return '<dialog class="ayv-credits" id="ayv-credits" aria-labelledby="ayv-credits-title">
 <h2 id="ayv-credits-title" class="ayv-section-title">Ayvurenda</h2>
 <p class="ayv-field-hint">' . $str('creditsversion', $info->release ?? '') . '</p>
-<p>' . $str('creditsmade') . ', <a href="https://ayvurenda.com" target="_blank" rel="noopener">https://ayvurenda.com</a></p>
+<p>' . $made . '</p>
 <p><a href="https://github.com/aguatacuperche/moodle-local_tekoayvurenda" target="_blank" rel="noopener">'
             . $str('creditscode') . '</a></p>
 ' . $art . '<p class="ayv-field-hint">' . $str('creditswith', implode(', ', $with)) . '</p>
