@@ -45,8 +45,8 @@ final class channel {
         if (get_config('local_tekoayvurenda', 'entitycategories')) {
             return false;
         }
-        return class_exists('\local_tekomarandu\api') && method_exists('\local_tekomarandu\api', 'channel_ready')
-            && \local_tekomarandu\api::channel_ready();
+        return peers::marandu() && method_exists(peers::marandu(), 'channel_ready')
+            && peers::marandu()::channel_ready();
     }
 
     /**
@@ -102,7 +102,7 @@ final class channel {
         if (!$content) {
             return 0;
         }
-        return (int) \local_tekomarandu\api::channel_post(
+        return (int) peers::marandu()::channel_post(
             self::COMPONENT,
             'book',
             $content,
@@ -203,13 +203,13 @@ final class channel {
             $number = self::number($entityid, $now);
             // A milestone the channel already has (in review, ready, published or turned down) is not sent again.
             if (
-                $number['content'] && method_exists('\local_tekomarandu\api', 'channel_state')
-                && \local_tekomarandu\api::channel_state(self::COMPONENT, 'big_number', $number['key']) !== null
+                $number['content'] && method_exists(peers::marandu(), 'channel_state')
+                && peers::marandu()::channel_state(self::COMPONENT, 'big_number', $number['key']) !== null
             ) {
                 continue;
             }
             if (
-                $number['content'] && \local_tekomarandu\api::channel_post(
+                $number['content'] && peers::marandu()::channel_post(
                     self::COMPONENT,
                     'big_number',
                     $number['content'],

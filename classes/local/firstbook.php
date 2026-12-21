@@ -117,7 +117,7 @@ final class firstbook {
      */
     public static function run(int $now, ?array $centres = null): int {
         global $DB;
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             return 0;
         }
         $told = 0;
@@ -183,7 +183,7 @@ final class firstbook {
             : '';
         $told = 0;
         $seen = [];
-        foreach (\local_tekofamily\api::adults_of_child((int) $child->id) as $adult) {
+        foreach (peers::family()::adults_of_child((int) $child->id) as $adult) {
             $user = $adult->userid ? \core_user::get_user((int) $adult->userid) : null;
             if ($user && (!empty($user->deleted) || !empty($user->suspended))) {
                 continue;

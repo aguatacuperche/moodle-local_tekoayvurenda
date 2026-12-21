@@ -55,7 +55,7 @@ final class work {
      */
     public static function level(string $class, ?int $contract = null): string {
         if ($contract === null) {
-            $board = '\\block_tekotembiapo\\local\\board';
+            $board = peers::find('tembiapo', 'local\\board', 'block');
             $contract = class_exists($board) && defined($board . '::CONTRACT') ? (int) constant($board . '::CONTRACT') : 3;
         }
         return $class === 'urgent' || $contract >= 4 ? $class : 'today';

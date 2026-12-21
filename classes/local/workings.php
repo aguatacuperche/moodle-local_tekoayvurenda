@@ -461,7 +461,7 @@ final class workings {
         ]]);
         // The postcard of the first book, to the family of a young reader (the first «subidón»; 13 November). Without the
         // families' record nobody is written to: it says so, without a light that would promise it.
-        $record = class_exists('\\local_tekofamily\\api');
+        $record = peers::family() !== '';
         $postcard = firstbook::on($entityid);
         $families[] = $phrase('firstbook', 'postcard', $str('hiwspinepostcard'), $str(
             !$record ? 'hiwfirstbooknofamily' : ($postcard ? 'hiwfirstbookon' : 'hiwfirstbookoff')

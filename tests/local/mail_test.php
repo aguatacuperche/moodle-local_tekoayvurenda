@@ -136,7 +136,7 @@ final class mail_test extends \advanced_testcase {
             ],
         ]);
         $this->assertStringContainsString('/local/tekoayvurenda/record.php?library=central', $make('record.php'));
-        if (!method_exists('\\local_tekoaty\\api', 'app_link')) {
+        if (!method_exists(peers::aty(), 'app_link')) {
             return;
         }
         $DB->insert_record('user_devices', [
@@ -151,8 +151,8 @@ final class mail_test extends \advanced_testcase {
             'timecreated' => time(),
             'timemodified' => time(),
         ]);
-        $this->assertStringContainsString('/local/tekoaty/go.php', $make('record.php'));
-        $this->assertStringNotContainsString('/local/tekoaty/go.php', $make('desk.php'));
+        $this->assertMatchesRegularExpression('#/local/(teko|teko)aty/go\.php#', $make('record.php'));
+        $this->assertDoesNotMatchRegularExpression('#/local/(teko|teko)aty/go\.php#', $make('desk.php'));
     }
 
     /**

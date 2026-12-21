@@ -452,7 +452,7 @@ final class mail {
      */
     private static function leading(string $url, array $content): string {
         $url = self::in_language($url);
-        $api = '\\local_tekoaty\\api';
+        $api = peers::aty();
         if (
             empty($content['userid']) || !preg_match('#/local/tekoayvurenda/(record|index)\.php#', $url)
                 || !class_exists($api) || !method_exists($api, 'app_link')

@@ -45,7 +45,7 @@ final class applink {
      * @return bool
      */
     public static function available(): bool {
-        return class_exists('\local_tekoaty\api');
+        return peers::aty();
     }
 
     /**
@@ -116,7 +116,7 @@ final class applink {
      */
     private static function mail_link(\stdClass $reader): bool {
         $user = \core_user::get_user((int) $reader->userid, '*', MUST_EXIST);
-        $link = \local_tekoaty\api::issue_link((int) $user->id, self::DAYS);
+        $link = peers::aty()::issue_link((int) $user->id, self::DAYS);
         $language = force_current_language((string) $user->lang);
         $str = fn(string $key, $a = null) => get_string($key, 'local_tekoayvurenda', $a);
         $until = userdate((int) $link['expires'], get_string('strftimedate', 'langconfig'), \core_date::get_user_timezone($user));

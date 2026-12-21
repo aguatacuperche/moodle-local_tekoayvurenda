@@ -290,21 +290,21 @@ final class notices_test extends \advanced_testcase {
         global $CFG, $DB;
         $this->resetAfterTest();
         $this->preventResetByRollback();
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             require_once($CFG->dirroot . '/local/tekoayvurenda/tests/fixtures/family_api.php');
         }
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
         [$library, $year, $now, $readers] = $this->library();
         $ana = $DB->get_record(self::T . 'reader', ['id' => $readers['ana']->id]);
         $this->assertSame('flower', cards::look_of($ana, $now));
         $mother = $this->getDataGenerator()->create_user(['firstname' => 'Rosa']);
-        $family = \local_tekofamily\api::create_family();
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
+        $family = peers::family()::create_family();
+        peers::family()::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
             'userid' => (int) $mother->id]);
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
-        \local_tekofamily\api::add_child($family, (int) $ana->userid);
+        peers::family()::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
+        peers::family()::add_child($family, (int) $ana->userid);
         $messages = $this->redirectMessages();
         $emails = $this->redirectEmails();
         notices::run($now);
@@ -322,8 +322,8 @@ final class notices_test extends \advanced_testcase {
         $this->assertStringNotContainsString('stop.php', $tomother[0]->fullmessagehtml);
         $messages->close();
         $emails->close();
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
     }
 

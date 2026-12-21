@@ -741,7 +741,7 @@ class booklet {
      * @return \stdClass[]
      */
     private static function adults_of(int $childuserid, int $leftsince): array {
-        $api = '\\local_tekofamily\\api';
+        $api = peers::family();
         if ($leftsince > 0 && (new \ReflectionMethod($api, 'adults_of_child'))->getNumberOfParameters() > 1) {
             return $api::adults_of_child($childuserid, $leftsince);
         }
@@ -762,7 +762,7 @@ class booklet {
         $child = $reader->userid ? \core_user::get_user((int) $reader->userid) : null;
         $library = mail::main_library((int) $reader->entityid);
         $year = $DB->get_record(self::T . 'year', ['id' => $row->yearid]);
-        if (!$child || !$library || !$year || !class_exists('\\local_tekofamily\\api')) {
+        if (!$child || !$library || !$year || !peers::family()) {
             return 0;
         }
         $entityid = (int) $reader->entityid;

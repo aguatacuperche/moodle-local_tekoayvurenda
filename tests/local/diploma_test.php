@@ -39,11 +39,11 @@ final class diploma_test extends \advanced_testcase {
         global $CFG, $DB;
         $this->resetAfterTest();
         $this->preventResetByRollback();
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             require_once($CFG->dirroot . '/local/tekoayvurenda/tests/fixtures/family_api.php');
         }
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
         $dg = $this->getDataGenerator();
         $gen = $dg->get_plugin_generator('local_tekoayvurenda');
@@ -84,11 +84,11 @@ final class diploma_test extends \advanced_testcase {
         $this->assertSame($say('cartillafullon', zones::date($now - 5 * HOURSECS, 'strftimedate', $entityid)), $view['when']);
 
         $mother = $dg->create_user(['firstname' => 'Rosa']);
-        $family = \local_tekofamily\api::create_family();
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
+        $family = peers::family()::create_family();
+        peers::family()::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
             'userid' => (int) $mother->id]);
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
-        \local_tekofamily\api::add_child($family, (int) $child->id);
+        peers::family()::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
+        peers::family()::add_child($family, (int) $child->id);
         // Off until the centre turns it on; the day it filled is noted all the same.
         $this->assertFalse(diploma::on($entityid));
         $this->assertSame(0, diploma::run($now));
@@ -128,8 +128,8 @@ final class diploma_test extends \advanced_testcase {
         quests::join($id, $other, $now);
         $this->assertNull(diploma::make(diploma::joined($id, (int) $other->id), 0, $now));
         $this->assertNull(diploma::of(diploma::joined($id, (int) $other->id), $now));
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
     }
 }

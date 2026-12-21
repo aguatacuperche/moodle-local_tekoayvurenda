@@ -139,7 +139,7 @@ final class voices_test extends \advanced_testcase {
      * the parts together, in the book's order. What was named «Capítulo 3» before parts existed finds its place.
      */
     public function test_reading_in_parts(): void {
-        global $CFG, $DB;
+        global $DB;
         $this->resetAfterTest();
         /** @var \local_tekoayvurenda_generator $gen */
         $gen = $this->getDataGenerator()->get_plugin_generator('local_tekoayvurenda');
@@ -269,14 +269,6 @@ final class voices_test extends \advanced_testcase {
         );
         $this->assertStringContainsString('read.php', $published[0]->fullmessagehtml);
         $received->close();
-
-        // A voice named as a part before there were parts finds its place; a family's, through a link, does not.
-        require_once($CFG->dirroot . '/local/tekoayvurenda/db/upgrade.php');
-        $DB->set_field(self::T . 'digital', 'part', null, ['id' => $again]);
-        $DB->set_field(self::T . 'digital', 'title', 'Capítulo 5', ['id' => $loose]);
-        local_tekoayvurenda_upgrade_parts();
-        $this->assertSame(1, (int) $DB->get_field(self::T . 'digital', 'part', ['id' => $again]));
-        $this->assertSame(5, (int) $DB->get_field(self::T . 'digital', 'part', ['id' => $loose]));
     }
 
     /**

@@ -337,3 +337,65 @@ function local_tekoayvurenda_oks_ambito(int $userid, string $pagina): string {
 function local_tekoayvurenda_oks_personas(string $ambito): array {
     return \local_tekoayvurenda\local\anchors::people($ambito);
 }
+
+// While the family of plugins moves from «teko» to «teko» (21-12-2026), they still look for the old names too.
+
+/**
+ * The same as local_tekoayvurenda_tekoaty_user_brand(), under its earlier name.
+ *
+ * @param int $userid
+ * @return array|null
+ */
+function local_tekoayvurenda_tekoaty_user_brand(int $userid): ?array {
+    return local_tekoayvurenda_tekoaty_user_brand($userid);
+}
+
+/**
+ * The same as local_tekoayvurenda_tekoaty_home_cards(), under its earlier name.
+ *
+ * @param int $userid
+ * @return array
+ */
+function local_tekoayvurenda_tekoaty_home_cards(int $userid): array {
+    return local_tekoayvurenda_tekoaty_home_cards($userid);
+}
+
+/**
+ * The same as local_tekoayvurenda_tekoaty_user_allowed(), under its earlier name.
+ *
+ * @param int $userid
+ * @return bool
+ */
+function local_tekoayvurenda_tekoaty_user_allowed(int $userid): bool {
+    return local_tekoayvurenda_tekoaty_user_allowed($userid);
+}
+
+/**
+ * The same as local_tekoayvurenda_tekoaty_child_cards(), under its earlier name.
+ *
+ * @param int $adultuserid
+ * @param int $childuserid
+ * @return array
+ */
+function local_tekoayvurenda_tekoaty_child_cards(int $adultuserid, int $childuserid): array {
+    return local_tekoayvurenda_tekoaty_child_cards($adultuserid, $childuserid);
+}
+
+/**
+ * The same as local_tekoayvurenda_tekomarandu_posts(), under its earlier name.
+ *
+ * @return array
+ */
+function local_tekoayvurenda_tekomarandu_posts(): array {
+    return local_tekoayvurenda_tekomarandu_posts();
+}
+
+/**
+ * The same as local_tekoayvurenda_teko_work(), under its earlier name.
+ *
+ * @param int $userid
+ * @return array
+ */
+function local_tekoayvurenda_teko_work(int $userid): array {
+    return local_tekoayvurenda_teko_work($userid);
+}

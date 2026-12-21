@@ -209,7 +209,7 @@ final class diploma {
             return $since[$id] ??= zones::told_since('diploma', $id, $now);
         };
         // Only where it is told: a centre with it off notes the day each card filled, as ever, from the day before.
-        $telling = fn(int $id) => class_exists('\\local_tekofamily\\api') && self::drawable() && self::on($id)
+        $telling = fn(int $id) => peers::family() && self::drawable() && self::on($id)
             && !practice::is($id) && !access::closed($id);
         foreach ($centres ?? [] as $id) {
             $from((int) $id);
@@ -224,7 +224,7 @@ final class diploma {
             }
             $entityid = $full['entityid'];
             if (
-                !class_exists('\\local_tekofamily\\api') || !self::drawable() || !self::on($entityid)
+                !peers::family() || !self::drawable() || !self::on($entityid)
                     || practice::is($entityid) || access::closed($entityid)
             ) {
                 continue;
@@ -259,7 +259,7 @@ final class diploma {
         $image = mail::diploma((int) $full['joinedid']);
         $told = 0;
         $seen = [];
-        foreach (\local_tekofamily\api::adults_of_child((int) $child->id) as $adult) {
+        foreach (peers::family()::adults_of_child((int) $child->id) as $adult) {
             $user = $adult->userid ? \core_user::get_user((int) $adult->userid) : null;
             if ($user && (!empty($user->deleted) || !empty($user->suspended))) {
                 continue;

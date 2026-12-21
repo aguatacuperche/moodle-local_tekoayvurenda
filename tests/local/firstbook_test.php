@@ -36,11 +36,11 @@ final class firstbook_test extends \advanced_testcase {
         global $CFG, $DB;
         $this->resetAfterTest();
         $this->preventResetByRollback();
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             require_once($CFG->dirroot . '/local/tekoayvurenda/tests/fixtures/family_api.php');
         }
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
         $dg = $this->getDataGenerator();
         $gen = $dg->get_plugin_generator('local_tekoayvurenda');
@@ -67,11 +67,11 @@ final class firstbook_test extends \advanced_testcase {
         $this->assertSame([], firstbook::due($now, [(int) $library->entityid + 1]));
         $this->assertSame([], firstbook::due($now, []));
         $mother = $dg->create_user(['firstname' => 'Rosa']);
-        $family = \local_tekofamily\api::create_family();
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
+        $family = peers::family()::create_family();
+        peers::family()::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
             'userid' => (int) $mother->id]);
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
-        \local_tekofamily\api::add_child($family, (int) $child->id);
+        peers::family()::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
+        peers::family()::add_child($family, (int) $child->id);
         // Off until the centre turns it on, even where it tells families of late books; and off again, off.
         $this->assertFalse(firstbook::on((int) $library->entityid));
         $this->assertSame(0, firstbook::run($now));
@@ -98,8 +98,8 @@ final class firstbook_test extends \advanced_testcase {
         $this->assertSame(0, firstbook::run($now + HOURSECS, [(int) $library->entityid]));
         $messages->close();
         $emails->close();
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
     }
 }

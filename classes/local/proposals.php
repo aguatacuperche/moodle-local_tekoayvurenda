@@ -631,7 +631,8 @@ class proposals {
     }
 
     /**
-     * The tools of the site a proposal can be about: the plugins of Eraorahan installed, and the platform itself.
+     * The tools of the site a proposal can be about: the plugins of the house installed, always the one that carries this
+     * copy of the piece whatever its name (mod_example), and the platform itself.
      *
      * @return string[] Their names, by component.
      */
@@ -640,7 +641,8 @@ class proposals {
         $unsigned = !empty(get_config(self::COMPONENT, 'unsigned'));
         foreach (\core_plugin_manager::instance()->get_plugins() as $plugins) {
             foreach ($plugins as $plugin) {
-                if (strpos((string)$plugin->name, 'teko') === 0 && $plugin->is_installed_and_upgraded()) {
+                $ours = strpos((string)$plugin->name, 'teko') === 0 || $plugin->component === self::COMPONENT;
+                if ($ours && $plugin->is_installed_and_upgraded()) {
                     $name = format_string($plugin->displayname);
                     // A site that does not sign: the name of the tool without who makes it.
                     $tools[$plugin->component] = $unsigned ? preg_replace('/^Eraorahan\s+/u', '', $name) : $name;

@@ -339,8 +339,8 @@ final class plans {
         );
         // A grown-up of a family who is neither reader nor staff goes by the centres of their children
         // (int-aty-pixel 3): the app is in the plan of the library they come to.
-        if (!$centres && method_exists('\\local_tekofamily\\api', 'children_of_user')) {
-            foreach (\local_tekofamily\api::children_of_user($userid) as $child) {
+        if (!$centres && method_exists(peers::family(), 'children_of_user')) {
+            foreach (peers::family()::children_of_user($userid) as $child) {
                 $centres = array_merge($centres, $DB->get_fieldset_select(
                     self::T . 'reader',
                     'DISTINCT entityid',

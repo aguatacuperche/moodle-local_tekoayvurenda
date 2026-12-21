@@ -442,14 +442,14 @@ final class notices {
      */
     public static function tell_family(\stdClass $child, array $list, int $entityid): int {
         global $DB;
-        if (!class_exists('\\local_tekofamily\\api') || !$list || practice::is($entityid) || access::closed($entityid)) {
+        if (!peers::family() || !$list || practice::is($entityid) || access::closed($entityid)) {
             return 0;
         }
         $library = $DB->get_record(self::T . 'library', ['slug' => $list[0]->slug]);
         $url = (new \moodle_url('/local/tekoayvurenda/index.php', ['library' => $list[0]->slug]))->out(false);
         $told = 0;
         $seen = [];
-        foreach (\local_tekofamily\api::adults_of_child((int) $child->id) as $adult) {
+        foreach (peers::family()::adults_of_child((int) $child->id) as $adult) {
             $user = $adult->userid ? \core_user::get_user((int) $adult->userid) : null;
             if ($user && (!empty($user->deleted) || !empty($user->suspended))) {
                 continue;

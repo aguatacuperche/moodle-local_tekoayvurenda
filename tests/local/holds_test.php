@@ -253,11 +253,11 @@ final class holds_test extends \advanced_testcase {
         global $CFG, $DB;
         $this->resetAfterTest();
         $this->preventResetByRollback();
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             require_once($CFG->dirroot . '/local/tekoayvurenda/tests/fixtures/family_api.php');
         }
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
         $w = $this->make_world();
         $lib = $w->library;
@@ -266,11 +266,11 @@ final class holds_test extends \advanced_testcase {
         $marta = $DB->get_record(self::T . 'reader', ['id' => $w->marta->id]);
         $this->assertSame('flower', cards::look_of($marta));
         $mother = $this->getDataGenerator()->create_user(['firstname' => 'Rosa']);
-        $family = \local_tekofamily\api::create_family();
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
+        $family = peers::family()::create_family();
+        peers::family()::add_adult($family, ['firstname' => 'Rosa', 'email' => $mother->email,
             'userid' => (int) $mother->id]);
-        \local_tekofamily\api::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
-        \local_tekofamily\api::add_child($family, (int) $child->id);
+        peers::family()::add_adult($family, ['firstname' => 'Iván', 'email' => 'ivan.familia@example.org']);
+        peers::family()::add_child($family, (int) $child->id);
         $hold = holds::add($lib, (int) $w->record->id, (int) $marta->id, (int) $child->id)['hold'];
         (new desk($lib, (int) $w->staff->id))->scan($w->one->barcode);
         $messages = $this->redirectMessages();
@@ -295,8 +295,8 @@ final class holds_test extends \advanced_testcase {
         $this->assertTrue(holds::notify((int) $hold->id));
         $this->assertCount(0, array_filter($messages->get_messages(), fn($m) => (int) $m->useridto === (int) $mother->id));
         $messages->close();
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
     }
 

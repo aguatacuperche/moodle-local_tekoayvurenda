@@ -39,11 +39,11 @@ final class loanday_test extends \advanced_testcase {
         global $CFG, $DB;
         $this->resetAfterTest();
         $this->preventResetByRollback();
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             require_once($CFG->dirroot . '/local/tekoayvurenda/tests/fixtures/family_api.php');
         }
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
         $dg = $this->getDataGenerator();
         $gen = $dg->get_plugin_generator('local_tekoayvurenda');
@@ -73,11 +73,11 @@ final class loanday_test extends \advanced_testcase {
         $due = loanday::due($now, $now - DAYSECS);
         $this->assertSame(['El faro dormido'], array_column($due[(int) $leoreader->id], 'title'));
         $family = function (\stdClass $user, array $adults): void {
-            $family = \local_tekofamily\api::create_family();
+            $family = peers::family()::create_family();
             foreach ($adults as $adult) {
-                \local_tekofamily\api::add_adult($family, $adult);
+                peers::family()::add_adult($family, $adult);
             }
-            \local_tekofamily\api::add_child($family, (int) $user->id);
+            peers::family()::add_child($family, (int) $user->id);
         };
         $mother = $dg->create_user(['firstname' => 'Rosa']);
         $family($leo, [['firstname' => 'Rosa', 'email' => $mother->email, 'userid' => (int) $mother->id],
@@ -117,8 +117,8 @@ final class loanday_test extends \advanced_testcase {
         $this->assertSame(1, loanday::run($next + DAYSECS, [$entityid]));
         $messages->close();
         $emails->close();
-        if (method_exists('\\local_tekofamily\\api', 'reset')) {
-            \local_tekofamily\api::reset();
+        if (method_exists(peers::family(), 'reset')) {
+            peers::family()::reset();
         }
     }
 

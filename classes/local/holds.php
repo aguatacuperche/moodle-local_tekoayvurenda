@@ -646,13 +646,13 @@ final class holds {
     public static function tell_family(\stdClass $hold, \stdClass $child, \stdClass $library): int {
         global $DB;
         $entityid = (int) $library->entityid;
-        if (!class_exists('\\local_tekofamily\\api') || practice::is($entityid)) {
+        if (!peers::family() || practice::is($entityid)) {
             return 0;
         }
         $title = (string) $DB->get_field(self::T . 'record', 'title', ['id' => $hold->recordid]);
         $told = 0;
         $seen = [];
-        foreach (\local_tekofamily\api::adults_of_child((int) $child->id) as $adult) {
+        foreach (peers::family()::adults_of_child((int) $child->id) as $adult) {
             $user = $adult->userid ? \core_user::get_user((int) $adult->userid) : null;
             if ($user && (!empty($user->deleted) || !empty($user->suspended))) {
                 continue;

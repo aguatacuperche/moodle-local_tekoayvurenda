@@ -29,6 +29,7 @@ use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\mail;
 use local_tekoayvurenda\local\mine;
+use local_tekoayvurenda\local\peers;
 use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\renewals;
 use local_tekoayvurenda\local\screens;
@@ -162,8 +163,8 @@ class mobile {
      */
     public static function is_family(int $adultuserid, int $childuserid): bool {
         return $adultuserid > 0 && $childuserid > 0 && $adultuserid !== $childuserid
-            && method_exists('\\local_tekofamily\\api', 'is_guardian')
-            && \local_tekofamily\api::is_guardian($adultuserid, $childuserid);
+            && method_exists(peers::family(), 'is_guardian')
+            && peers::family()::is_guardian($adultuserid, $childuserid);
     }
 
     /**

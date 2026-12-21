@@ -84,12 +84,12 @@ final class forlittle {
      */
     public static function can_tell(?\stdClass $reader): bool {
         if (
-            !$reader || empty($reader->userid) || !class_exists('\\local_tekofamily\\api')
+            !$reader || empty($reader->userid) || !peers::family()
             || !self::on((int) $reader->entityid)
         ) {
             return false;
         }
-        return (bool) \local_tekofamily\api::adults_of_child((int) $reader->userid);
+        return (bool) peers::family()::adults_of_child((int) $reader->userid);
     }
 
     /**
@@ -264,7 +264,7 @@ final class forlittle {
      */
     public static function run(int $now, ?array $centres = null): int {
         global $DB;
-        if (!class_exists('\\local_tekofamily\\api')) {
+        if (!peers::family()) {
             return 0;
         }
         $told = 0;
@@ -321,7 +321,7 @@ final class forlittle {
         $url = self::url((int) $voice->id);
         $told = 0;
         $seen = [];
-        foreach (\local_tekofamily\api::adults_of_child((int) $child->id) as $adult) {
+        foreach (peers::family()::adults_of_child((int) $child->id) as $adult) {
             $user = $adult->userid ? \core_user::get_user((int) $adult->userid) : null;
             if ($user && (!empty($user->deleted) || !empty($user->suspended))) {
                 continue;

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0 (2026-12-21)
+
+- **A new name, local_tekoayvurenda**, without the name of any company; until 1.23.0 it was local_tekoayvurenda.
+  On a site with the old one, installing this one brings the whole library over before the old one is uninstalled:
+  every table with its ids, so that cards, labels, tokens, PINs and every address already handed out keep working; the
+  settings, with the secrets that sign those addresses; the files; what each role could do, in each context; the tasks'
+  times, and the old tasks stop so that nothing goes out twice; each person's preferences; the notifications already
+  sent; and the names the site gave it in its own language. The old plugin needs 1.23.0 first. `cli/migrate.php` says
+  where the site stands and compares both sides before uninstalling the old one; the server sends the old addresses to
+  the new ones. The art package and the block change name with it.
+- While the other plugins of the family change their names too, the library finds each one under either name, and
+  answers them under both.
+
 ## 1.23.0 (2026-12-21)
 
 - **A site can go without its maker**, set only by the server, with

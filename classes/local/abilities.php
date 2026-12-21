@@ -187,7 +187,7 @@ class abilities {
         $manages = access::can('local/tekoayvurenda:manage', $library);
         $action = (new \moodle_url('/local/tekoayvurenda/functions.php', ['library' => $library->slug]))->out(false);
         // The postcard and the diploma's light only write to families: without the families' record, they are not here.
-        $families = class_exists('\\local_tekofamily\\api');
+        $families = peers::family() !== '';
         $there = fn(string $key) => match ($key) {
             'voices' => plans::allows($entityid, 'voices'),
             'firstbook' => $families,
