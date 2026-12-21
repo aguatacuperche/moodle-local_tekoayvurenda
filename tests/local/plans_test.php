@@ -281,4 +281,40 @@ final class plans_test extends \advanced_testcase {
         }
         $this->assertSame([], $front);
     }
+
+    /**
+     * A site without a maker (set only in config.php): no signature, no credits naming who makes it, the plugin's name
+     * where a page has no library to name, no Eraorahan in an email or in the credits (the addresses keep the
+     * component's name, in lower case), and no suggestion passed to Eraorahan.
+     */
+    public function test_unsigned(): void {
+        $this->resetAfterTest();
+        $this->assertFalse(plans::unsigned());
+        $this->assertSame(get_string('productname', 'local_tekoayvurenda'), plans::product_name());
+        /** @var \local_tekoayvurenda_generator $gen */
+        $gen = $this->getDataGenerator()->get_plugin_generator('local_tekoayvurenda');
+        $library = $gen->create_library(['slug' => 'central', 'name' => 'Sala del faro']);
+        $mail = fn() => mail::html(['library' => $library, 'hello' => 'Hola, Ana:', 'heading' => 'Tu libro te espera',
+            'lead' => ['Ha vuelto.'], 'why' => 'Porque sí.', 'prefs' => true]);
+        $credits = fn() => (new \ReflectionMethod(shell::class, 'credits'))->invoke(null);
+        $this->assertStringContainsString('Eraorahan', $mail());
+        $this->assertStringContainsString('Eraorahan', $credits());
+        $this->assertTrue(proposal_receiver::on());
+
+        set_config('unsigned', 1, 'local_tekoayvurenda');
+        // Nor do the suggestions go to receiver, unless the site gives one of its own.
+        $this->assertFalse(proposal_receiver::on());
+        $this->assertTrue(plans::unsigned());
+        $this->assertSame(['madewith' => '', 'madewithurl' => ''], plans::made_with());
+        set_config('planmadewithurl', 'https://ayvurenda.com', 'local_tekoayvurenda');
+        $this->assertSame(['madewith' => '', 'madewithurl' => ''], plans::made_with());
+        $this->assertSame(get_string('pluginname', 'local_tekoayvurenda'), plans::product_name());
+        $this->assertStringNotContainsString('Eraorahan', $mail());
+        $this->assertStringContainsString('Sala del faro', $mail());
+        $html = $credits();
+        $this->assertStringNotContainsString('Eraorahan', $html);
+        $this->assertStringNotContainsString('github.com', $html);
+        $this->assertStringContainsString(get_string('creditstitle', 'local_tekoayvurenda'), $html);
+        $this->assertStringContainsString(get_string('creditsdedication', 'local_tekoayvurenda'), $html);
+    }
 }

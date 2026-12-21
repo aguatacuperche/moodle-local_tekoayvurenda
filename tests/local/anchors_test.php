@@ -46,7 +46,7 @@ final class anchors_test extends \advanced_testcase {
         $names = [];
         foreach ($files as $file) {
             $text = (string) file_get_contents($file);
-            if (strpos($text, 'Copied from Marandu by kit/proponer') !== false) {
+            if (strpos($text, ' by kit/proponer') !== false) {
                 continue;
             }
             preg_match_all('/data-oks-anchor(?:="|\', \')([a-z.]+)["\']/', $text, $found);

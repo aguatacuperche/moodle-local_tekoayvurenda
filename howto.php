@@ -25,6 +25,7 @@
 use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\howto;
+use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\shell;
 
 require(__DIR__ . '/../../config.php');
@@ -36,8 +37,9 @@ $library = catalogue::library($ref);
 $context = access::context($library);
 shell::require('local/tekoayvurenda:view', $library);
 // The printed guides are the staff's: a reader who asks how to reserve is not sent to the desk's guide.
-$staffguides = access::can('local/tekoayvurenda:desk', $library)
-    || access::can('local/tekoayvurenda:catalogue', $library);
+// They live on the maker's website: a site without a maker goes without them.
+$staffguides = (access::can('local/tekoayvurenda:desk', $library)
+    || access::can('local/tekoayvurenda:catalogue', $library)) && !plans::unsigned();
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/howto.php', ['library' => $ref] + ($query !== '' ? ['q' => $query] : [])));
 

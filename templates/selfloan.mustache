@@ -34,7 +34,7 @@
         "manyrows": false, "selfstoppedhint": "Se ha parado.", "selfreopen": "Volver a abrirlo",
         "selfundoday": "Deshacer el último día", "selfundodayintro": "Todo lo de las últimas 24 horas.",
         "selfmanyrows": "Se enseñan cien.", "selfmachinetag": "Máquina", "selfmachinehint": "Con su puente.",
-        "selfsiplink": "El puente", "ismachine": false, "savedword": "Guardado",
+        "selfsiplink": "El puente", "sipurl": "https://example.com/puente", "ismachine": false, "savedword": "Guardado",
         "settings": [{"id": "ayv-nr-quien", "set": "self", "title": "Quién puede usarlo", "says": "Todos los lectores.",
             "justsaved": false, "notes": [], "dates": null, "presets": null, "currency": null, "link": null, "help": null,
             "text": null, "bar": null, "groups": [{"label": "", "steps": [], "chips": [], "haslights": true,
@@ -64,7 +64,7 @@
     <div class="ayv-self-created-text">
         <h2 class="ayv-section-title">{{selfcreatedheading}}</h2>
         {{^ismachine}}<p>{{selfcreatedhint}}</p>{{/ismachine}}
-        {{#ismachine}}<p>{{selfmachinehint}} <a href="https://github.com/aguatacuperche/moodle-local_tekoayvurenda/tree/main/sip2-bridge" target="_blank" rel="noopener">{{selfsiplink}}</a></p>{{/ismachine}}
+        {{#ismachine}}<p>{{selfmachinehint}}{{#sipurl}} <a href="{{sipurl}}" target="_blank" rel="noopener">{{selfsiplink}}</a>{{/sipurl}}</p>{{/ismachine}}
         <p class="ayv-lti-url"><input type="text" readonly value="{{address}}" aria-label="{{selfaddress}}">
             <button type="button" class="ayv-button" data-copy="{{address}}">{{selfcopy}}</button></p>
     </div>

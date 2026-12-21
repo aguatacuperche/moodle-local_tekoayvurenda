@@ -14,22 +14,23 @@
     You should have received a copy of the GNU General Public License
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
-{{! Copied from Marandu by kit/proponer of hq: do not edit it here. }}
+{{! Copied from Marandu by kit/proponer: do not edit it here. }}
 {{!
     @template local_tekoayvurenda/proposal_card
     @copyright  2026 Eraorahan
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     One suggestion on the page of whoever receives them: its picture with the marks, what the person wrote, who, when
-    and where, and its three ways out (done in a version, not and why, to Eraorahan), each saved by itself; or the seal
-    of how it ended, with «Deshacer» while the person has not heard it.
+    and where, and its ways out (done in a version, not and why, and to the receiver of the site when it has one), each
+    saved by itself; or the seal of how it ended, with «Deshacer» while the person has not heard it.
 
     Context variables required for this template:
     * id, kind (idea or fallo), text, who, when, where, url, extra, marked - The suggestion, and what its marks rounded.
     * meta - Who, when and where, in a line.
     * image, portrait - Its picture, and whether it is taller than wide (a phone).
     * formurl, sesskey - Where the gestures are saved.
-    * open - It waits: release (the version, written), donelabel, whyhint, remote (what went wrong with Eraorahan).
+    * open - It waits: release (the version, written), donelabel, whyhint, remote (what went wrong with the receiver),
+      canforward and forwardlabel (whether it can go to the receiver, and the words of the button).
     * seal - It ended or went: kindseal (hecho, no or oks), title, tail, undo.
 
     Example context (json):
@@ -40,7 +41,7 @@
         "extra": "Meals 0.116.2, Chrome 131 en Windows", "marked": "Marcó «Guardar cambios»", "image": "", "portrait": false,
         "formurl": "https://example.com/local/tekoayvurenda/proposals.php", "sesskey": "abc",
         "open": {"release": "0.116.2", "donelabel": "Arreglado, en la versión", "whyhint": "Se guarda al pulsar Intro.",
-            "remote": ""},
+            "remote": "", "canforward": true, "forwardlabel": "Pasar a desarrollo"},
         "seal": false
     }
 }}
@@ -70,12 +71,14 @@
                 <input type="text" name="release" value="{{release}}" class="sg-version" maxlength="50" aria-label="{{#str}} proposals:version, local_tekoayvurenda {{/str}}">
             </form>
             <button type="button" class="sg-salida" data-sg-why="{{id}}" aria-expanded="false" aria-controls="sg-porque-{{id}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>{{#str}} proposals:no, local_tekoayvurenda {{/str}}</button>
+            {{#canforward}}
             <form method="post" action="{{formurl}}" data-sg-form>
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
                 <input type="hidden" name="id" value="{{id}}">
                 <input type="hidden" name="action" value="forward">
-                <button type="submit" class="sg-salida sg-a-oks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></svg>{{#str}} proposals:forward, local_tekoayvurenda {{/str}}</button>
+                <button type="submit" class="sg-salida sg-a-oks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></svg>{{forwardlabel}}</button>
             </form>
+            {{/canforward}}
         </div>
         <form method="post" action="{{formurl}}" class="sg-porque" id="sg-porque-{{id}}" data-sg-form hidden>
             <input type="hidden" name="sesskey" value="{{sesskey}}">

@@ -1,4 +1,4 @@
-<p>A whole library inside Moodle: the catalogue, the circulation desk, readers and their cards, holds, late notices and reports, for any library: a school's, a university's, a town's, a company's or a bookmobile. Readers find it in the main menu, the staff at their desk. Try it without installing anything: the <a href="https://ayvurenda.com">desk</a> and the <a href="https://ayvurenda.com">reader's library</a> of a demo library with sample data, erased every night.</p>
+<p>A whole library inside Moodle: the catalogue, the circulation desk, readers and their cards, holds, late notices and reports, for any library: a school's, a university's, a town's, a company's or a bookmobile. Readers find it in the main menu, the staff at their desk.</p>
 <p><strong>The first day</strong></p>
 <ul>
 <li><strong>Library: start here</strong> appears in the navigation bar. Name the first library and you are at its desk, with <strong>To open your library</strong> in five steps (the catalogue, the readers, the loan rules, the team, opening), each ticked when it is really done.</li>

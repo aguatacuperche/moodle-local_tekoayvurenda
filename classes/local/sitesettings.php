@@ -180,14 +180,17 @@ final class sitesettings {
                 $default
             ));
         }
-        // Where the signature leads: nowhere, unless the site says (the sites Eraorahan hosts, to its own).
-        $settings->add(new \admin_setting_configtext(
-            'local_tekoayvurenda/planmadewithurl',
-            $str('planmadewithurl'),
-            $str('planmadewithurl_desc'),
-            '',
-            PARAM_URL
-        ));
+        // Where the signature leads: nowhere, unless the site says (the sites Eraorahan hosts, to its own); a site without a
+        // maker has no signature.
+        if (!plans::unsigned()) {
+            $settings->add(new \admin_setting_configtext(
+                'local_tekoayvurenda/planmadewithurl',
+                $str('planmadewithurl'),
+                $str('planmadewithurl_desc'),
+                '',
+                PARAM_URL
+            ));
+        }
     }
 
     /**

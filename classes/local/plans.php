@@ -63,13 +63,38 @@ final class plans {
     }
 
     /**
+     * Whether the site goes without a maker: no signature, no credits saying who makes it, no links to the maker's
+     * websites and nothing sent to its servers. Only the server sets it, in config.php
+     * ($CFG->forced_plugin_settings['local_tekoayvurenda']['unsigned'] = 1), for an owner who wants it so; there is
+     * no setting on screen, and every other site keeps the signature.
+     *
+     * @return bool
+     */
+    public static function unsigned(): bool {
+        return !empty(get_config('local_tekoayvurenda', 'unsigned'));
+    }
+
+    /**
+     * The name for a page with no library to name: the product's, or the plugin's on a site without a maker (which the
+     * site can word as it likes with its own language pack).
+     *
+     * @return string
+     */
+    public static function product_name(): string {
+        return get_string(self::unsigned() ? 'pluginname' : 'productname', 'local_tekoayvurenda');
+    }
+
+    /**
      * The signature at the foot, «Ayvurenda», for a template: always there, and with no setting to take it
      * away. The plugin leads nowhere by itself: only to the address the site's settings give, if they give one (the sites
      * Eraorahan hosts give its own).
      *
-     * @return string[] madewith and madewithurl, empty when there is no address.
+     * @return string[] madewith and madewithurl, empty when there is no address; both empty on a site without a maker.
      */
     public static function made_with(): array {
+        if (self::unsigned()) {
+            return ['madewith' => '', 'madewithurl' => ''];
+        }
         $url = trim((string) get_config('local_tekoayvurenda', 'planmadewithurl'));
         return [
             'madewith' => get_string('productsign', 'local_tekoayvurenda'),

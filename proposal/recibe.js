@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 /**
  * «Sugerencias», the page of whoever receives them (proposals.php): each gesture of a card is saved as it is made, and

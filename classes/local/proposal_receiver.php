@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 namespace local_tekoayvurenda\local;
 
@@ -29,7 +29,7 @@ namespace local_tekoayvurenda\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_receiver {
-    /** The address of the receiver, unless the site says another (proposalreceiver). */
+    /** The address of the receiver, unless the site says another (proposalreceiver), off, or does not sign. */
     public const URL = 'https://ayvurenda.com';
 
     /** @var callable|null What answers instead of the receiver, in the tests. */
@@ -45,13 +45,38 @@ class proposal_receiver {
     }
 
     /**
-     * The address of the receiver.
+     * The address of the receiver: the one the site says (proposalreceiver, https); none if it says off; and with none
+     * said, that of Eraorahan, unless the site does not sign (unsigned, hidden): then none either.
      *
-     * @return string
+     * @return string Empty if there is none.
      */
     public static function url(): string {
-        $url = trim((string)get_config('local_tekoayvurenda', 'proposalreceiver'));
-        return preg_match('~^https://~i', $url) ? rtrim($url, '/') : self::URL;
+        $said = trim((string)get_config('local_tekoayvurenda', 'proposalreceiver'));
+        if (preg_match('~^https://~i', $said)) {
+            return rtrim($said, '/');
+        }
+        if (\core_text::strtolower($said) === 'off' || !empty(get_config('local_tekoayvurenda', 'unsigned'))) {
+            return '';
+        }
+        return self::URL;
+    }
+
+    /**
+     * Whether suggestions can go anywhere: without a receiver there is no button, no tab and nothing goes or is asked.
+     *
+     * @return bool
+     */
+    public static function on(): bool {
+        return self::url() !== '';
+    }
+
+    /**
+     * Whether the receiver is that of Eraorahan, the only one the texts name; another one goes without a name.
+     *
+     * @return bool
+     */
+    public static function ours(): bool {
+        return self::url() === self::URL;
     }
 
     /**

@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 /**
  * «Sugerencias»: the common piece of the tools for ideas and for what does not work. A page loads it (api::proposal_js()
@@ -40,8 +40,8 @@
 
     // What the page says: window.ProponerConfig set before this script, or the JSON a page prints in
     // <script type="application/json" id="marandu-proposal"> (or id="proponer"; api::proposal_assets() in Marandu).
-    // strings: the texts. send: function (fields) returning a promise; or endpoint: the address of a receiver such as
-    // (fields as it takes them, plus producto); or service: the external function of Moodle that keeps it
+    // strings: the texts. send: function (fields) returning a promise; or endpoint: the address of a receiver of the makers
+    // of the tool (fields as it takes them, plus producto); or service: the external function of Moodle that keeps it
     // (local_tekoayvurenda_proposal_send by default). css and drawer: the addresses of the sheet and of html2canvas
     // (by default, next to Marandu's in the site). producto, sitio: for a receiver outside Moodle.
     var printed = null;
@@ -473,7 +473,7 @@
             return Promise.resolve(d.send(args));
         }
         if (d.endpoint) {
-            // Straight to a receiver such as Eraorahan's, from outside Moodle: without the name of the person.
+            // Straight to a receiver of the makers of the tool, from outside Moodle: without the name of the person.
             return fetch(d.endpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

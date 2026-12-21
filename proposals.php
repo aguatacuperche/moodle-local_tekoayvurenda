@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 /**
  * «Sugerencias», the page of whoever receives them (the people chosen and whoever has the capability): what does not
@@ -142,8 +142,14 @@ $counts = [
 $placeless = notes::placeless($now, $scopes);
 $counts['doubts'] += count($placeless);
 $tabs = [];
+// Without a receiver, nothing can be away: its tab only while something passed before is still there.
+$canforward = \local_tekoayvurenda\local\proposal_receiver::on();
 foreach (['new', 'doubts', 'away', 'done'] as $status) {
-    $tabs[] = ['label' => get_string('proposals:tab:' . $status, $component), 'count' => $counts[$status],
+    if ($status === 'away' && !$canforward && !$counts['away']) {
+        continue;
+    }
+    $label = $status === 'away' ? proposals::away_text('proposals:tab:away') : get_string('proposals:tab:' . $status, $component);
+    $tabs[] = ['label' => $label, 'count' => $counts[$status],
         'url' => (new moodle_url(
             '/local/tekoayvurenda/proposals.php',
             $status === 'new' ? [] : ['tab' => $status]
@@ -243,6 +249,9 @@ echo $OUTPUT->render_from_template('local_tekoayvurenda/proposals', [
     'doubts' => $doubts,
     'lost' => $lost,
     'sealed' => $sealed,
-    'none' => $groups || $doubts || $lost || $sealed ? '' : get_string('proposals:none:' . $tab, $component),
+    'none' => $groups || $doubts || $lost || $sealed ? '' : ($tab === 'away' ? proposals::away_text('proposals:none:away')
+        : get_string('proposals:none:' . $tab, $component)),
+    'canforward' => $canforward,
+    'forwardlabel' => proposals::away_text('notes:toteko'),
 ]);
 echo $OUTPUT->footer();

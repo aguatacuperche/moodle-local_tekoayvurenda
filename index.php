@@ -43,7 +43,7 @@ $setup = $ref === '' && \local_tekoayvurenda\local\libraries::none()
     && has_capability('local/tekoayvurenda:manage', context_system::instance());
 if (!$library || $setup) {
     $html = $OUTPUT->render_from_template('local_tekoayvurenda/choose', screens::choose());
-    shell::output(get_string('productname', 'local_tekoayvurenda'), $html);
+    shell::output(\local_tekoayvurenda\local\plans::product_name(), $html);
     die();
 }
 // A bank of textbooks is not a library to visit: its pupil sees the books lent for the year, and until when.

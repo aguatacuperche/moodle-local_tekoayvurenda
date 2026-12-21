@@ -93,7 +93,9 @@ final class cardpdf {
         }
         $this->pdf->setPrintHeader(false);
         $this->pdf->setPrintFooter(false);
-        $this->pdf->SetCreator('Ayvurenda');
+        if (!plans::unsigned()) {
+            $this->pdf->SetCreator('Ayvurenda');
+        }
         $this->pdf->SetMargins(0, 0, 0);
         $this->pdf->SetAutoPageBreak(false);
         $this->pdf->setCellPaddings(0, 0, 0, 0);
@@ -172,7 +174,7 @@ final class cardpdf {
     private function sign(): void {
         $sheet = $this->sheet;
         $bottom = $sheet['top'] + $sheet['rows'] * $sheet['height'];
-        if (!empty($sheet['page']) || 297 - $bottom < 10) {
+        if (!empty($sheet['page']) || 297 - $bottom < 10 || plans::unsigned()) {
             return;
         }
         $this->pdf->SetFont($this->fonts['Andika-Regular'], '', 6);

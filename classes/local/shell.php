@@ -445,7 +445,7 @@ final class shell {
             . $main;
         $name = $library ? format_string($library->name, true, ['escape' => false]) : (onlylibrary::on()
             ? format_string($GLOBALS['SITE']->fullname, true, ['escape' => false])
-            : get_string('productname', 'local_tekoayvurenda'));
+            : plans::product_name());
         @header('Content-Type: text/html; charset=utf-8');
         self::frame_header();
         self::guard();
@@ -513,10 +513,10 @@ final class shell {
 <main id="ayv-main" class="ayv-main" tabindex="-1">
 ' . $main . '
 </main>
-' . (!empty($options['printsign']) ? '<p class="ayv-print-sign">' . $str('productsign') . '</p>
+' . (!empty($options['printsign']) && !plans::unsigned() ? '<p class="ayv-print-sign">' . $str('productsign') . '</p>
 ' : '') . $howto . '
 <footer class="ayv-foot"><button type="button" class="ayv-foot-credits" data-ayv-credits aria-haspopup="dialog">
-' . $str('productsign') . '</button>
+' . $str(plans::unsigned() ? 'creditstitle' : 'productsign') . '</button>
 ' . (onlylibrary::way_out() ? '' : '<a class="ayv-exit" href="' . $CFG->wwwroot . '/">' .
         $str('backto', format_string($SITE->shortname, true, ['escape' => false])) . '</a>') . '</footer>
 ' . self::credits() . '
@@ -740,18 +740,22 @@ document.addEventListener(\'error\', function(e) {
             $licence = ['OFL' => 'SIL OFL', 'Apache' => 'Apache 2.0'][(string) $lib->license] ?? (string) $lib->license;
             $with[$name] = s($name) . ' (' . s($licence) . ')';
         }
-        $art = \core_component::get_component_directory('local_tekoayvurendaarte')
+        // On a site without a maker, nobody is named: the version, the licence, what it is made with and the dedication.
+        $unsigned = plans::unsigned();
+        $art = !$unsigned && \core_component::get_component_directory('local_tekoayvurendaarte')
             ? '<p>' . $str('creditsart') . '</p>' : '';
         // Who makes it, as text: like the signature, it leads only where the site's settings say, if they say it.
         $site = plans::made_with()['madewithurl'];
-        $made = $site === '' ? $str('creditsmade')
-            : '<a href="' . s($site) . '" target="_blank" rel="noopener">' . $str('creditsmade') . '</a>';
+        $made = $unsigned ? '' : '<p>' . ($site === '' ? $str('creditsmade')
+            : '<a href="' . s($site) . '" target="_blank" rel="noopener">' . $str('creditsmade') . '</a>') . '</p>
+';
+        $code = $unsigned ? $str('creditscode')
+            : '<a href="https://github.com/aguatacuperche/moodle-local_tekoayvurenda" target="_blank" rel="noopener">'
+            . $str('creditscode') . '</a>';
         return '<dialog class="ayv-credits" id="ayv-credits" aria-labelledby="ayv-credits-title">
-<h2 id="ayv-credits-title" class="ayv-section-title">Ayvurenda</h2>
+<h2 id="ayv-credits-title" class="ayv-section-title">' . ($unsigned ? $str('creditstitle') : 'Ayvurenda') . '</h2>
 <p class="ayv-field-hint">' . $str('creditsversion', $info->release ?? '') . '</p>
-<p>' . $made . '</p>
-<p><a href="https://github.com/aguatacuperche/moodle-local_tekoayvurenda" target="_blank" rel="noopener">'
-            . $str('creditscode') . '</a></p>
+' . $made . '<p>' . $code . '</p>
 ' . $art . '<p class="ayv-field-hint">' . $str('creditswith', implode(', ', $with)) . '</p>
 ' . (($carmita = screens::art('memoria')) ? '<img class="ayv-credits-portrait" src="' . s($carmita) . '" alt="" width="96"
     height="96">' : '') . '
@@ -922,8 +926,9 @@ document.addEventListener(\'error\', function(e) {
 <main id="ayv-main" class="ayv-main" tabindex="-1">
 ' . $main . '
 </main>
-<footer class="ayv-bare-sign">' . s(get_string('productsign', 'local_tekoayvurenda')) . '</footer>
-<script nonce="' . self::nonce() . '">window.AYV = ' . $config . ';</script>
+' . (plans::unsigned() ? '' : '<footer class="ayv-bare-sign">' . s(get_string('productsign', 'local_tekoayvurenda'))
+            . '</footer>
+') . '<script nonce="' . self::nonce() . '">window.AYV = ' . $config . ';</script>
 ' . $scripts . '</body>
 </html>';
     }

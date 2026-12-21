@@ -14,14 +14,15 @@
     You should have received a copy of the GNU General Public License
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
-{{! Copied from Marandu by kit/proponer of hq: do not edit it here. }}
+{{! Copied from Marandu by kit/proponer: do not edit it here. }}
 {{!
     @template local_tekoayvurenda/proposals
     @copyright  2026 Eraorahan
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
-    «Sugerencias», the page of whoever receives them: four tabs (to attend, doubts, at Eraorahan, closed) with their
-    figures; in each, what does not work first, then the ideas, each one a card (local_tekoayvurenda/proposal_card).
+    «Sugerencias», the page of whoever receives them: four tabs (to attend, doubts, at the receiver, closed; the third
+    only with a receiver or something there) with their figures; in each, what does not work first, then the ideas, each
+    one a card (local_tekoayvurenda/proposal_card).
     In «Dudas», the doubts together by piece, each with its answer; and the notes that lost their place.
 
     Context variables required for this template:
@@ -33,18 +34,19 @@
     * lost - Each: label, where, notes (text, line), ids (id), moveurl, move, remove, sesskey, formurl.
     * sealed - The answer just given: text, undo, noteid, sesskey, formurl; false for none.
     * none - Nothing in this tab, in words; empty if there is something.
+    * canforward, forwardlabel - Whether a doubt can go to the receiver of the site, and the words of its button.
 
     Example context (json):
     {
         "lead": "Lo que proponen y lo que no les funciona a las personas del sitio.",
         "tabs": [{"label": "Por atender", "count": 1, "url": "#", "current": true},
-            {"label": "En Eraorahan", "count": 0, "url": "#", "current": false},
+            {"label": "En desarrollo", "count": 0, "url": "#", "current": false},
             {"label": "Cerradas", "count": 0, "url": "#", "current": false}],
         "groups": [{"kind": "idea", "isissue": false, "label": "Ideas", "count": 1, "cards": [{"id": 3, "kind": "idea",
             "text": "Ver dos semanas a la vez.", "who": "Ana Pérez", "when": "ayer a las 17:40", "where": "Meals",
             "url": "", "extra": "", "image": "", "portrait": false, "formurl": "#", "sesskey": "abc",
             "open": {"release": "0.116.2", "donelabel": "Hecho, en la versión", "whyhint": "Se guarda al pulsar Intro.",
-            "remote": ""}, "seal": false}]}],
+            "remote": "", "canforward": true, "forwardlabel": "Pasar a desarrollo"}, "seal": false}]}],
         "doubts": [{"first": 9, "label": "Renovar", "where": "Ayvurenda, «Ficha del préstamo»", "url": "#",
             "many": "Lo preguntan 2", "questions": [{"text": "¿Renovar cambia la fecha?", "who": "Rubén Díaz, hoy a las 9:10",
             "id": 9}], "help": "Amplía la fecha de devolución 15 días.", "missed": "No le aclaró a 2", "nohelp": false,
@@ -55,7 +57,7 @@
             "remove": "Quitarla", "sesskey": "abc", "formurl": "#"}],
         "sealed": {"text": "Respondida. A Rubén le llega aquí y por correo.", "undo": true, "noteid": 5, "sesskey": "abc",
             "formurl": "#"},
-        "none": ""
+        "none": "", "canforward": true, "forwardlabel": "Pasar a desarrollo"
     }
 }}
 <div class="sg-recibe">
@@ -99,7 +101,7 @@
                 </fieldset>
                 <div class="sg-botones">
                     <button type="submit" class="sg-btn sg-pri" name="action" value="answer">{{#str}} notes:answer, local_tekoayvurenda {{/str}}</button>
-                    <button type="submit" class="sg-btn" name="action" value="forwarddoubts">{{#str}} notes:toteko, local_tekoayvurenda {{/str}}</button>
+                    {{#canforward}}<button type="submit" class="sg-btn" name="action" value="forwarddoubts">{{forwardlabel}}</button>{{/canforward}}
                 </div>
             </form>
         </div>

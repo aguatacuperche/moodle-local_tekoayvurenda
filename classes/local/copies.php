@@ -183,12 +183,18 @@ final class copies {
         $counts['accounts'] = self::accounts($entityid, $dir . '/cuentas.csv');
         $zip->addFile($dir . '/cuentas.csv', 'cuentas.csv');
         $zip->addFromString('koha/LEEME.txt', get_string('copykoha', 'local_tekoayvurenda'));
-        $zip->addFromString('LEEME.txt', get_string('copyreadme', 'local_tekoayvurenda', (object) [
+        $about = (object) [
             'entity' => format_string($entity->name, true, ['escape' => false]),
             'date' => userdate($now, get_string('strftimedatetime', 'langconfig')),
             'counts' => json_encode($counts, JSON_PRETTY_PRINT),
             'release' => \core_plugin_manager::instance()->get_plugin_info('local_tekoayvurenda')->release,
-        ]));
+        ];
+        $readme = get_string('copyreadme', 'local_tekoayvurenda', $about);
+        // On a site without a maker, the first lines say the version without the product's name.
+        if (plans::unsigned() && ($cut = strpos($readme, "\n\n")) !== false) {
+            $readme = get_string('copyreadmehead', 'local_tekoayvurenda', $about) . substr($readme, $cut);
+        }
+        $zip->addFromString('LEEME.txt', $readme);
         $zip->close();
 
         $fs = get_file_storage();

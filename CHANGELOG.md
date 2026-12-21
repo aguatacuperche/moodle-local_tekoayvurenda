@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.23.0 (2026-12-21)
+
+- **A site can go without its maker**, set only by the server, with
+  `$CFG->forced_plugin_settings['local_tekoayvurenda']['unsigned'] = 1;` in `config.php`: there is no setting on
+  screen, and every other site keeps the signature. On such a site there is no signature at the foot of the pages, the
+  emails, the booklet, what is printed, the posters, the shelf for other websites or the sheet of cards; the footer
+  opens «Credits», with the version, the licence, what it is made with and the dedication, and nobody named; the PDF of
+  the cards does not name the program that made it; the readme of the copies gives the version without the product's
+  name; covers and book data are asked for as Moodle asks, without the maker's address; the printed guides and the
+  SIP2 bridge, which live on the maker's websites, are not linked; and a page with no library to name takes the
+  plugin's name, which the site can word with its own language pack.
+- **Suggestions, up to date with the shared piece**: on a site without its maker nothing is passed to the maker's
+  receiver (no button, no tab, nothing sent or asked), and the tools are named without the maker; a site may set a
+  receiver of its own (`proposalreceiver`), and then the texts say «development»; `proposalreceiver` = `off` turns the
+  passing off on any site.
+
 ## 1.22.1 (2026-12-15)
 
 - **The credits lead nowhere by themselves**: «Made by Eraorahan» is text, like the signature, and leads only to

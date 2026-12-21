@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 namespace local_tekoayvurenda\local;
 
@@ -637,14 +637,29 @@ class proposals {
      */
     public static function tools(): array {
         $tools = ['core' => get_string('proposal:platform', self::COMPONENT)];
+        $unsigned = !empty(get_config(self::COMPONENT, 'unsigned'));
         foreach (\core_plugin_manager::instance()->get_plugins() as $plugins) {
             foreach ($plugins as $plugin) {
                 if (strpos((string)$plugin->name, 'teko') === 0 && $plugin->is_installed_and_upgraded()) {
-                    $tools[$plugin->component] = format_string($plugin->displayname);
+                    $name = format_string($plugin->displayname);
+                    // A site that does not sign: the name of the tool without who makes it.
+                    $tools[$plugin->component] = $unsigned ? preg_replace('/^Eraorahan\s+/u', '', $name) : $name;
                 }
             }
         }
         return $tools;
+    }
+
+    /**
+     * A text about where a suggestion goes: it names Eraorahan only when the receiver is that of Eraorahan; with another,
+     * the same text without a name (the key with :dev, «development»).
+     *
+     * @param string $key
+     * @param mixed $a
+     * @return string
+     */
+    public static function away_text(string $key, $a = null): string {
+        return get_string($key . (proposal_receiver::ours() ? '' : ':dev'), self::COMPONENT, $a);
     }
 
     /**
@@ -975,7 +990,7 @@ class proposals {
         global $DB;
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
-        if (!$record || $record->status !== 'new') {
+        if (!$record || $record->status !== 'new' || !proposal_receiver::on()) {
             return false;
         }
         $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'away', 'remotestate' => 'sending',
@@ -1000,6 +1015,12 @@ class proposals {
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
         if (!$record || $record->status !== 'away' || $record->remotestate !== 'sending') {
+            return '';
+        }
+        if (!proposal_receiver::on()) {
+            // The site has no receiver any more: it comes back to be attended here, as if it had not been passed.
+            $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'new', 'remotestate' => null, 'remoteby' => null,
+                'timeremote' => null, 'timeasked' => null, 'timemodified' => $now]);
             return '';
         }
         $author = \core_user::get_user((int)$record->userid);
@@ -1057,7 +1078,7 @@ class proposals {
         global $DB;
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
-        if (!$record || $record->status !== 'away' || $record->remotestate !== 'received') {
+        if (!$record || $record->status !== 'away' || $record->remotestate !== 'received' || !proposal_receiver::on()) {
             return '';
         }
         [$status, $answer] = proposal_receiver::ask((string)$record->remoteid, (string)$record->remotekey);
@@ -1108,8 +1129,7 @@ class proposals {
             'id'
         );
         foreach ($away as $record) {
-            self::ask((int)$record->id, $now);
-            $counts['asked']++;
+            $counts['asked'] += self::ask((int)$record->id, $now) === '' ? 0 : 1;
         }
         $today = userdate($now, '%Y%m%d', \core_date::get_server_timezone());
         $hour = (int)userdate($now, '%H', \core_date::get_server_timezone());
@@ -1397,7 +1417,7 @@ class proposals {
     private static function org(): string {
         global $SITE;
         $cards = self::MARANDU . '\\local\\cards';
-        if (class_exists($cards)) {
+        if (class_exists($cards) && is_callable([$cards, 'org'])) {
             return $cards::org();
         }
         return html_entity_decode(
@@ -1490,16 +1510,18 @@ class proposals {
         ];
         if ($record->status === 'new') {
             $remote = in_array((string)$record->remotestate, ['refused', 'failed', 'lost'], true)
-                ? get_string('proposals:remote:' . $record->remotestate, $c) : '';
+                ? self::away_text('proposals:remote:' . $record->remotestate) : '';
             $card['open'] = [
                 'release' => self::release((string)$record->component),
                 'donelabel' => get_string($issue ? 'proposals:done:issue' : 'proposals:done:idea', $c),
                 'whyhint' => get_string('proposals:whyhint', $c, $first),
                 'remote' => $remote,
+                'canforward' => proposal_receiver::on(),
+                'forwardlabel' => self::away_text('proposals:forward'),
             ];
         } else if ($record->status === 'away') {
             $card['seal'] = ['kindseal' => 'oks', 'isoks' => true,
-                'title' => get_string('proposals:sealoks', $c, userdate(
+                'title' => self::away_text('proposals:sealoks', userdate(
                     (int)$record->timeremote,
                     get_string('strftimedaydate', 'langconfig')
                 )),
@@ -1583,10 +1605,16 @@ class proposals {
             $message->contexturl = $url;
             $message->contexturlname = $urlname;
         }
-        if (self::marandu()) {
-            // The mail in the common look of the tools, by the way of the site.
-            $api = self::MARANDU . '\\api';
-            $api::mail_notice($message, $pieces);
+        $api = self::MARANDU . '\\api';
+        if (self::marandu() && is_callable([$api, 'mail_notice'])) {
+            // The mail in the common look of the tools, by the way of the site (Marandu 0.70 and later). If it fails, the
+            // notice still goes, with the mail Moodle makes from the text.
+            try {
+                $api::mail_notice($message, $pieces);
+            } catch (\Throwable $e) {
+                debugging('The suggestions of ' . self::COMPONENT . ': the mail in the common look failed: ' .
+                    $e->getMessage(), DEBUG_DEVELOPER);
+            }
         }
         try {
             return (bool)message_send($message);
