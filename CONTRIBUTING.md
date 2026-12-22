@@ -8,8 +8,6 @@ the approach.
 - PHP follows the Moodle Coding Style: <https://moodledev.io/general/development/policies/codingstyle>.
 - License header: GPL v3 or later, copyright `Eraorahan`.
 - Code, comments and commit messages in **English**. Lang files carry the localised strings.
-- No commit message carries the signature of an AI tool. Turn on the hook once in your clone:
-  `git config core.hooksPath .githooks`; CI checks the new commits too.
 - The code must run on every supported Moodle branch (4.5 to 5.3) and on PHP 8.1.
 
 ## Translations
