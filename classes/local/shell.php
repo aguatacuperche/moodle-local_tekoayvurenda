@@ -312,7 +312,7 @@ final class shell {
                 $badge = !empty($door['count']) ? ' <span class="ayv-badge" aria-hidden="true">' . (int) $door['count']
                     . '</span><span class="ayv-sr">' . $str('menuwaiting', (int) $door['count']) . '</span>' : '';
                 $nav .= '<button type="button" class="ayv-nav ayv-nav-more' . $on . ($badge ? ' ayv-nav-waiting' : '')
-                    . '" data-ayv-open="ayv-more" data-oks-anchor="menu.more" aria-haspopup="dialog">' . s($door['label'])
+                    . '" data-ayv-open="ayv-more" data-sg-anchor="menu.more" aria-haspopup="dialog">' . s($door['label'])
                     . $badge . '</button>';
                 $parts = '';
                 foreach ($door['groups'] as $group) {
@@ -513,10 +513,9 @@ final class shell {
 <main id="ayv-main" class="ayv-main" tabindex="-1">
 ' . $main . '
 </main>
-' . (!empty($options['printsign']) && !plans::unsigned() ? '<p class="ayv-print-sign">' . $str('productsign') . '</p>
-' : '') . $howto . '
+' . $howto . '
 <footer class="ayv-foot"><button type="button" class="ayv-foot-credits" data-ayv-credits aria-haspopup="dialog">
-' . $str(plans::unsigned() ? 'creditstitle' : 'productsign') . '</button>
+' . $str('creditstitle') . '</button>
 ' . (onlylibrary::way_out() ? '' : '<a class="ayv-exit" href="' . $CFG->wwwroot . '/">' .
         $str('backto', format_string($SITE->shortname, true, ['escape' => false])) . '</a>') . '</footer>
 ' . self::credits() . '
@@ -527,7 +526,7 @@ final class shell {
 ' . $scripts . ($improve ? '<script type="application/json" id="marandu-proposal" nonce="' . self::nonce() . '">'
             . $improve['data'] . '</script>
 <script src="' . s($improve['js']) . '"></script>
-' : '') . self::access() . '
+' : '') . '
 </body>
 </html>';
     }
@@ -556,7 +555,7 @@ final class shell {
             'spines' => $spines,
             'bird' => screens::art('estanteria/mainumby', 'svg'),
             'bookend' => screens::art('estanteria/sujetalibros', 'svg'),
-        ] + plans::made_with());
+        ]);
         // Another website frames it: no X-Frame-Options, and any page may.
         @header('Content-Type: text/html; charset=utf-8');
         @header('Content-Security-Policy: frame-ancestors *', false);
@@ -740,23 +739,12 @@ document.addEventListener(\'error\', function(e) {
             $licence = ['OFL' => 'SIL OFL', 'Apache' => 'Apache 2.0'][(string) $lib->license] ?? (string) $lib->license;
             $with[$name] = s($name) . ' (' . s($licence) . ')';
         }
-        // On a site without a maker, nobody is named: the version, the licence, what it is made with and the dedication.
-        $unsigned = plans::unsigned();
-        $art = !$unsigned && \core_component::get_component_directory('local_tekoayvurendaarte')
-            ? '<p>' . $str('creditsart') . '</p>' : '';
-        // Who makes it, as text: like the signature, it leads only where the site's settings say, if they say it.
-        $site = plans::made_with()['madewithurl'];
-        $made = $unsigned ? '' : '<p>' . ($site === '' ? $str('creditsmade')
-            : '<a href="' . s($site) . '" target="_blank" rel="noopener">' . $str('creditsmade') . '</a>') . '</p>
-';
-        $code = $unsigned ? $str('creditscode')
-            : '<a href="https://github.com/aguatacuperche/moodle-local_tekoayvurenda" target="_blank" rel="noopener">'
-            . $str('creditscode') . '</a>';
+        // Nobody is named: the version, the licence, what it is made with and the dedication.
         return '<dialog class="ayv-credits" id="ayv-credits" aria-labelledby="ayv-credits-title">
-<h2 id="ayv-credits-title" class="ayv-section-title">' . ($unsigned ? $str('creditstitle') : 'Ayvurenda') . '</h2>
+<h2 id="ayv-credits-title" class="ayv-section-title">' . $str('creditstitle') . '</h2>
 <p class="ayv-field-hint">' . $str('creditsversion', $info->release ?? '') . '</p>
-' . $made . '<p>' . $code . '</p>
-' . $art . '<p class="ayv-field-hint">' . $str('creditswith', implode(', ', $with)) . '</p>
+<p>' . $str('creditscode') . '</p>
+<p class="ayv-field-hint">' . $str('creditswith', implode(', ', $with)) . '</p>
 ' . (($carmita = screens::art('memoria')) ? '<img class="ayv-credits-portrait" src="' . s($carmita) . '" alt="" width="96"
     height="96">' : '') . '
 <p class="ayv-credits-dedication">' . $str('creditsdedication') . '</p>
@@ -803,27 +791,6 @@ document.addEventListener(\'error\', function(e) {
 <button type="submit" class="ayv-button">' . $str($asks ? 'howtoaigo' : 'howtosearch') . '</button>
 </form>
 </details>';
-    }
-
-    /**
-     * The panel of Access, when the site has it.
-     *
-     * @return string
-     */
-    private static function access(): string {
-        $panel = '\\local_tekoaccess\\local\\hook_callbacks';
-        if (!class_exists($panel) || !method_exists($panel, 'get_footer_html')) {
-            return '';
-        }
-        try {
-            // Its scripts, trusted as the library's own, carry this page's nonce.
-            return (string) preg_replace('/<script\b(?![^>]*\bnonce=)/i', '<script nonce="' . self::nonce() . '"', (string)
-                $panel::get_footer_html());
-        } catch (\Throwable $e) {
-            // Accessibility never stops the library.
-            debugging('Ayvurenda could not add the panel of Access: ' . $e->getMessage(), DEBUG_DEVELOPER);
-            return '';
-        }
     }
 
     /**
@@ -926,9 +893,7 @@ document.addEventListener(\'error\', function(e) {
 <main id="ayv-main" class="ayv-main" tabindex="-1">
 ' . $main . '
 </main>
-' . (plans::unsigned() ? '' : '<footer class="ayv-bare-sign">' . s(get_string('productsign', 'local_tekoayvurenda'))
-            . '</footer>
-') . '<script nonce="' . self::nonce() . '">window.AYV = ' . $config . ';</script>
+' . '<script nonce="' . self::nonce() . '">window.AYV = ' . $config . ';</script>
 ' . $scripts . '</body>
 </html>';
     }

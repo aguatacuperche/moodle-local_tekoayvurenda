@@ -19,7 +19,7 @@
 /**
  * «Sugerencias», the page of whoever receives them (the people chosen and whoever has the capability): what does not
  * work first, then the ideas, each with its picture and its marks, who, when and where; and three ways out, saved as
- * they are made: done in a version, not and why, or to Eraorahan. «Deshacer» while the person has not heard it.
+ * they are made: done in a version, not and why, or to the developers. «Deshacer» while the person has not heard it.
  *
  * @package    local_tekoayvurenda
  * @copyright  2026 Eraorahan
@@ -61,7 +61,7 @@ $tab = optional_param('tab', 'new', PARAM_ALPHA);
 $tab = in_array($tab, ['new', 'doubts', 'away', 'done'], true) ? $tab : 'new';
 $baseurl = new moodle_url('/local/tekoayvurenda/proposals.php', $tab === 'new' ? [] : ['tab' => $tab]);
 
-// The doubts of a piece answered, passed to Eraorahan, or notes without a place taken away: a whole form, then the tab.
+// The doubts of a piece answered, passed to the developers, or notes without a place taken away: a whole form, then the tab.
 $action = optional_param('action', '', PARAM_ALPHA);
 if (in_array($action, ['answer', 'undoanswer', 'forwarddoubts', 'removenotes'], true) && confirm_sesskey()) {
     $ids = optional_param_array('ids', [], PARAM_INT);
@@ -210,7 +210,7 @@ if ($tab === 'doubts') {
             'label' => $group['label'],
             'where' => proposals::tool_name($group['component'])
                 . ($group['screen'] !== '' ? ', «' . $group['screen'] . '»' : ''),
-            'url' => $group['url'] !== '' ? (new moodle_url($group['url'], [], 'oks-pieza'))->out(false) : '',
+            'url' => $group['url'] !== '' ? (new moodle_url($group['url'], [], 'sg-pieza'))->out(false) : '',
             'many' => $count > 1 ? get_string('notes:asked:many', $component, $count) : get_string('notes:asked:one', $component),
             'questions' => array_map(function ($doubt) use ($now) {
                 $who = core_user::get_user((int)$doubt->userid);
@@ -236,7 +236,7 @@ if ($tab === 'doubts') {
             'ids' => array_map(fn($id) => ['id' => $id], $ids),
             'move' => get_string(count($ids) > 1 ? 'notes:move' : 'notes:move:one', $component),
             'remove' => get_string(count($ids) > 1 ? 'notes:remove' : 'notes:remove:one', $component),
-            'moveurl' => (new moodle_url($group['path'], [], 'oks-mover-' . implode('-', $ids)))->out(false),
+            'moveurl' => (new moodle_url($group['path'], [], 'sg-mover-' . implode('-', $ids)))->out(false),
             'sesskey' => sesskey(),
             'formurl' => $baseurl->out(false),
         ];
@@ -252,6 +252,6 @@ echo $OUTPUT->render_from_template('local_tekoayvurenda/proposals', [
     'none' => $groups || $doubts || $lost || $sealed ? '' : ($tab === 'away' ? proposals::away_text('proposals:none:away')
         : get_string('proposals:none:' . $tab, $component)),
     'canforward' => $canforward,
-    'forwardlabel' => proposals::away_text('notes:toteko'),
+    'forwardlabel' => proposals::away_text('notes:todev'),
 ]);
 echo $OUTPUT->footer();

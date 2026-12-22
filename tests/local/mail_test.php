@@ -151,8 +151,8 @@ final class mail_test extends \advanced_testcase {
             'timecreated' => time(),
             'timemodified' => time(),
         ]);
-        $this->assertMatchesRegularExpression('#/local/(teko|teko)aty/go\.php#', $make('record.php'));
-        $this->assertDoesNotMatchRegularExpression('#/local/(teko|teko)aty/go\.php#', $make('desk.php'));
+        $this->assertMatchesRegularExpression('#/local/tekoaty/go\.php#', $make('record.php'));
+        $this->assertDoesNotMatchRegularExpression('#/local/tekoaty/go\.php#', $make('desk.php'));
     }
 
     /**

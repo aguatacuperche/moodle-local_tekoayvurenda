@@ -541,11 +541,6 @@ final class lookup {
         require_once($CFG->libdir . '/filelib.php');
         $curl = new \curl();
         $options = ['CURLOPT_TIMEOUT' => $timeout, 'CURLOPT_CONNECTTIMEOUT' => 5];
-        // Open Library asks to be told who asks, with a way to write back; a site without a maker asks as Moodle does.
-        if (!plans::unsigned()) {
-            $options['CURLOPT_USERAGENT'] = 'Ayvurenda/' . get_config('local_tekoayvurenda', 'release') .
-                ' (41389348+aguatacuperche@users.noreply.github.com)';
-        }
         $curl->setopt($options);
         $body = $curl->get($url);
         $code = (int) ($curl->get_info()['http_code'] ?? 0);

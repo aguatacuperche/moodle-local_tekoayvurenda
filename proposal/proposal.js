@@ -955,7 +955,7 @@
         }
     }
 
-    // What each mark rounds on the page: the piece with the common name (data-oks-anchor) if there is one, its text and its
+    // What each mark rounds on the page: the piece with the common name (data-sg-anchor) if there is one, its text and its
     // path, so that the same piece can be found again and the suggestions about it put together. Among the pieces that
     // can be named, the one whose box falls most inside the box of the mark wins, with a quarter at least.
     var PIECES = 'button, label, a[href], input, select, textarea, summary, th, h1, h2, h3, h4, [role="button"], [role="tab"]';
@@ -986,12 +986,11 @@
         if (!state || !state.shot || !state.strokes.length) {
             return [];
         }
-        var name = data().anchorattr || 'data-oks-anchor';
         var fx = state.page.w / state.shot.width;
         var fy = state.page.h / state.shot.height;
         var dx = (root.scrollX || root.pageXOffset || 0) - state.page.x;
         var dy = (root.scrollY || root.pageYOffset || 0) - state.page.y;
-        var pieces = Array.prototype.filter.call(document.querySelectorAll(PIECES + ', [' + name + ']'), function (node) {
+        var pieces = Array.prototype.filter.call(document.querySelectorAll(PIECES + ', ' + anchorSelector()), function (node) {
             return !(layer && layer.contains(node)) && !node.closest('[' + SKIP + ']');
         }).map(function (node) {
             return { node: node, box: node.getBoundingClientRect() };
@@ -1027,13 +1026,13 @@
             if (!best) {
                 return;
             }
-            var piece = best.closest('[' + name + ']') || best;
+            var piece = best.closest(anchorSelector()) || best;
             var css = path(piece);
             if (seen[css]) {
                 return;
             }
             seen[css] = true;
-            out.push({ name: (piece.getAttribute(name) || '').slice(0, 100), text: label(piece), css: css,
+            out.push({ name: anchorOf(piece).slice(0, 100), text: label(piece), css: css,
                 tag: piece.nodeName.toLowerCase() });
         });
         return out;
@@ -1192,11 +1191,24 @@
         }
         return NOTES.box;
     }
-    function anchorName() {
-        return data().anchorattr || 'data-oks-anchor';
+    // The common name of a piece: data-sg-anchor, or data-oks-anchor, as pages had it before 22-12-2026.
+    function anchorNames() {
+        return data().anchorattr ? [data().anchorattr] : ['data-sg-anchor', 'data-oks-anchor'];
+    }
+    function anchorSelector() {
+        return '[' + anchorNames().join('], [') + ']';
+    }
+    function anchorOf(node) {
+        var names = anchorNames();
+        for (var i = 0; i < names.length; i++) {
+            if (node.hasAttribute(names[i])) {
+                return node.getAttribute(names[i]) || '';
+            }
+        }
+        return '';
     }
     function keyOf(node) {
-        var name = node.getAttribute(anchorName()) || '';
+        var name = anchorOf(node);
         return name ? name.slice(0, 100) : 'text:' + label(node);
     }
     function inLayer(node) {
@@ -1207,9 +1219,9 @@
         var nodes;
         var i;
         if (key.indexOf('text:') !== 0) {
-            nodes = document.querySelectorAll('[' + anchorName() + ']');
+            nodes = document.querySelectorAll(anchorSelector());
             for (i = 0; i < nodes.length; i++) {
-                if (nodes[i].getAttribute(anchorName()) === key && !inLayer(nodes[i]) && visible(nodes[i])) {
+                if (anchorOf(nodes[i]) === key && !inLayer(nodes[i]) && visible(nodes[i])) {
                     return nodes[i];
                 }
             }
@@ -1229,7 +1241,7 @@
     function pickPiece(left, top, right, bottom) {
         var best = null;
         var most = 0;
-        var nodes = document.querySelectorAll(PIECES + ', [' + anchorName() + ']');
+        var nodes = document.querySelectorAll(PIECES + ', ' + anchorSelector());
         for (var i = 0; i < nodes.length; i++) {
             if (inLayer(nodes[i])) {
                 continue;
@@ -1250,7 +1262,7 @@
             // A box inside its label: the label is the piece the person sees.
             best = best.closest('label');
         }
-        return best ? best.closest('[' + anchorName() + ']') || best : null;
+        return best ? best.closest(anchorSelector()) || best : null;
     }
     function pagePath() {
         var root2 = (cfg().wwwroot || '').replace(/^https?:\/\/[^/]+/, '');
@@ -1508,12 +1520,12 @@
             if (what === 'close') {
                 closeBalloon();
             } else if (what === 'clear') {
-                notesApi(opts, 'vote', { name: node.getAttribute(anchorName()) || '', label: words, clear: true }).catch(function () {
+                notesApi(opts, 'vote', { name: anchorOf(node), label: words, clear: true }).catch(function () {
                     return null;
                 });
                 closeBalloon();
             } else if (what === 'unclear') {
-                notesApi(opts, 'vote', { name: node.getAttribute(anchorName()) || '', label: words, clear: false }).catch(function () {
+                notesApi(opts, 'vote', { name: anchorOf(node), label: words, clear: false }).catch(function () {
                     return null;
                 });
                 b.querySelector('[data-sgn-two]').hidden = true;
@@ -1525,7 +1537,7 @@
                 call({
                     component: opts.component || 'core', screen: opts.screen || '', url: root.location.href,
                     text: area.value.trim(), image: '', kind: 'doubt', browser: browserFull(), marks: 0,
-                    anchors: JSON.stringify([{ name: node.getAttribute(anchorName()) || '', text: words, css: path(node),
+                    anchors: JSON.stringify([{ name: anchorOf(node), text: words, css: path(node),
                         tag: node.nodeName.toLowerCase() }])
                 }, opts.service).then(function () {
                     b.innerHTML = head + '<h3>' + esc(str('doubtsent')) + '</h3><p>' + esc(str('doubtsenttext')) + '</p>';
@@ -1536,7 +1548,7 @@
                 });
             } else if (what === 'pin' && area && area.value.trim()) {
                 t.disabled = true;
-                notesApi(opts, 'pin', { name: node.getAttribute(anchorName()) || '', label: words, url: root.location.href,
+                notesApi(opts, 'pin', { name: anchorOf(node), label: words, url: root.location.href,
                     text: area.value.trim() }).then(function () {
                     closeBalloon();
                     return loadNotes(opts);
@@ -1555,9 +1567,9 @@
     }
 
     // The help of a piece: from the site; outside Moodle, from the map the page gives (ProponerConfig.ayudas: name =>
-    // {titulo, texto, enlace, pasos}, as the tools declare it in <plugin>_oks_ayudas()).
+    // {titulo, texto, enlace, pasos}, as the tools declare it in <plugin>_sg_ayudas()).
     function helpFor(opts, node, words) {
-        var name = node.getAttribute(anchorName()) || '';
+        var name = anchorOf(node);
         if (opts.notes) {
             return notesApi(opts, 'help', { name: name, label: words });
         }
@@ -1638,7 +1650,7 @@
             if (!node) {
                 balloon(null, opts, 'none');
             } else if (mode === 'move') {
-                notesApi(opts, 'move', { ids: ids, name: node.getAttribute(anchorName()) || '', label: label(node),
+                notesApi(opts, 'move', { ids: ids, name: anchorOf(node), label: label(node),
                     url: root.location.href }).then(function () {
                     return loadNotes(opts);
                 }).catch(function () {
@@ -1658,7 +1670,7 @@
             NOTES.hidden = false;
         }
         var hash = root.location.hash || '';
-        var wanted = /^#oks-(nota|mover)-([\d-]+)$/.exec(hash);
+        var wanted = /^#(?:sg|oks)-(nota|mover)-([\d-]+)$/.exec(hash);
         var loads = [];
         Array.prototype.forEach.call(document.querySelectorAll('[data-marandu-proposal], [data-proponer]'), function (t) {
             var opts = optsOf(t);
@@ -1684,7 +1696,7 @@
     }
     // A note or a move asked for in the address: on load, and when only the address changes (a notice of this same page).
     function fromHash() {
-        var wanted = /^#oks-(nota|mover)-([\d-]+)$/.exec(root.location.hash || '');
+        var wanted = /^#(?:sg|oks)-(nota|mover)-([\d-]+)$/.exec(root.location.hash || '');
         if (!wanted) {
             return false;
         }

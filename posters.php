@@ -25,7 +25,6 @@
 
 use local_tekoayvurenda\core\spine;
 use local_tekoayvurenda\local\catalogue;
-use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\shell;
 use local_tekoayvurenda\local\stacks;
 
@@ -141,7 +140,6 @@ $data = [
     'hassheets' => (bool) $cards,
     'sheets' => array_map(fn($pair) => ['posters' => $pair], array_chunk($cards, 2)),
     'emblem' => (new moodle_url('/local/tekoayvurenda/app/emblema.svg'))->out(false),
-    'sign' => plans::unsigned() ? '' : $str('productsign'),
 ];
 shell::output($data['heading'], $OUTPUT->render_from_template('local_tekoayvurenda/posters', $data), $library, '', [
     'search' => false,

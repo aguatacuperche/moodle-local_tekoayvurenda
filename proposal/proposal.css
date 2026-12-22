@@ -44,8 +44,8 @@
     --sg-fallo-ink: #9a2317;
     --sg-ok: #1f7a4d;
     --sg-ok-soft: #dff3e8;
-    --sg-oks-soft: #e6eefb;
-    --sg-oks-ink: #23497f;
+    --sg-dev-soft: #e6eefb;
+    --sg-dev-ink: #23497f;
     --sg-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 18px 48px rgba(15, 22, 30, 0.22);
 }
 [data-bs-theme="dark"] .sg-boton, [data-bs-theme="dark"] .sg-capa, [data-bs-theme="dark"] .sg-recibe,
@@ -61,8 +61,8 @@
     --sg-fallo-ink: #ffa398;
     --sg-ok: #5fd39a;
     --sg-ok-soft: #173327;
-    --sg-oks-soft: #1d2a3f;
-    --sg-oks-ink: #a9c8f5;
+    --sg-dev-soft: #1d2a3f;
+    --sg-dev-ink: #a9c8f5;
     --sg-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 18px 48px rgba(0, 0, 0, 0.55);
 }
 @media (prefers-color-scheme: dark) {
@@ -79,8 +79,8 @@
         --sg-fallo-ink: #ffa398;
         --sg-ok: #5fd39a;
         --sg-ok-soft: #173327;
-        --sg-oks-soft: #1d2a3f;
-        --sg-oks-ink: #a9c8f5;
+        --sg-dev-soft: #1d2a3f;
+        --sg-dev-ink: #a9c8f5;
         --sg-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 18px 48px rgba(0, 0, 0, 0.55);
     }
 }
@@ -317,7 +317,7 @@
     width: 76px; height: 32px; padding: 0 8px; margin-left: 2px; border: 1px dashed currentColor; border-radius: 8px;
     background: var(--sg-ok-soft); color: var(--sg-ink); font: inherit; font-size: 14px; font-weight: 700; text-align: center;
 }
-.sg-salida.sg-a-oks { color: var(--sg-oks-ink); }
+.sg-salida.sg-a-dev { color: var(--sg-dev-ink); }
 .sg-porque { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .sg-porque label { width: 100%; font-size: 14px; font-weight: 700; }
 .sg-porque input {
@@ -335,8 +335,8 @@
 .sg-sello-fin span { flex: 1 1 240px; }
 .sg-sello-fin.sg-f-hecho { background: var(--sg-ok-soft); color: var(--sg-ok); }
 .sg-sello-fin.sg-f-hecho span { color: var(--sg-ink); }
-.sg-sello-fin.sg-f-oks { background: var(--sg-oks-soft); color: var(--sg-oks-ink); }
-.sg-sello-fin.sg-f-oks span { color: var(--sg-ink); }
+.sg-sello-fin.sg-f-dev { background: var(--sg-dev-soft); color: var(--sg-dev-ink); }
+.sg-sello-fin.sg-f-dev span { color: var(--sg-ink); }
 .sg-sello-fin .sg-enlace { min-height: 32px; }
 .sg-junta { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--sg-ink2); }
 
@@ -388,7 +388,7 @@
 .sg-recibe .sg-ver-captura img { display: block; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--sg-line); }
 .sg-recibe .sg-marco-mini img { max-height: 280px; width: auto; }
 .sg-recibe .sg-sin-img { display: grid; place-items: center; min-height: 120px; border-radius: 12px; background: var(--sg-soft); color: var(--sg-ink2); font-size: 14px; }
-.sg-recibe .sg-aviso-oks { margin-top: 12px; font-size: 14px; color: var(--sg-fallo-ink); }
+.sg-recibe .sg-aviso-dev { margin-top: 12px; font-size: 14px; color: var(--sg-fallo-ink); }
 .sg-grande {
     position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 24px; border: 0;
     background: rgba(10, 13, 16, 0.82); cursor: zoom-out;
@@ -413,7 +413,7 @@
 .sg-recibe .sg-pestanas a:not([aria-current="page"]):hover { background: var(--sg-soft); }
 
 /* The ways out of a card take its whole width, under the picture and the text. */
-.sg-tarjeta > .sg-salidas, .sg-tarjeta > .sg-porque, .sg-tarjeta > .sg-sello-fin, .sg-tarjeta > .sg-aviso-oks {
+.sg-tarjeta > .sg-salidas, .sg-tarjeta > .sg-porque, .sg-tarjeta > .sg-sello-fin, .sg-tarjeta > .sg-aviso-dev {
     grid-column: 1 / -1; margin-top: 0;
 }
 .sg-tarjeta > .sg-salidas { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -430,7 +430,7 @@
 .sg-cab .sg-marca { box-shadow: inset 0 0 0 1px var(--sg-line); }
 
 /* «No entiendo algo»: the doubts together by piece, and the notes that lost their place, on the page of whoever answers. */
-.sg-t-duda { --sg-tipo: var(--sg-accent); --sg-tipo-soft: var(--sg-oks-soft); --sg-tipo-ink: var(--sg-oks-ink); }
+.sg-t-duda { --sg-tipo: var(--sg-accent); --sg-tipo-soft: var(--sg-dev-soft); --sg-tipo-ink: var(--sg-dev-ink); }
 .sg-t-nota { --sg-tipo: #c9a400; --sg-tipo-soft: #fff3c7; --sg-tipo-ink: #5a4500; }
 .sg-tarjeta.sg-duda, .sg-tarjeta.sg-sinsitio { grid-template-columns: minmax(0, 1fr); }
 .sg-tarjeta.sg-duda { border-color: var(--sg-accent); }
@@ -526,7 +526,7 @@
 .sg-sello-duda { margin-top: 0; }
 .sg-sello-duda p { flex: 1 1 260px; margin: 0; color: var(--sg-ink); }
 .sg-sello-duda form { margin: 0; }
-[data-bs-theme="dark"] .sg-recibe .sg-btn:not(.sg-pri) { border-color: var(--sg-oks-ink); color: var(--sg-oks-ink); }
+[data-bs-theme="dark"] .sg-recibe .sg-btn:not(.sg-pri) { border-color: var(--sg-dev-ink); color: var(--sg-dev-ink); }
 .sg-rodea { min-height: 60px; }
 .sg-rodea button { border: 1.5px solid currentColor; background: transparent; color: inherit; font-weight: 600; }
 .sg-modo { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; }

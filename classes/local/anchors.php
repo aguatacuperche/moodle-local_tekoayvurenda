@@ -17,7 +17,7 @@
 namespace local_tekoayvurenda\local;
 
 /**
- * The pieces of the screens that have a name of their own (data-oks-anchor="<screen>.<piece>"), and the help each one
+ * The pieces of the screens that have a name of their own (data-sg-anchor="<screen>.<piece>"), and the help each one
  * already has: the task of «How do I…?» that explains it, in the words of its centre, and the guided help that shows
  * it. «I don't understand something» and «Suggestions» know a piece by that name, so a name once given never changes.
  *

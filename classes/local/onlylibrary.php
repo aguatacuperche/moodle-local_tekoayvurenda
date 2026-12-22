@@ -122,14 +122,15 @@ final class onlylibrary {
     }
 
     /**
-     * Where to get this site's own app, if the site says it is Aty (Moodle's «setup link» points to it): nothing
-     * until whoever runs the site puts it there, and nothing at a site with Moodle's own app or none.
+     * Where to get this site's own app, if Moodle's «setup link» points to an app in Google Play: nothing until whoever runs
+     * the site puts it there, and nothing at a site with Moodle's own app or none.
      *
      * @return string
      */
     public static function app_link(): string {
         $link = (string) get_config('tool_mobile', 'setuplink');
-        return preg_match('~^https://play\.google\.com/store/apps/details\?id=com\.teko\.aty(&|$)~', $link) ? $link : '';
+        return preg_match('~^https://play\.google\.com/store/apps/details\?id=([a-z][a-z0-9_]*(\.[a-z0-9_]+)+)(&|$)~i', $link, $m)
+            && strtolower($m[1]) !== 'com.moodle.moodlemobile' ? $link : '';
     }
 
     /**

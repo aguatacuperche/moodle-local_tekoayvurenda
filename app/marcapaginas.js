@@ -18,10 +18,10 @@
  * as fine lines; a thumb index, as in a dictionary, with a notch and the initial of each section of the page (its h2
  * headings); and a satin ribbon with a swallow-tailed end that comes down to where you are reading. The notch of the
  * section you are in takes the ribbon's colour, and its name shows for a moment while you scroll. With «reduce motion»,
- * nothing animates. After the scroll ruler of https://ayvurenda.com and the bookmark of https://ayvurenda.com.
+ * nothing animates.
  *
  * In the plugin (25 October 2026, Enrique: «algo realmente diferente y wow»), on wide screens it is the scrollbar
- * itself, as the ruler of https://ayvurenda.com: the browser's is hidden, a notch takes you to its section, and the whole edge
+ * itself: the browser's is hidden, a notch takes you to its section, and the whole edge
  * (34 px wide, more than the 24 px of WCAG 2.2 2.5.8) is pressed or dragged like a scrollbar. Screen readers skip it,
  * and the keyboard, the wheel and the finger scroll the page as always.
  *

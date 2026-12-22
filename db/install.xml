@@ -1222,12 +1222,12 @@
         <FIELD NAME="outcomerelease" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="The version it is done in"/>
         <FIELD NAME="timetold" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When whoever proposed it was told how it ended"/>
         <FIELD NAME="timedigest" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When an idea went in the summary of the day"/>
-        <FIELD NAME="remotestate" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="Passed to Eraorahan: sending, received, refused or failed"/>
-        <FIELD NAME="remoteid" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Its id at the receiver of Eraorahan"/>
-        <FIELD NAME="remotekey" TYPE="char" LENGTH="128" NOTNULL="false" SEQUENCE="false" COMMENT="The key to ask the receiver of Eraorahan how it goes"/>
-        <FIELD NAME="remoteby" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Who passed it to Eraorahan"/>
-        <FIELD NAME="timeremote" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When it was passed to Eraorahan"/>
-        <FIELD NAME="timeasked" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When the receiver of Eraorahan was last asked how it goes"/>
+        <FIELD NAME="remotestate" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="Passed to the receiver: sending, received, refused or failed"/>
+        <FIELD NAME="remoteid" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Its id at the receiver"/>
+        <FIELD NAME="remotekey" TYPE="char" LENGTH="128" NOTNULL="false" SEQUENCE="false" COMMENT="The key to ask the receiver how it goes"/>
+        <FIELD NAME="remoteby" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Who passed it to the receiver"/>
+        <FIELD NAME="timeremote" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When it was passed to the receiver"/>
+        <FIELD NAME="timeasked" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When the receiver was last asked how it goes"/>
         <FIELD NAME="marks" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="How many marks the picture carries"/>
         <FIELD NAME="anchors" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What each mark rounds on the page, in JSON: name, text, css and tag"/>
         <FIELD NAME="piece" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="A doubt: the key of the piece it is about"/>

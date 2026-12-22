@@ -49,7 +49,7 @@ final class anchors_test extends \advanced_testcase {
             if (strpos($text, ' by kit/proponer') !== false) {
                 continue;
             }
-            preg_match_all('/data-oks-anchor(?:="|\', \')([a-z.]+)["\']/', $text, $found);
+            preg_match_all('/data-sg-anchor(?:="|\', \')([a-z.]+)["\']/', $text, $found);
             foreach ($found[1] as $name) {
                 $names[$name] = true;
             }
@@ -170,9 +170,9 @@ final class anchors_test extends \advanced_testcase {
      */
     public function test_callbacks(): void {
         $this->resetAfterTest();
-        $helps = component_callback('local_tekoayvurenda', 'oks_ayudas', [''], []);
+        $helps = component_callback('local_tekoayvurenda', 'sg_ayudas', [''], []);
         $this->assertArrayHasKey('desk.code', $helps);
-        $this->assertSame('entity:0', component_callback('local_tekoayvurenda', 'oks_ambito', [0, '/'], ''));
-        $this->assertSame([], component_callback('local_tekoayvurenda', 'oks_personas', ['entity:0'], null));
+        $this->assertSame('entity:0', component_callback('local_tekoayvurenda', 'sg_ambito', [0, '/'], ''));
+        $this->assertSame([], component_callback('local_tekoayvurenda', 'sg_personas', ['entity:0'], null));
     }
 }

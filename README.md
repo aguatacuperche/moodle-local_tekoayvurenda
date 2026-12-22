@@ -3,12 +3,9 @@
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3+-blue.svg)](LICENSE)
 ![Moodle](https://img.shields.io/badge/Moodle-4.5%E2%80%935.3-orange)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
-[![Sponsor](https://img.shields.io/badge/sponsor-Eraorahan-00d4ff)](https://ayvurenda.com)
 
 **Ayvurenda** is online library management, for any library: the desk, the catalogue, each reader's card and a library
 you can walk into. This is its plugin for Moodle™, where the readers are the users of the site.
-
-Developed by [Eraorahan](https://ayvurenda.com).
 
 [Leer en español](README.es.md)
 
@@ -78,14 +75,13 @@ to see what is coming. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Authorship and provenance
 
 Ayvurenda is designed and developed by Eraorahan. Each sealed version carries, in [`provenance/`](provenance/), a
-manifest of the code with a timestamp proof and a tag signed by Eraorahan, which anyone can check with
-`provenance/verify.sh`.
+manifest of the code with a timestamp proof and a signed tag, which anyone can check with `provenance/verify.sh`.
 
 ## License
 
 GNU GPL v3 or later. See [LICENSE](LICENSE).
 
-© 2026 Eraorahan — 41389348+aguatacuperche@users.noreply.github.com
+© 2026 Eraorahan
 
 The word Moodle and associated Moodle logos are trademarks or registered trademarks of Moodle Pty Ltd or its
-related affiliates. Eraorahan is not affiliated with Moodle HQ and is not a Moodle Certified Partner.
+related affiliates. This project is not affiliated with Moodle HQ and is not a Moodle Certified Partner.

@@ -96,12 +96,12 @@
     {{/minor}}
 </div>
     <form method="post" action="{{action}}" class="ayv-vz-decide"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="item" value="{{id}}">
-        <fieldset class="ayv-vz-escalera" data-oks-anchor="voices.reach"><legend class="ayv-vz-pregunta">{{voicereach}}</legend>
+        <fieldset class="ayv-vz-escalera" data-sg-anchor="voices.reach"><legend class="ayv-vz-pregunta">{{voicereach}}</legend>
             {{^share}}<p class="ayv-field-hint ayv-vz-sin">{{privatehint}}</p>{{/share}}
             {{#steps}}<div class="ayv-vz-paso">
                 <input class="ayv-vz-paso-in" type="radio" name="reach" id="ayv-vz-{{id}}-{{step}}" value="{{step}}" data-will="{{will}}"{{#willrights}} data-willrights="{{willrights}}"{{/willrights}}{{#checked}} checked{{/checked}}{{#shut}} disabled{{/shut}}>
                 <label class="ayv-vz-paso-label" for="ayv-vz-{{id}}-{{step}}"><span class="ayv-vz-aro ayv-vz-aro-{{step}}" aria-hidden="true"></span><span class="ayv-vz-texto"><b>{{label}}</b> <span class="ayv-vz-dice">{{says}}</span></span></label>
-                {{#free}}<div class="ayv-vz-libre" role="radiogroup" aria-labelledby="ayv-vz-{{id}}-lic" data-oks-anchor="voices.licence">
+                {{#free}}<div class="ayv-vz-libre" role="radiogroup" aria-labelledby="ayv-vz-{{id}}-lic" data-sg-anchor="voices.licence">
                     <p class="ayv-vz-libre-pide" id="ayv-vz-{{id}}-lic">{{voicereachfree}}</p>
                     <input type="hidden" name="licence" value="rights">
                     <div class="ayv-vp-chips">{{#licences}}<label class="ayv-vp-chip"><input type="radio" name="licence" value="{{value}}"{{#selected}} checked{{/selected}}><span class="ayv-vp-word">{{label}}</span></label>{{/licences}}</div>
@@ -117,7 +117,7 @@
             <p class="ayv-field-hint" id="ayv-vz-{{id}}-firmad">{{voicesignaturereviewhint}}</p></div>
         {{^again}}{{#hasparts}}<input type="hidden" name="all" value="1">{{#parts}}<input type="hidden" name="parts[]" value="{{partid}}">{{/parts}}{{/hasparts}}{{/again}}
         <p class="ayv-vz-sera" aria-live="polite"{{^will}} hidden{{/will}}>{{will}}</p>
-        <p class="ayv-book-actions"><button type="submit" class="ayv-button" name="do" value="approve" data-oks-anchor="voices.approve" data-label="{{approvelabel}}" data-choose="{{voicereachchoose}}">{{approvelabel}}</button>
+        <p class="ayv-book-actions"><button type="submit" class="ayv-button" name="do" value="approve" data-sg-anchor="voices.approve" data-label="{{approvelabel}}" data-choose="{{voicereachchoose}}">{{approvelabel}}</button>
             {{^again}}{{^hasparts}}<button type="submit" class="ayv-button ayv-button-quiet" name="do" value="reject">{{voicereject}}</button>{{/hasparts}}{{/again}}</p>
     </form>
 </section>

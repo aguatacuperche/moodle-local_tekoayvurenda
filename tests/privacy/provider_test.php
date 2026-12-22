@@ -82,7 +82,7 @@ final class provider_test extends provider_testcase {
     /**
      * The metadata names the tables, the messages, the files of the daily copies and covers, the places the copies go out
      * to, the look of the card the reader chose, and the suggestions, notes and helps of the common kit with the receiver
-     * of Eraorahan.
+     * the site may name.
      */
     public function test_metadata(): void {
         $items = provider::get_metadata(new collection('local_tekoayvurenda'))->get_collection();

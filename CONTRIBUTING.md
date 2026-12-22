@@ -40,8 +40,7 @@ vendor/bin/phpunit --testsuite local_tekoayvurenda_testsuite
 
 Organisations can fund features or a connector to their platform. Funded work is released under the same licence,
 GPL v3 or later, and is available to everyone who uses Ayvurenda. It joins the plugin when it serves every library;
-what only one platform needs goes into an optional connector. Eraorahan, as maintainer, decides how it fits. Write to
-`41389348+aguatacuperche@users.noreply.github.com`.
+what only one platform needs goes into an optional connector. The maintainer decides how it fits: open an issue.
 
 ## Reporting bugs
 

@@ -23,12 +23,19 @@
  */
 
 /**
- * Upgrades the plugin from an older version of itself. Its history before 2.0.0 belongs to local_tekoayvurenda,
- * the name it had until then, and that site's data comes over when it is installed (db/install.php).
+ * Upgrades the plugin from an older version of itself.
  *
  * @param int $oldversion
  * @return bool
  */
 function xmldb_local_tekoayvurenda_upgrade($oldversion) {
+    if ($oldversion < 2026122200) {
+        // Settings no longer used: where the signature led, the switch of a site without its maker, and the stamp of the
+        // move from the plugin's former name.
+        foreach (['planmadewithurl', 'unsigned', 'migrated'] as $name) {
+            unset_config($name, 'local_tekoayvurenda');
+        }
+        upgrade_plugin_savepoint(true, 2026122200, 'local', 'tekoayvurenda');
+    }
     return true;
 }

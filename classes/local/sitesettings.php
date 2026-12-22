@@ -60,7 +60,7 @@ final class sitesettings {
         );
         $googlebooks->set_updatedcallback(fn() => unset_config('coverpause_googlebooks', 'local_tekoayvurenda'));
         $settings->add($googlebooks);
-        // The Z39.50 bridge: catalogues that only speak Z39.50 (REBECA), asked as SRU through a service of Eraorahan.
+        // The Z39.50 bridge: catalogues that only speak Z39.50 (REBECA), asked as SRU through a bridge the site names.
         $settings->add(new \admin_setting_configtext(
             'local_tekoayvurenda/z3950bridge',
             $str('z3950bridge'),
@@ -178,17 +178,6 @@ final class sitesettings {
                 $str($feature),
                 $str($feature . '_desc'),
                 $default
-            ));
-        }
-        // Where the signature leads: nowhere, unless the site says (the sites Eraorahan hosts, to its own); a site without a
-        // maker has no signature.
-        if (!plans::unsigned()) {
-            $settings->add(new \admin_setting_configtext(
-                'local_tekoayvurenda/planmadewithurl',
-                $str('planmadewithurl'),
-                $str('planmadewithurl_desc'),
-                '',
-                PARAM_URL
             ));
         }
     }

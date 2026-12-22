@@ -122,9 +122,6 @@ $data = [
     'manage' => $manage,
     'address' => $address,
     'ismachine' => $machine,
-    // Where the bridge is: in the maker's repository, which a site without a maker does not point to.
-    'sipurl' => \local_tekoayvurenda\local\plans::unsigned() ? ''
-        : 'https://github.com/aguatacuperche/moodle-local_tekoayvurenda/tree/main/sip2-bridge',
     'qr' => $address !== '' ? 'data:image/png;base64,' . base64_encode((new core_qrcode($address))->getBarcodePngData(4, 4)) : '',
     'hasposts' => (bool) $posts,
     'posts' => $posts,
@@ -159,7 +156,7 @@ foreach (
     ['selfpostssub', 'selfnewtile', 'selfremovepost', 'selfremoveyes', 'selfkindlabel', 'selfkindscreen', 'selfkindmachine',
         'selfnew', 'selfnewintro', 'selfnamelabel', 'selfnewname', 'selfcreate', 'selfpostsheading', 'selfremove',
         'selfcreatedheading', 'selfcreatedhint', 'selfaddress', 'selfcopy', 'selfmachinefield', 'selfmachinehint',
-        'selfmachinetag', 'selfsiplink',
+        'selfmachinetag',
         'selfwhoheading', 'selfchange', 'selfstages',
         'selfallstages',
         'selfreturnslabel', 'selfsave', 'selfrecentheading', 'selfrecentintro', 'selfnothing', 'selfundo', 'selfclose',

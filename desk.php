@@ -230,13 +230,13 @@ $classlink = !$help && \local_tekoayvurenda\local\classvisit::takes($library)
     ))->out() . '">' . s($str('deskclassbutton')) . '</a></p>' : '';
 $main = $foldednote . '<section class="ayv-desk" aria-labelledby="ayv-desk-title">
 <h1 id="ayv-desk-title" class="ayv-sr">' . s($str('desktitle')) . '</h1>
-<form id="ayv-scan" class="ayv-scan" autocomplete="off" data-oks-anchor="desk.code">
+<form id="ayv-scan" class="ayv-scan" autocomplete="off" data-sg-anchor="desk.code">
     <label for="ayv-code" class="ayv-scan-label">' . s($str('deskprompt')) . '</label>
     <input id="ayv-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
         autofocus maxlength="200">
 </form>
 ' . $classlink . $tools['html'] . $start . '
-<div id="ayv-reader" class="ayv-reader" data-oks-anchor="desk.reader" hidden></div>
+<div id="ayv-reader" class="ayv-reader" data-sg-anchor="desk.reader" hidden></div>
 <ul id="ayv-today" class="ayv-today">' . $cards . '</ul>
 <ol id="ayv-log" class="ayv-log" aria-live="polite" data-empty="' . s($str('desklogempty')) . '"></ol>
 ' . $yearlink . $moment . '

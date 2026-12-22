@@ -21,7 +21,7 @@ namespace local_tekoayvurenda\task;
 use local_tekoayvurenda\local\proposals;
 
 /**
- * The hourly round of the suggestions: what waits to go to Eraorahan, what Eraorahan has, and the summary of the ideas
+ * The hourly round of the suggestions: what waits to go to the receiver, what the receiver has, and the summary of the ideas
  * of the day.
  *
  * @package    local_tekoayvurenda
@@ -43,7 +43,7 @@ class proposal_round extends \core\task\scheduled_task {
      */
     public function execute() {
         $counts = proposals::round();
-        mtrace('Suggestions: ' . $counts['sent'] . ' to Eraorahan, ' . $counts['asked'] . ' asked, ' . $counts['ideas']
+        mtrace('Suggestions: ' . $counts['sent'] . ' to the receiver, ' . $counts['asked'] . ' asked, ' . $counts['ideas']
             . ' ideas in the summary');
     }
 }

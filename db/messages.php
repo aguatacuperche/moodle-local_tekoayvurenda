@@ -202,7 +202,6 @@ $messageproviders = [
             'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'email' => MESSAGE_PERMITTED,
             'tekomarandu' => MESSAGE_DISALLOWED,
-            'tekomarandu' => MESSAGE_DISALLOWED,
         ],
     ],
     // How your suggestion ended: done in a version, or not and why; with what you proposed.
@@ -211,7 +210,6 @@ $messageproviders = [
             'airnotifier' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
-            'tekomarandu' => MESSAGE_DISALLOWED,
             'tekomarandu' => MESSAGE_DISALLOWED,
         ],
     ],

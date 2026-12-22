@@ -49,12 +49,13 @@ final class onlylibrary_test extends \advanced_testcase {
     }
 
     /**
-     * The entrance names the app only once the site's setup link is Aty's in Google Play.
+     * The entrance names the app only once the site's setup link is an app in Google Play other than Moodle's own.
      */
     public function test_the_app_on_the_entrance(): void {
         $this->resetAfterTest();
-        $play = 'https://play.google.com/store/apps/details?id=com.teko.aty';
-        foreach (['', 'https://download.moodle.org/mobile', 'https://example.org/?id=com.teko.aty', $play . 'x'] as $other) {
+        $play = 'https://play.google.com/store/apps/details?id=com.example.app';
+        $moodle = 'https://play.google.com/store/apps/details?id=com.moodle.moodlemobile';
+        foreach (['', 'https://download.moodle.org/mobile', 'https://example.org/?id=com.example.app', $moodle] as $other) {
             set_config('setuplink', $other, 'tool_mobile');
             $this->assertSame('', onlylibrary::app_link(), $other);
         }

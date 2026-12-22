@@ -25,8 +25,7 @@
 namespace local_tekoayvurenda\local;
 
 /**
- * From 21-12-2026 the family's plugins move from «teko» to «teko» in their technical names, each one when it can:
- * a class is looked for under the new name first and, while that plugin has not changed yet, under the old one.
+ * The family's plugins, under their technical names with «teko».
  */
 final class peers {
     /**
@@ -38,7 +37,7 @@ final class peers {
      * @return string
      */
     public static function find(string $plugin, string $class = 'api', string $type = 'local'): string {
-        foreach (['teko', 'teko'] as $prefix) {
+        foreach (['teko'] as $prefix) {
             $name = '\\' . $type . '_' . $prefix . $plugin . '\\' . $class;
             if (class_exists($name)) {
                 return $name;

@@ -51,7 +51,7 @@ an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may
-be reported to `41389348+aguatacuperche@users.noreply.github.com`. All complaints will be reviewed and
+be reported through the repository's private reporting on GitHub. All complaints will be reviewed and
 investigated promptly and fairly. Maintainers are obligated to respect the
 privacy and security of the reporter of any incident.
 

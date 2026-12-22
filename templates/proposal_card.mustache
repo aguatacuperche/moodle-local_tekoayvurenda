@@ -31,7 +31,7 @@
     * formurl, sesskey - Where the gestures are saved.
     * open - It waits: release (the version, written), donelabel, whyhint, remote (what went wrong with the receiver),
       canforward and forwardlabel (whether it can go to the receiver, and the words of the button).
-    * seal - It ended or went: kindseal (hecho, no or oks), title, tail, undo.
+    * seal - It ended or went: kindseal (hecho, no or dev), title, tail, undo.
 
     Example context (json):
     {
@@ -61,7 +61,7 @@
         {{#extra}}<p class="sg-meta">{{extra}}</p>{{/extra}}
     </div>
     {{#open}}
-        {{#remote}}<p class="sg-aviso-oks">{{remote}}</p>{{/remote}}
+        {{#remote}}<p class="sg-aviso-dev">{{remote}}</p>{{/remote}}
         <div class="sg-salidas">
             <form method="post" action="{{formurl}}" class="sg-salida sg-hecho" data-sg-form>
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
@@ -76,7 +76,7 @@
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
                 <input type="hidden" name="id" value="{{id}}">
                 <input type="hidden" name="action" value="forward">
-                <button type="submit" class="sg-salida sg-a-oks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></svg>{{forwardlabel}}</button>
+                <button type="submit" class="sg-salida sg-a-dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></svg>{{forwardlabel}}</button>
             </form>
             {{/canforward}}
         </div>
@@ -92,7 +92,7 @@
         {{/open}}
         {{#seal}}
         <div class="sg-sello-fin sg-f-{{kindseal}}" role="status">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{{#ishecho}}<path d="M5 12.5l4.5 4.5 9.5-10"/>{{/ishecho}}{{#isno}}<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>{{/isno}}{{#isoks}}<path d="M4.5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/>{{/isoks}}</svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{{#ishecho}}<path d="M5 12.5l4.5 4.5 9.5-10"/>{{/ishecho}}{{#isno}}<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>{{/isno}}{{#isdev}}<path d="M4.5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/>{{/isdev}}</svg>
             <b>{{title}}</b><span>{{tail}}</span>
             {{#undo}}
             <form method="post" action="{{formurl}}" data-sg-form>

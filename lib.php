@@ -308,12 +308,12 @@ function local_tekoayvurenda_extend_navigation_course(navigation_node $navigatio
 }
 
 /**
- * The help of each named piece of the screens (data-oks-anchor), for «I don't understand something».
+ * The help of each named piece of the screens (data-sg-anchor), for «I don't understand something».
  *
- * @param string $ambito The scope of the page, as local_tekoayvurenda_oks_ambito() gave it; '' if not known.
+ * @param string $ambito The scope of the page, as local_tekoayvurenda_sg_ambito() gave it; '' if not known.
  * @return array[] By the name of the piece: titulo, texto and, if it has one, pasos.
  */
-function local_tekoayvurenda_oks_ayudas(string $ambito = ''): array {
+function local_tekoayvurenda_sg_ayudas(string $ambito = ''): array {
     return \local_tekoayvurenda\local\anchors::helps($ambito);
 }
 
@@ -324,7 +324,7 @@ function local_tekoayvurenda_oks_ayudas(string $ambito = ''): array {
  * @param string $pagina The address of the page.
  * @return string
  */
-function local_tekoayvurenda_oks_ambito(int $userid, string $pagina): string {
+function local_tekoayvurenda_sg_ambito(int $userid, string $pagina): string {
     return \local_tekoayvurenda\local\anchors::scope($userid, $pagina);
 }
 
@@ -334,68 +334,6 @@ function local_tekoayvurenda_oks_ambito(int $userid, string $pagina): string {
  * @param string $ambito
  * @return int[]
  */
-function local_tekoayvurenda_oks_personas(string $ambito): array {
+function local_tekoayvurenda_sg_personas(string $ambito): array {
     return \local_tekoayvurenda\local\anchors::people($ambito);
-}
-
-// While the family of plugins moves from «teko» to «teko» (21-12-2026), they still look for the old names too.
-
-/**
- * The same as local_tekoayvurenda_tekoaty_user_brand(), under its earlier name.
- *
- * @param int $userid
- * @return array|null
- */
-function local_tekoayvurenda_tekoaty_user_brand(int $userid): ?array {
-    return local_tekoayvurenda_tekoaty_user_brand($userid);
-}
-
-/**
- * The same as local_tekoayvurenda_tekoaty_home_cards(), under its earlier name.
- *
- * @param int $userid
- * @return array
- */
-function local_tekoayvurenda_tekoaty_home_cards(int $userid): array {
-    return local_tekoayvurenda_tekoaty_home_cards($userid);
-}
-
-/**
- * The same as local_tekoayvurenda_tekoaty_user_allowed(), under its earlier name.
- *
- * @param int $userid
- * @return bool
- */
-function local_tekoayvurenda_tekoaty_user_allowed(int $userid): bool {
-    return local_tekoayvurenda_tekoaty_user_allowed($userid);
-}
-
-/**
- * The same as local_tekoayvurenda_tekoaty_child_cards(), under its earlier name.
- *
- * @param int $adultuserid
- * @param int $childuserid
- * @return array
- */
-function local_tekoayvurenda_tekoaty_child_cards(int $adultuserid, int $childuserid): array {
-    return local_tekoayvurenda_tekoaty_child_cards($adultuserid, $childuserid);
-}
-
-/**
- * The same as local_tekoayvurenda_tekomarandu_posts(), under its earlier name.
- *
- * @return array
- */
-function local_tekoayvurenda_tekomarandu_posts(): array {
-    return local_tekoayvurenda_tekomarandu_posts();
-}
-
-/**
- * The same as local_tekoayvurenda_teko_work(), under its earlier name.
- *
- * @param int $userid
- * @return array
- */
-function local_tekoayvurenda_teko_work(int $userid): array {
-    return local_tekoayvurenda_teko_work($userid);
 }

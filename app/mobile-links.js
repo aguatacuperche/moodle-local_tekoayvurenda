@@ -27,7 +27,7 @@ class AyvurendaLinks extends that.CoreContentLinksHandlerBase {
         super();
         this.name = 'local_tekoayvurenda_links';
         // The addresses handed out before 2.0.0 keep the plugin's earlier name.
-        this.pattern = /\/local\/(?:teko|teko)ayvurenda\/(record|index)\.php/;
+        this.pattern = /\/local\/tekoayvurenda\/(record|index)\.php/;
     }
 
     // «My library» is the reader's own page: the staff's catalogue (index.php?library=…) stays out of it.

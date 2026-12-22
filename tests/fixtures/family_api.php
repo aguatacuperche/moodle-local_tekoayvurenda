@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * A stand-in for the families of Family where it is not installed: only what the library asks of it.
+ * A stand-in for the families of Family where Family is not installed: only what the library asks of it.
  *
  * @package    local_tekoayvurenda
  * @category   test

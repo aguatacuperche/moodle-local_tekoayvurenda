@@ -25,7 +25,7 @@ namespace local_tekoayvurenda\local;
  * them and chooses whether the answer stays pinned on that piece for everyone and whether it becomes its help; they pin
  * notes of the centre too. A note whose piece is no longer on its screen goes to «Notas sin sitio».
  *
- * A piece is known by its common name (data-oks-anchor="<screen>.<piece>"), or, without one, by its words on its page.
+ * A piece is known by its common name (data-sg-anchor="<screen>.<piece>"), or, without one, by its words on its page.
  * A doubt is a suggestion of the kind «doubt» (proposals), so that it is kept, told and answered like the others.
  *
  * @package    local_tekoayvurenda
@@ -51,7 +51,7 @@ class notes {
     /**
      * The key of a piece: its common name; without one, its words.
      *
-     * @param string $name The data-oks-anchor of the piece, if it has one.
+     * @param string $name The data-sg-anchor of the piece, if it has one.
      * @param string $label Its words.
      * @return string
      */
@@ -90,7 +90,7 @@ class notes {
     }
 
     /**
-     * The help a tool gives of its pieces, by their common names: its <plugin>_oks_ayudas(string $ambito = ''), a map of
+     * The help a tool gives of its pieces, by their common names: its <plugin>_sg_ayudas(string $ambito = ''), a map of
      * name => [titulo, texto or cadena (a string of the plugin), enlace (its guide), pasos (the address that starts its
      * walk)]. It gets the scope of the page (proposals::scope()), to say it in the words of that part of the site.
      *
@@ -104,7 +104,7 @@ class notes {
         if (!array_key_exists($id, $helps)) {
             $map = [];
             try {
-                $map = component_callback($component, 'oks_ayudas', [$scope], []);
+                $map = proposals::tool_says(proposals::installed_as($component) ?? $component, 'ayudas', [$scope], []);
             } catch (\Throwable $e) {
                 debugging('The help of ' . $component . ' does not load: ' . $e->getMessage(), DEBUG_DEVELOPER);
             }
@@ -690,7 +690,7 @@ class notes {
         $anchor = (array)(json_decode((string)$record->anchors, true)[0] ?? []);
         $label = (string)($anchor['text'] ?? '') ?: (string)($anchor['name'] ?? '');
         $closer = $record->doneby ? \core_user::get_user((int)$record->doneby) : null;
-        // Answered here by whoever looks after the tool; or by Eraorahan, when it went there.
+        // Answered here by whoever looks after the tool; or by its developers, when it went to them.
         $by = $closer ? fullname($closer) : ($record->remotestate === 'received'
             ? $say('proposal:tell:team', proposals::tool_name((string)$record->component)) : self::org());
         $subject = $say('notes:tell:subject', $label);
@@ -698,7 +698,7 @@ class notes {
         if ((string)$record->pageurl !== '') {
             $url = new \moodle_url((string)$record->pageurl);
             // Opened on its piece, with the note that answers it.
-            $url->set_anchor((int)$record->noteid ? 'oks-nota-' . (int)$record->noteid : 'oks-pieza');
+            $url->set_anchor((int)$record->noteid ? 'sg-nota-' . (int)$record->noteid : 'sg-pieza');
         }
         $blocks = [
             ['paragraph' => $say('notes:tell:line', (object)['by' => $by, 'label' => $label])],

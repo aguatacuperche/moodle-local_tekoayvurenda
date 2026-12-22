@@ -93,9 +93,6 @@ final class cardpdf {
         }
         $this->pdf->setPrintHeader(false);
         $this->pdf->setPrintFooter(false);
-        if (!plans::unsigned()) {
-            $this->pdf->SetCreator('Ayvurenda');
-        }
         $this->pdf->SetMargins(0, 0, 0);
         $this->pdf->SetAutoPageBreak(false);
         $this->pdf->setCellPaddings(0, 0, 0, 0);
@@ -161,26 +158,8 @@ final class cardpdf {
             if (!empty($sheet['cuts'])) {
                 $this->cuts();
             }
-            if ($face === 'front') {
-                $this->sign();
-            }
         }
         $this->waiting = [];
-    }
-
-    /**
-     * The signature under the cards of an A4 sheet, small and grey, when there are 10 mm free below them.
-     */
-    private function sign(): void {
-        $sheet = $this->sheet;
-        $bottom = $sheet['top'] + $sheet['rows'] * $sheet['height'];
-        if (!empty($sheet['page']) || 297 - $bottom < 10 || plans::unsigned()) {
-            return;
-        }
-        $this->pdf->SetFont($this->fonts['Andika-Regular'], '', 6);
-        $this->pdf->SetTextColor(95, 107, 103);
-        $this->pdf->SetXY(0, 297 - 8);
-        $this->pdf->Cell(210, 3, get_string('productsign', 'local_tekoayvurenda'), 0, 0, 'C');
     }
 
     /**

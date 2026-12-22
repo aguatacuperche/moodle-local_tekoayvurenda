@@ -25,7 +25,6 @@
 use local_tekoayvurenda\local\access;
 use local_tekoayvurenda\local\catalogue;
 use local_tekoayvurenda\local\howto;
-use local_tekoayvurenda\local\plans;
 use local_tekoayvurenda\local\shell;
 
 require(__DIR__ . '/../../config.php');
@@ -36,10 +35,6 @@ require_login(null, false);
 $library = catalogue::library($ref);
 $context = access::context($library);
 shell::require('local/tekoayvurenda:view', $library);
-// The printed guides are the staff's: a reader who asks how to reserve is not sent to the desk's guide.
-// They live on the maker's website: a site without a maker goes without them.
-$staffguides = (access::can('local/tekoayvurenda:desk', $library)
-    || access::can('local/tekoayvurenda:catalogue', $library)) && !plans::unsigned();
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/tekoayvurenda/howto.php', ['library' => $ref] + ($query !== '' ? ['q' => $query] : [])));
 
@@ -102,7 +97,7 @@ shell::output($str('howtotitle'), $OUTPUT->render_from_template('local_tekoayvur
         ['library' => $library->slug, 'q' => $t['title']]
     ))->out(false)], $all),
     'hasall' => (bool) $all,
-    'hasguides' => $staffguides,
+    'hasguides' => false,
     // The printed guides live on Ayvurenda's website, in the language of whoever reads them (Spanish, or else English).
     'guidesheading' => $str('howtoguides'),
     'guidesintro' => $str('howtoguidesintro'),

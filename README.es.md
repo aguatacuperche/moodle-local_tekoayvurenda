@@ -3,12 +3,9 @@
 [![Licencia: GPLv3](https://img.shields.io/badge/licencia-GPLv3+-blue.svg)](LICENSE)
 ![Moodle](https://img.shields.io/badge/Moodle-4.5%E2%80%935.3-orange)
 ![Estado](https://img.shields.io/badge/estado-estable-brightgreen)
-[![Patrocinio](https://img.shields.io/badge/patrocinio-Eraorahan-00d4ff)](https://ayvurenda.com)
 
 **Ayvurenda** es la gestión de bibliotecas en línea, para cualquier biblioteca: el mostrador, el catálogo, el carné de cada
 lector y una biblioteca que se visita. Este es su plugin para Moodle™, donde los lectores son los usuarios del sitio.
-
-Desarrollado por [Eraorahan](https://ayvurenda.com).
 
 [Read in English](README.md)
 
@@ -76,14 +73,14 @@ pruebas pasan con `moodle-plugin-ci` en GitHub Actions en Moodle 4.5 y 5.3 (Post
 ## Autoría y procedencia
 
 Ayvurenda lo diseña y lo desarrolla Eraorahan. Cada versión sellada lleva, en [`provenance/`](provenance/), un
-manifiesto del código con su prueba de fecha y una etiqueta firmada por Eraorahan, que cualquiera puede comprobar con
+manifiesto del código con su prueba de fecha y una etiqueta firmada, que cualquiera puede comprobar con
 `provenance/verify.sh`.
 
 ## Licencia
 
 GNU GPL v3 o posterior. Ver [LICENSE](LICENSE).
 
-© 2026 Eraorahan — 41389348+aguatacuperche@users.noreply.github.com
+© 2026 Eraorahan
 
-Moodle y sus logotipos son marcas comerciales o marcas registradas de Moodle Pty Ltd o de sus filiales. Eraorahan no
-está afiliada a Moodle HQ ni es Moodle Certified Partner.
+Moodle y sus logotipos son marcas comerciales o marcas registradas de Moodle Pty Ltd o de sus filiales. Este proyecto no
+está afiliado a Moodle HQ ni es Moodle Certified Partner.

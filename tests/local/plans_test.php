@@ -247,25 +247,10 @@ final class plans_test extends \advanced_testcase {
     }
 
     /**
-     * The signature, «Ayvurenda», is always there, in every plan, and with no setting to take it away. It leads
-     * only to the address the site's settings give, and to a web one. And nothing
-     * the plugin draws, writes or mails leads by itself to the front of the service that sells it hosted.
+     * Nothing the plugin draws, writes or mails leads by itself to a website of the product.
      */
-    public function test_made_with(): void {
+    public function test_no_way_out(): void {
         global $CFG;
-        $this->resetAfterTest();
-        $words = get_string('productsign', 'local_tekoayvurenda');
-        $this->assertSame('Ayvurenda', $words);
-        $this->assertSame(['madewith' => $words, 'madewithurl' => ''], plans::made_with());
-        $this->assertNotContains('madewith', plans::FEATURES);
-        set_config('planmadewithurl', 'javascript:alert(1)', 'local_tekoayvurenda');
-        $this->assertSame('', plans::made_with()['madewithurl']);
-        set_config('planmadewithurl', 'https://ayvurenda.com', 'local_tekoayvurenda');
-        $this->assertSame(['madewith' => $words, 'madewithurl' => 'https://ayvurenda.com'], plans::made_with());
-        foreach (array_keys(plans::PRESETS) as $key) {
-            $this->assertArrayNotHasKey('madewith', plans::preset($key));
-        }
-
         $root = $CFG->dirroot . '/local/tekoayvurenda';
         $files = array_merge(
             glob($root . '/templates/*.mustache'),
@@ -275,7 +260,7 @@ final class plans_test extends \advanced_testcase {
         );
         $front = [];
         foreach ($files as $file) {
-            if (preg_match('~href="https?://([a-z0-9-]+\.)*(ayvurenda|teko)\.com~i', file_get_contents($file))) {
+            if (preg_match('~href="https?://([a-z0-9-]+\.)*ayvurenda\.com~i', file_get_contents($file))) {
                 $front[] = basename($file);
             }
         }
@@ -283,37 +268,27 @@ final class plans_test extends \advanced_testcase {
     }
 
     /**
-     * A site without a maker (set only in config.php): no signature, no credits naming who makes it, the plugin's name
-     * where a page has no library to name, no Eraorahan in an email or in the credits (the addresses keep the
-     * component's name, in lower case), and no suggestion passed to Eraorahan.
+     * Nobody named as its maker: no signature, credits with the version, the licence and the dedication and no name or
+     * address, the plugin's name where a page has no library to name, and no suggestion passed anywhere unless the site
+     * gives a receiver of its own.
      */
-    public function test_unsigned(): void {
+    public function test_no_maker(): void {
         $this->resetAfterTest();
-        $this->assertFalse(plans::unsigned());
-        $this->assertSame(get_string('productname', 'local_tekoayvurenda'), plans::product_name());
+        $this->assertSame(get_string('pluginname', 'local_tekoayvurenda'), plans::product_name());
+        $this->assertFalse(proposal_receiver::on());
+        set_config('proposalreceiver', 'https://receiver.example.org/v1', 'local_tekoayvurenda');
+        $this->assertTrue(proposal_receiver::on());
         /** @var \local_tekoayvurenda_generator $gen */
         $gen = $this->getDataGenerator()->get_plugin_generator('local_tekoayvurenda');
         $library = $gen->create_library(['slug' => 'central', 'name' => 'Sala del faro']);
-        $mail = fn() => mail::html(['library' => $library, 'hello' => 'Hola, Ana:', 'heading' => 'Tu libro te espera',
+        $mail = mail::html(['library' => $library, 'hello' => 'Hola, Ana:', 'heading' => 'Tu libro te espera',
             'lead' => ['Ha vuelto.'], 'why' => 'Porque sí.', 'prefs' => true]);
-        $credits = fn() => (new \ReflectionMethod(shell::class, 'credits'))->invoke(null);
-        $this->assertStringContainsString('Eraorahan', $mail());
-        $this->assertStringContainsString('Eraorahan', $credits());
-        $this->assertTrue(proposal_receiver::on());
-
-        set_config('unsigned', 1, 'local_tekoayvurenda');
-        // Nor do the suggestions go to receiver, unless the site gives one of its own.
-        $this->assertFalse(proposal_receiver::on());
-        $this->assertTrue(plans::unsigned());
-        $this->assertSame(['madewith' => '', 'madewithurl' => ''], plans::made_with());
-        set_config('planmadewithurl', 'https://ayvurenda.com', 'local_tekoayvurenda');
-        $this->assertSame(['madewith' => '', 'madewithurl' => ''], plans::made_with());
-        $this->assertSame(get_string('pluginname', 'local_tekoayvurenda'), plans::product_name());
-        $this->assertStringNotContainsString('Eraorahan', $mail());
-        $this->assertStringContainsString('Sala del faro', $mail());
-        $html = $credits();
-        $this->assertStringNotContainsString('Eraorahan', $html);
-        $this->assertStringNotContainsString('github.com', $html);
+        $this->assertStringContainsString('Sala del faro', $mail);
+        $html = (new \ReflectionMethod(shell::class, 'credits'))->invoke(null);
+        foreach ([$mail, $html] as $text) {
+            $this->assertStringNotContainsString('Eraorahan', $text);
+            $this->assertStringNotContainsString('github.com', $text);
+        }
         $this->assertStringContainsString(get_string('creditstitle', 'local_tekoayvurenda'), $html);
         $this->assertStringContainsString(get_string('creditsdedication', 'local_tekoayvurenda'), $html);
     }

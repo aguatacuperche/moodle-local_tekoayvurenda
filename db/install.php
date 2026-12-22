@@ -24,8 +24,7 @@
 
 /**
  * Creates the librarian's and the manager's roles, and gives the site's settings their values, so that Moodle does not
- * stop on them on «New settings»: none is needed to start. On a site with the plugin under its earlier name,
- * local_tekoayvurenda, its library comes over whole (classes/local/migration.php), and the old one can be uninstalled.
+ * stop on them on «New settings»: none is needed to start.
  *
  * @return bool
  */
@@ -33,12 +32,5 @@ function xmldb_local_tekoayvurenda_install() {
     \local_tekoayvurenda\local\roles::ensure_librarian();
     \local_tekoayvurenda\local\roles::ensure_manager();
     \local_tekoayvurenda\local\sitesettings::settle();
-    $state = \local_tekoayvurenda\local\migration::state();
-    if ($state === 'ready') {
-        $done = \local_tekoayvurenda\local\migration::run();
-        mtrace('local_tekoayvurenda: brought over from local_tekoayvurenda: ' . json_encode($done));
-    } else if ($state === 'old') {
-        mtrace('local_tekoayvurenda: local_tekoayvurenda needs 1.23.0 first; then cli/migrate.php --run');
-    }
     return true;
 }

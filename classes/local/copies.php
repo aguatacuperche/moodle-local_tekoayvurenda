@@ -190,10 +190,6 @@ final class copies {
             'release' => \core_plugin_manager::instance()->get_plugin_info('local_tekoayvurenda')->release,
         ];
         $readme = get_string('copyreadme', 'local_tekoayvurenda', $about);
-        // On a site without a maker, the first lines say the version without the product's name.
-        if (plans::unsigned() && ($cut = strpos($readme, "\n\n")) !== false) {
-            $readme = get_string('copyreadmehead', 'local_tekoayvurenda', $about) . substr($readme, $cut);
-        }
         $zip->addFromString('LEEME.txt', $readme);
         $zip->close();
 

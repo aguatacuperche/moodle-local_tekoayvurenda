@@ -74,7 +74,7 @@ $tasks = [
         'dayofweek' => '*',
     ],
     [
-        // The suggestions: what waits to go to Eraorahan, what Eraorahan has, and the summary of the ideas from 8:00.
+        // The suggestions: what waits to go to the receiver, what the receiver has, and the summary of the ideas from 8:00.
         'classname' => 'local_tekoayvurenda\task\proposal_round',
         'blocking' => 0,
         'minute' => '20',

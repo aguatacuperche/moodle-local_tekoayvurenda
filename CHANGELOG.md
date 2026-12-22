@@ -1,9 +1,27 @@
 # Changelog
 
+## 2.0.1 (2026-12-22)
+
+- **Nobody named as its maker, on every site**: what was the choice of a site without a maker in 1.23.0 is now how the
+  plugin is. No signature at the foot of the pages, the emails, the booklet, the posters, the shelf for other websites
+  or the sheet of cards; the footer opens «Credits», with the version, the licence, what it is made with and the
+  dedication; the card PDFs do not name the program that made them; covers and book data are asked for as Moodle asks;
+  the printed guides and the SIP2 bridge are not linked; and the setting of where the signature led goes.
+- **Suggestions, up to date with the shared piece**: nothing is passed anywhere unless the site names a receiver of its
+  own (`proposalreceiver`); the common record of families and Marandu, under their names with «teko». The common names
+  of the screens' pieces are `data-sg-anchor`, and the functions of the piece `local_tekoayvurenda_sg_ayudas()`,
+  `_sg_ambito()` and `_sg_personas()`; the piece still reads the names of before.
+- The plugins of the family are looked for and answered only under their names with «teko», and the move from the
+  plugin's former name, which every site has already made with 2.0.0, leaves the plugin: install 2.0.0 first to bring a
+  library over.
+- The entrance of a site that is only a library names the site's app for any app in Google Play other than Moodle's own.
+- Copyright: Eraorahan, under the same licence, GPL v3 or later; the repository's documents and the drawings' licence say
+  so too. The package carries only the plugin: the SIP2 bridge, the provenance seals and the CI stay in the repository.
+
 ## 2.0.0 (2026-12-21)
 
-- **A new name, local_tekoayvurenda**, without the name of any company; until 1.23.0 it was local_tekoayvurenda.
-  On a site with the old one, installing this one brings the whole library over before the old one is uninstalled:
+- **A new technical name, local_tekoayvurenda**, without the name of any company. On a site with the plugin under its
+  former name, installing this one brings the whole library over before the old one is uninstalled:
   every table with its ids, so that cards, labels, tokens, PINs and every address already handed out keep working; the
   settings, with the secrets that sign those addresses; the files; what each role could do, in each context; the tasks'
   times, and the old tasks stop so that nothing goes out twice; each person's preferences; the notifications already
@@ -15,9 +33,8 @@
 
 ## 1.23.0 (2026-12-21)
 
-- **A site can go without its maker**, set only by the server, with
-  `$CFG->forced_plugin_settings['local_tekoayvurenda']['unsigned'] = 1;` in `config.php`: there is no setting on
-  screen, and every other site keeps the signature. On such a site there is no signature at the foot of the pages, the
+- **A site can go without its maker**, set only by the server, with `unsigned` = 1 in the plugin's
+  `forced_plugin_settings` in `config.php`: there is no setting on screen, and every other site keeps the signature. On such a site there is no signature at the foot of the pages, the
   emails, the booklet, what is printed, the posters, the shelf for other websites or the sheet of cards; the footer
   opens «Credits», with the version, the licence, what it is made with and the dedication, and nobody named; the PDF of
   the cards does not name the program that made it; the readme of the copies gives the version without the product's
@@ -31,9 +48,8 @@
 
 ## 1.22.1 (2026-12-15)
 
-- **The credits lead nowhere by themselves**: «Made by Eraorahan» is text, like the signature, and leads only to
-  the address the site's settings give, if they give one; it linked to https://ayvurenda.com. The test that keeps the plugin's
-  pages from linking to ayvurenda.com now watches https://ayvurenda.com too.
+- **The credits lead nowhere by themselves**: the line saying who makes it is text, like the signature, and leads only
+  to the address the site's settings give, if they give one.
 
 ## 1.22.0 (2026-12-14)
 
@@ -66,7 +82,7 @@
 - **Suggestions, as the common piece is today**: whoever sends many in a short while is asked to try again later (ten in
   an hour, thirty in a day); a help counts one vote from each person, and only a help they were shown; the answers and
   the cards call each person by the name they go by. The privacy declaration also names what was answered when a
-  suggestion was closed and who passed it to Eraorahan.
+  suggestion was closed and who passed it on.
 
 ## 1.20.3 (2026-12-09)
 
@@ -314,9 +330,9 @@
 ## 1.10.0 (2026-11-29)
 
 - **«Sugerencias» without Marandu**: the button at the foot of «More» and at the end of each page, for the staff, whoever
-  keeps a library and the tutors, now carries its own piece (the common kit of Eraorahan), so it is there on any site,
+  keeps a library and the tutors, now carries its own piece (a common kit), so it is there on any site,
   with or without Marandu. An idea or something that does not work, marked on a picture of the screen; the answer goes
-  back to whoever proposed it, and what is about the tool and not the centre can be passed on to Eraorahan with a button.
+  back to whoever proposed it, and what is about the tool and not the centre can be passed on to its developers with a button.
 - **«No entiendo algo»**: whoever does not understand a part of a screen rounds it, and gets first the help of that part
   (the steps of «How do I…?» that matter there, in the words of the centre, and its guided help when it has one); if that
   is not enough, they ask whoever manages the library, who answers and chooses whether the answer stays pinned on that part
@@ -675,7 +691,7 @@ The rest of the second part of the review of 21 November: scale, and the low fau
   once it went: turned off, the link their family got stops opening; turned on again, they get a new one the next
   morning. Links sent before keep opening, also when a centre stops sending booklets.
 - **The farewell booklet reaches the family** also when the child left it the night before (their account suspended
-  when the source dropped them), with an Family that can say so.
+  when the source dropped them), with a Family that can say so.
 - **The square «a book with a voice» stays filled** if the voice goes later: the book keeps since when it had one.
 - **The challenge card is full on the earliest day it could be**, and a loan that counted keeps counting.
 - **Scale.** A reading in parts asks once what is the same for all its parts, not once per part. A booklet's cover is
@@ -4045,7 +4061,7 @@ Fixes from a review of the whole project:
 
 ## 0.12.1 (2026-10-27)
 
-- The flower of the card, drawn, art director: seed, sprout, bud and flower, each with a place
+- The flower of the card, drawn by the art director: seed, sprout, bud and flower, each with a place
   for every path (drops for coming back, sparkles for exploring, speech bubbles for telling, roots for staying) whose
   three marks light up as the reader goes; what is missing shows dotted and nothing withers. Drawn in the page, in
   light and dark, also for the flowers of other years. The drawings are dual-licensed CC BY-SA 4.0 or GPL v3

@@ -19,19 +19,16 @@
 namespace local_tekoayvurenda\local;
 
 /**
- * The receiver of Eraorahan for the suggestions that are about a tool and not about the organization: a POST with the
- * suggestion (without the name or the mail of the person) answers its id and a key, 201 when new and 200 when it already
- * had it (the same site and ref); a GET of its id with the key says how it goes (received, done or turned down) and its
- * answer. 400 and 413 are final; 429 and 5xx, to try again.
+ * The receiver for the suggestions that are about a tool and not about the organization, the one the site sets
+ * (proposalreceiver): a POST with the suggestion (without the name or the mail of the person) answers its id and a key,
+ * 201 when new and 200 when it already had it (the same site and ref); a GET of its id with the key says how it goes
+ * (received, done or turned down) and its answer. 400 and 413 are final; 429 and 5xx, to try again.
  *
  * @package    local_tekoayvurenda
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_receiver {
-    /** The address of the receiver, unless the site says another (proposalreceiver), off, or does not sign. */
-    public const URL = 'https://ayvurenda.com';
-
     /** @var callable|null What answers instead of the receiver, in the tests. */
     private static $fake = null;
 
@@ -45,20 +42,14 @@ class proposal_receiver {
     }
 
     /**
-     * The address of the receiver: the one the site says (proposalreceiver, https); none if it says off; and with none
-     * said, that of Eraorahan, unless the site does not sign (unsigned, hidden): then none either.
+     * The address of the receiver: the one the site says (proposalreceiver, https). There is none by default: without
+     * it, or with off, no suggestion goes anywhere.
      *
      * @return string Empty if there is none.
      */
     public static function url(): string {
         $said = trim((string)get_config('local_tekoayvurenda', 'proposalreceiver'));
-        if (preg_match('~^https://~i', $said)) {
-            return rtrim($said, '/');
-        }
-        if (\core_text::strtolower($said) === 'off' || !empty(get_config('local_tekoayvurenda', 'unsigned'))) {
-            return '';
-        }
-        return self::URL;
+        return preg_match('~^https://~i', $said) ? rtrim($said, '/') : '';
     }
 
     /**
@@ -68,15 +59,6 @@ class proposal_receiver {
      */
     public static function on(): bool {
         return self::url() !== '';
-    }
-
-    /**
-     * Whether the receiver is that of Eraorahan, the only one the texts name; another one goes without a name.
-     *
-     * @return bool
-     */
-    public static function ours(): bool {
-        return self::url() === self::URL;
     }
 
     /**
