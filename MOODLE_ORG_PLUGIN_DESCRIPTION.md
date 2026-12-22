@@ -37,7 +37,7 @@
 <p><strong>Each library in its own words</strong></p>
 <p>Six looks, each with its words and what is switched on: public library, university or academy, company, mobile library, secondary school and primary school. A site can also keep each centre apart, with its own staff, for a service shared by many libraries.</p>
 <p><strong>Help for the staff</strong></p>
-<p>Guided tours on a practice library of one's own, «How do I…?» with over eighty tasks, and printable guides at <a href="https://ayvurenda.com/en/guides/">ayvurenda.com/en/guides</a>. From Moodle 4.5, the site's AI can answer in its own words, using only the guide.</p>
+<p>Guided tours on a practice library of one's own, and «How do I…?» with over eighty tasks. From Moodle 4.5, the site's AI can answer in its own words, using only the guide.</p>
 <p><strong>Configuration and privacy</strong></p>
 <p>Site administration → Plugins → Local plugins → Library (Ayvurenda); the rest from the library itself. Two roles come with it, Librarian and Library manager. Covered by the Privacy API; a reader can be erased on request, and old loans stop saying who took them. Everything stays in your Moodle; outside services only when the library asks for them (catalogue lookups and covers, copies to its own storage).</p>
 <p><strong>Languages and requirements</strong></p>
