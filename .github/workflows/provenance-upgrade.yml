@@ -2,7 +2,7 @@
 # Copyright 2026 Eraorahan
 #
 # Completes the pending OpenTimestamps proofs in provenance/ once a day and
-# commits them as Eraorahan. Copy to .github/workflows/.
+# commits them as github-actions[bot], which names nobody. Copy to .github/workflows/.
 # DELIVERY says where the commit goes:
 #   push    straight to the default branch, which must accept pushes from
 #           GitHub Actions;
@@ -68,8 +68,8 @@ jobs:
             echo "The completed proofs are already on $branch."
             exit 0
           fi
-          git config user.name "Eraorahan"
-          git config user.email 41389348+aguatacuperche@users.noreply.github.com
+          git config user.name "github-actions[bot]"
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add -- provenance
           git commit -q -m "Complete OpenTimestamps proofs" \
             -m "Bitcoin attestations added by the daily provenance-upgrade job."
